@@ -616,10 +616,90 @@
         {
           "name": "glow-3",
           "type": "COLOR",
-          "description": "Spica Glow の終点（ミント）。紫に寄せず、SPICA らしい光にする。",
+          "description": "Spica Glow の終点（ミント）。UI の光は青〜ミントにとどめ、紫は表現色（spark-violet）に任せる。",
           "values": {
             "Light": "#2fc48a",
             "Dark": "#4fd9a0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Expressive",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "spark-red",
+          "type": "COLOR",
+          "description": "赤。熱・警告ではなく、勢い。 上に載せる文字は 黒（5.6:1）。",
+          "values": {
+            "Default": "#ff3b2f"
+          }
+        },
+        {
+          "name": "spark-orange",
+          "type": "COLOR",
+          "description": "橙。ストリートのステッカー、注目の印。 上に載せる文字は 黒（7.6:1）。",
+          "values": {
+            "Default": "#ff7a00"
+          }
+        },
+        {
+          "name": "spark-yellow",
+          "type": "COLOR",
+          "description": "黄。いちばん明るい色。黒と組んで記号的に。 上に載せる文字は 黒（14.0:1）。",
+          "values": {
+            "Default": "#ffd60a"
+          }
+        },
+        {
+          "name": "spark-lime",
+          "type": "COLOR",
+          "description": "黄緑。ゲームの HUD、ハイライト。 上に載せる文字は 黒（13.1:1）。",
+          "values": {
+            "Default": "#a3e635"
+          }
+        },
+        {
+          "name": "spark-green",
+          "type": "COLOR",
+          "description": "緑。達成・成長。 上に載せる文字は 黒（8.3:1）。",
+          "values": {
+            "Default": "#00c16a"
+          }
+        },
+        {
+          "name": "spark-cyan",
+          "type": "COLOR",
+          "description": "水色。インターネット、通信、軽さ。 上に載せる文字は 黒（9.6:1）。",
+          "values": {
+            "Default": "#00c2ff"
+          }
+        },
+        {
+          "name": "spark-blue",
+          "type": "COLOR",
+          "description": "青。スピカブルーと同じ値。主役。 上に載せる文字は 白（5.2:1）。",
+          "values": {
+            "Default": "#1f5cff"
+          }
+        },
+        {
+          "name": "spark-violet",
+          "type": "COLOR",
+          "description": "紫。夜、アニメ、グラデーションの深み。 上に載せる文字は 白（5.3:1）。",
+          "values": {
+            "Default": "#7b3cff"
+          }
+        },
+        {
+          "name": "spark-pink",
+          "type": "COLOR",
+          "description": "桃。キャラクター、ポップ。 上に載せる文字は 黒（6.0:1）。",
+          "values": {
+            "Default": "#ff3d9a"
           }
         }
       ]
@@ -844,77 +924,77 @@
   "textStyles": [
     {
       "name": "display",
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "56px",
       "lineHeight": "64px",
-      "fontWeight": 600,
-      "letterSpacing": "-0.03em",
-      "fontFeatureSettings": "\"palt\""
-    },
-    {
-      "name": "headline",
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
-      "fontSize": "36px",
-      "lineHeight": "44px",
-      "fontWeight": 600,
+      "fontWeight": 800,
       "letterSpacing": "-0.02em",
       "fontFeatureSettings": "\"palt\""
     },
     {
+      "name": "headline",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontSize": "36px",
+      "lineHeight": "44px",
+      "fontWeight": 800,
+      "letterSpacing": "-0.015em",
+      "fontFeatureSettings": "\"palt\""
+    },
+    {
       "name": "title",
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "24px",
       "lineHeight": "32px",
-      "fontWeight": 600,
+      "fontWeight": 700,
       "letterSpacing": "-0.01em",
       "fontFeatureSettings": "\"palt\""
     },
     {
       "name": "heading",
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "18px",
       "lineHeight": "28px",
-      "fontWeight": 600,
+      "fontWeight": 700,
       "fontFeatureSettings": "\"palt\""
     },
     {
       "name": "body",
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "16px",
       "lineHeight": "28px",
       "fontWeight": 400
     },
     {
       "name": "body-sm",
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "14px",
       "lineHeight": "24px",
       "fontWeight": 400
     },
     {
       "name": "label",
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "14px",
       "lineHeight": "20px",
-      "fontWeight": 500
+      "fontWeight": 700
     },
     {
       "name": "caption",
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "12px",
       "lineHeight": "20px",
       "fontWeight": 400
     },
     {
       "name": "code",
-      "fontFamily": "\"Geist Mono\", ui-monospace, monospace",
+      "fontFamily": "\"Geist Mono\", \"M PLUS 1 Code\", ui-monospace, \"SF Mono\", monospace",
       "fontSize": "13px",
       "lineHeight": "20px",
       "fontWeight": 400
     },
     {
       "name": "meta",
-      "fontFamily": "\"Geist Mono\", ui-monospace, monospace",
+      "fontFamily": "\"Geist Mono\", \"M PLUS 1 Code\", ui-monospace, \"SF Mono\", monospace",
       "fontSize": "12px",
       "lineHeight": "16px",
       "fontWeight": 500,

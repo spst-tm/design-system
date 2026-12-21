@@ -241,8 +241,13 @@
   --z-modal: 400;
   --z-toast: 500;
   --z-tooltip: 600;
-  --font-sans: Geist, "Noto Sans JP", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Hiragino Sans", sans-serif;
+  --font-mono: "Geist Mono", "M PLUS 1 Code", ui-monospace, "SF Mono", monospace;
+  --font-street: Unbounded, "Dela Gothic One", "LINE Seed JP", sans-serif;
+  --font-pixel: Silkscreen, DotGothic16, "Geist Mono", monospace;
+  --font-pop: "Mochiy Pop One", "LINE Seed JP", sans-serif;
+  --font-outline: "Rampart One", "LINE Seed JP", sans-serif;
+  --font-editorial: "Instrument Serif", "Shippori Mincho", serif;
 }
 
 [data-density="compact"] {
@@ -264,15 +269,39 @@
 }
 
 :root {
+  --spark-red: #ff3b2f;
+  --on-spark-red: #0a0a0b;
+  --spark-orange: #ff7a00;
+  --on-spark-orange: #0a0a0b;
+  --spark-yellow: #ffd60a;
+  --on-spark-yellow: #0a0a0b;
+  --spark-lime: #a3e635;
+  --on-spark-lime: #0a0a0b;
+  --spark-green: #00c16a;
+  --on-spark-green: #0a0a0b;
+  --spark-cyan: #00c2ff;
+  --on-spark-cyan: #0a0a0b;
+  --spark-blue: #1f5cff;
+  --on-spark-blue: #ffffff;
+  --spark-violet: #7b3cff;
+  --on-spark-violet: #ffffff;
+  --spark-pink: #ff3d9a;
+  --on-spark-pink: #0a0a0b;
+}
+
+:root {
   --gradient-glow: linear-gradient(120deg, var(--glow-1), var(--glow-2) 55%, var(--glow-3));
+  --gradient-aurora: radial-gradient(60% 80% at 15% 25%, #7b3cff 0%, transparent 70%), radial-gradient(55% 75% at 85% 20%, #00c2ff 0%, transparent 70%), radial-gradient(70% 90% at 55% 100%, #ff3d9a 0%, transparent 70%), #1f5cff;
+  --gradient-sunset: linear-gradient(120deg, #ffd60a 0%, #ff7a00 35%, #ff3d9a 70%, #7b3cff 100%);
+  --gradient-pop: linear-gradient(120deg, #a3e635 0%, #00c2ff 100%);
 }
 
 .text-display {
   font-family: var(--font-sans);
   font-size: 56px;
   line-height: 64px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-feature-settings: "palt";
 }
 
@@ -280,8 +309,8 @@
   font-family: var(--font-sans);
   font-size: 36px;
   line-height: 44px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   font-feature-settings: "palt";
 }
 
@@ -289,7 +318,7 @@
   font-family: var(--font-sans);
   font-size: 24px;
   line-height: 32px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
   font-feature-settings: "palt";
 }
@@ -298,7 +327,7 @@
   font-family: var(--font-sans);
   font-size: 18px;
   line-height: 28px;
-  font-weight: 600;
+  font-weight: 700;
   font-feature-settings: "palt";
 }
 
@@ -320,7 +349,7 @@
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 20px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .text-caption {

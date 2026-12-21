@@ -209,74 +209,123 @@ export const tokens = {
     "z-toast": "500",
     "z-tooltip": "600"
   },
+  "expressive": {
+    "spark-red": {
+      "value": "#ff3b2f",
+      "on": "#0a0a0b"
+    },
+    "spark-orange": {
+      "value": "#ff7a00",
+      "on": "#0a0a0b"
+    },
+    "spark-yellow": {
+      "value": "#ffd60a",
+      "on": "#0a0a0b"
+    },
+    "spark-lime": {
+      "value": "#a3e635",
+      "on": "#0a0a0b"
+    },
+    "spark-green": {
+      "value": "#00c16a",
+      "on": "#0a0a0b"
+    },
+    "spark-cyan": {
+      "value": "#00c2ff",
+      "on": "#0a0a0b"
+    },
+    "spark-blue": {
+      "value": "#1f5cff",
+      "on": "#ffffff"
+    },
+    "spark-violet": {
+      "value": "#7b3cff",
+      "on": "#ffffff"
+    },
+    "spark-pink": {
+      "value": "#ff3d9a",
+      "on": "#0a0a0b"
+    }
+  },
+  "gradient": {
+    "gradient-glow": "linear-gradient(120deg, var(--glow-1), var(--glow-2) 55%, var(--glow-3))",
+    "gradient-aurora": "radial-gradient(60% 80% at 15% 25%, #7b3cff 0%, transparent 70%), radial-gradient(55% 75% at 85% 20%, #00c2ff 0%, transparent 70%), radial-gradient(70% 90% at 55% 100%, #ff3d9a 0%, transparent 70%), #1f5cff",
+    "gradient-sunset": "linear-gradient(120deg, #ffd60a 0%, #ff7a00 35%, #ff3d9a 70%, #7b3cff 100%)",
+    "gradient-pop": "linear-gradient(120deg, #a3e635 0%, #00c2ff 100%)"
+  },
   "fontFamily": {
-    "sans": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
-    "mono": "\"Geist Mono\", ui-monospace, monospace"
+    "sans": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+    "mono": "\"Geist Mono\", \"M PLUS 1 Code\", ui-monospace, \"SF Mono\", monospace",
+    "street": "Unbounded, \"Dela Gothic One\", \"LINE Seed JP\", sans-serif",
+    "pixel": "Silkscreen, DotGothic16, \"Geist Mono\", monospace",
+    "pop": "\"Mochiy Pop One\", \"LINE Seed JP\", sans-serif",
+    "outline": "\"Rampart One\", \"LINE Seed JP\", sans-serif",
+    "editorial": "\"Instrument Serif\", \"Shippori Mincho\", serif"
   },
   "typography": {
     "display": {
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "56px",
       "lineHeight": "64px",
-      "fontWeight": 600,
-      "letterSpacing": "-0.03em",
-      "fontFeatureSettings": "\"palt\""
-    },
-    "headline": {
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
-      "fontSize": "36px",
-      "lineHeight": "44px",
-      "fontWeight": 600,
+      "fontWeight": 800,
       "letterSpacing": "-0.02em",
       "fontFeatureSettings": "\"palt\""
     },
+    "headline": {
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontSize": "36px",
+      "lineHeight": "44px",
+      "fontWeight": 800,
+      "letterSpacing": "-0.015em",
+      "fontFeatureSettings": "\"palt\""
+    },
     "title": {
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "24px",
       "lineHeight": "32px",
-      "fontWeight": 600,
+      "fontWeight": 700,
       "letterSpacing": "-0.01em",
       "fontFeatureSettings": "\"palt\""
     },
     "heading": {
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "18px",
       "lineHeight": "28px",
-      "fontWeight": 600,
+      "fontWeight": 700,
       "fontFeatureSettings": "\"palt\""
     },
     "body": {
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "16px",
       "lineHeight": "28px",
       "fontWeight": 400
     },
     "body-sm": {
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "14px",
       "lineHeight": "24px",
       "fontWeight": 400
     },
     "label": {
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "14px",
       "lineHeight": "20px",
-      "fontWeight": 500
+      "fontWeight": 700
     },
     "caption": {
-      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "12px",
       "lineHeight": "20px",
       "fontWeight": 400
     },
     "code": {
-      "fontFamily": "\"Geist Mono\", ui-monospace, monospace",
+      "fontFamily": "\"Geist Mono\", \"M PLUS 1 Code\", ui-monospace, \"SF Mono\", monospace",
       "fontSize": "13px",
       "lineHeight": "20px",
       "fontWeight": 400
     },
     "meta": {
-      "fontFamily": "\"Geist Mono\", ui-monospace, monospace",
+      "fontFamily": "\"Geist Mono\", \"M PLUS 1 Code\", ui-monospace, \"SF Mono\", monospace",
       "fontSize": "12px",
       "lineHeight": "16px",
       "fontWeight": 500,

@@ -47,7 +47,9 @@ spst（Speedstar）のデザインシステム。アプリ・Web サービス・
 | --- | --- |
 | palette | gray・spica 各 12 段、red・green・amber の 3 と 9（ライト／ダーク） |
 | color | 意味トークン 24 個（パレットへの参照）と Spica Glow 3 色 |
-| type | Geist + Noto Sans JP + Geist Mono、10 スタイル（16 → 24 → 36 → 56） |
+| type | LINE Seed JP + Geist Mono、10 スタイル（16 → 24 → 36 → 56）。グラフィック用に英和の書体 5 組 |
+| expressive | パキッとした表現色 9 色（文字色つき） |
+| gradient | glow・aurora・sunset・pop |
 | spacing | 4px 格子 10 段 |
 | radius | 6 段（入れ子のルールつき） |
 | size | 操作要素の高さ・押せる範囲・アイコン（標準／compact） |
@@ -57,7 +59,7 @@ spst（Speedstar）のデザインシステム。アプリ・Web サービス・
 
 ```
 tokens/tokens.json        正
-scripts/build.mjs         → dist/tokens.css, tokens.js, tokens.d.ts, figma-variables.json
+scripts/build.mjs         → dist/tokens.css, tokens.js, tokens.d.ts, tailwind.css, ios/SpicaTokens.swift, figma-variables.json
 scripts/check-contrast.mjs  WCAG コントラストを全テーマで検査（CI）
 components/components.css  .sp- の CSS コンポーネント → dist/components.css
 components/index.html      見本ページ
@@ -71,7 +73,7 @@ npm i github:spst-tm/design-system
 ```
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap">
 <link rel="stylesheet" href="node_modules/@spst-tm/spica/dist/tokens.css">
 <link rel="stylesheet" href="node_modules/@spst-tm/spica/dist/components.css">
 
@@ -80,7 +82,9 @@ npm i github:spst-tm/design-system
 </body>
 ```
 
-テーマは `<html data-theme="dark">`（未指定なら OS に従う）、密度は `data-density="compact"`。
+テーマは `<html data-theme="dark">`（未指定なら OS に従う）、密度は `data-density="compact"`。アプリ（Web・iOS）はダーク専用、サイトとグラフィックはライト基調。
+
+Tailwind CSS v4 では `@import "@spst-tm/spica/tailwind.css";` を足すと `bg-primary` `text-fg-muted` `rounded-md` などが使える。iOS は `dist/ios/SpicaTokens.swift`（SwiftUI）を使う。
 
 ```js
 import { tokens, cssVar } from '@spst-tm/spica';
@@ -109,5 +113,10 @@ cssVar('primary');         // 'var(--primary)'
 - [ ] ロゴ・シンボル（スピカの星）
 - [ ] グラフィックのテンプレート（スライド・note サムネ・SNS）
 - [ ] Figma ライブラリの SPICA 化
-- [ ] React コンポーネント／Tailwind プリセット
+- [x] Tailwind プリセット・iOS（SwiftUI）トークン
+- [ ] React／SwiftUI コンポーネント
 - [ ] SPICA を紹介するサイト
+
+## ライセンス
+
+コードとトークンは [MIT](LICENSE)。書体はそれぞれの SIL Open Font License 1.1（[typography.md](docs/foundations/typography.md#ライセンス)）。

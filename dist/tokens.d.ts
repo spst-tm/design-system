@@ -8,6 +8,8 @@ export type RadiusToken = "radius-xs" | "radius-sm" | "radius-md" | "radius-lg" 
 export type SizeToken = "control-sm" | "control-md" | "control-lg" | "target-min" | "icon-sm" | "icon-md" | "icon-lg";
 export type MotionToken = "duration-instant" | "duration-fast" | "duration-base" | "duration-slow" | "duration-slower" | "ease-standard" | "ease-enter" | "ease-exit" | "ease-spring";
 export type ZToken = "z-base" | "z-raised" | "z-sticky" | "z-dropdown" | "z-overlay" | "z-modal" | "z-toast" | "z-tooltip";
+export type ExpressiveToken = "spark-red" | "spark-orange" | "spark-yellow" | "spark-lime" | "spark-green" | "spark-cyan" | "spark-blue" | "spark-violet" | "spark-pink";
+export type GradientToken = "gradient-glow" | "gradient-aurora" | "gradient-sunset" | "gradient-pop";
 export type TypographyToken = "display" | "headline" | "title" | "heading" | "body" | "body-sm" | "label" | "caption" | "code" | "meta";
 export interface TextStyle { fontFamily: string; fontSize: string; lineHeight: string; fontWeight: number; letterSpacing?: string; fontFeatureSettings?: string; textTransform?: string }
 export declare const tokens: {
@@ -21,8 +23,10 @@ export declare const tokens: {
   size: Record<SizeToken, string | { default: string; compact?: string }>;
   motion: Record<MotionToken, string>;
   z: Record<ZToken, string>;
-  fontFamily: Record<"sans" | "mono", string>;
+  expressive: Record<ExpressiveToken, { value: string; on: string }>;
+  gradient: Record<GradientToken, string>;
+  fontFamily: Record<"sans" | "mono" | "street" | "pixel" | "pop" | "outline" | "editorial", string>;
   typography: Record<TypographyToken, TextStyle>;
 };
-export declare const cssVar: (name: ColorToken | PaletteToken | ShadowToken | SpacingToken | RadiusToken | SizeToken | MotionToken | ZToken) => string;
+export declare const cssVar: (name: ColorToken | PaletteToken | ShadowToken | SpacingToken | RadiusToken | SizeToken | MotionToken | ZToken | ExpressiveToken | GradientToken) => string;
 export default tokens;

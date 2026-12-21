@@ -1,7 +1,7 @@
 /*
  * SPICA components — Playfully Precise.
  * フレームワークに依存しない CSS コンポーネント。tokens.css を先に読み込むこと。
- * クラス名は .sp- で始まる。寸法・時間・色はすべてトークン経由で、直書きの値は持たない
+ * クラス名は .sp- で始まる。書体は LINE Seed JP（400 / 700 / 800）なので、500 と 600 は使わない。寸法・時間・色はすべてトークン経由で、直書きの値は持たない
  * （例外は 1px のヘアラインと、形を作るための小さな幾何の値だけ）。
  */
 
@@ -56,7 +56,7 @@
   background: var(--_bg);
   color: var(--_fg);
   box-shadow: var(--_shadow);
-  font: 500 14px/20px var(--font-sans);
+  font: 700 14px/20px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
@@ -110,7 +110,7 @@
 
 /* ---------- Field / Input ---------- */
 .sp-field { display: grid; gap: var(--space-2); }
-.sp-field__label { font: 500 14px/20px var(--font-sans); color: var(--fg); }
+.sp-field__label { font: 700 14px/20px var(--font-sans); color: var(--fg); }
 .sp-field__optional { margin-left: var(--space-1); color: var(--fg-muted); font-weight: 400; }
 .sp-field__help { font: 400 12px/20px var(--font-sans); color: var(--fg-muted); }
 .sp-field__error {
@@ -213,7 +213,7 @@ textarea.sp-input { height: auto; min-height: 96px; padding: var(--space-3); lin
 .sp-card--interactive:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
 .sp-card--interactive:active { transform: translateY(0); box-shadow: var(--shadow-1); }
 .sp-card__meta { margin: 0; font: 500 12px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
-.sp-card__title { margin: 0; font: 600 18px/28px var(--font-sans); font-feature-settings: "palt"; }
+.sp-card__title { margin: 0; font: 700 18px/28px var(--font-sans); font-feature-settings: "palt"; }
 .sp-card__body { margin: 0; font: 400 14px/24px var(--font-sans); color: var(--fg-muted); }
 
 /* ---------- Badge ---------- */
@@ -223,7 +223,7 @@ textarea.sp-input { height: auto; min-height: 96px; padding: var(--space-3); lin
   height: 22px; padding: 0 var(--space-2);
   border-radius: var(--radius-full);
   background: var(--_bg); color: var(--_fg);
-  font: 500 12px/20px var(--font-sans);
+  font: 700 12px/20px var(--font-sans);
   white-space: nowrap;
 }
 .sp-badge--primary { --_bg: var(--primary-wash); --_fg: var(--primary); }
@@ -248,7 +248,7 @@ textarea.sp-input { height: auto; min-height: 96px; padding: var(--space-3); lin
   font: 400 14px/24px var(--font-sans);
 }
 .sp-alert__icon { grid-row: span 2; width: var(--icon-sm); height: var(--icon-sm); margin-top: 4px; color: var(--_accent); }
-.sp-alert__title { margin: 0; font-weight: 600; }
+.sp-alert__title { margin: 0; font-weight: 700; }
 .sp-alert__body { margin: 0; grid-column: 2; color: var(--fg); }
 .sp-alert__action { grid-row: 1 / span 2; grid-column: 3; align-self: center; }
 .sp-alert--success { --_bg: var(--success-wash); --_accent: var(--success); }
@@ -263,7 +263,7 @@ textarea.sp-input { height: auto; min-height: 96px; padding: var(--space-3); lin
   padding: var(--space-2) var(--space-3) var(--space-3);
   border: 0; background: none;
   color: var(--fg-muted);
-  font: 500 14px/20px var(--font-sans);
+  font: 700 14px/20px var(--font-sans);
   cursor: pointer;
   transition: color var(--duration-fast) var(--ease-standard);
 }
@@ -294,7 +294,7 @@ textarea.sp-input { height: auto; min-height: 96px; padding: var(--space-3); lin
   height: var(--control-sm); padding: 0 var(--space-3);
   border: 0; border-radius: var(--radius-sm);
   background: transparent; color: inherit;
-  font: 600 13px/20px var(--font-sans);
+  font: 700 13px/20px var(--font-sans);
   text-decoration: underline; text-underline-offset: 3px;
   cursor: pointer;
 }
