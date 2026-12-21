@@ -1,13 +1,20 @@
 ---
-// トップ：大きな文字と色の塊で、SPICA の「遊び心」を先に見せる。
+// トップ：暗い面に大きな見出しと、SPICA で作ったものが流れるコラージュ。
 // 表現色（--spark-*）とグラフィック用書体はここ（グラフィックの面）だけで使う。UI の部品は通常どおり。
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Star from '../components/Star.astro';
 import Icon from '../components/Icon.astro';
-import { withBase, components } from '../lib/content';
+import { withBase, components, docs } from '../lib/content';
+import tokens from '../../../tokens/tokens.json';
 import pkg from '../../../package.json';
+import { readdirSync, existsSync } from 'node:fs';
 
+// 写真：site/public/photos/ に置いた jpg / png / webp を、名前順にコラージュと写真の帯に入れる（なければ出さない）
+const photoDir = `${process.cwd()}/public/photos/`; // ビルドは site/ で動く
+const photos = existsSync(photoDir) ? readdirSync(photoDir).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)).sort().map((f) => withBase(`/photos/${f}`)) : [];
+
+const T: any = tokens;
 const principles = [
   { n: '01', en: 'Be Precise.', ja: '細部まで研ぎ澄ます。', c: 'blue' },
   { n: '02', en: 'Make It Intuitive.', ja: '説明よりも、体験で伝える。', c: 'yellow' },
@@ -16,166 +23,169 @@ const principles = [
   { n: '05', en: 'Add a Little Magic.', ja: '小さな驚きと喜びを仕込む。', c: 'violet' },
   { n: '06', en: 'Never Stand Still.', ja: '常識を疑い、進化し続ける。', c: 'orange' },
 ];
-const marquee = principles.map((p) => p.en.replace('.', '').toUpperCase());
-const sparks = ['red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'blue', 'violet', 'pink'];
-const ascii = String.raw`        .            *
-   *         ✦  SPICA  ✦       .
-        .-~~~-.          *
-  .   /  \ | /  \   playfully
-     |  -- ✦ --  |    precise.
-      \  / | \  /   .
-   *   '-.___.-'         *
-  > npm i github:spst-tm/design-system
+const sparks = T.expressive.tokens.map((t: any) => t.name.replace('spark-', ''));
+const tokenCount = ['color', 'palette', 'spacing', 'radius', 'shadow', 'motion', 'size', 'z', 'expressive', 'gradient', 'effect'].reduce((n, k) => n + T[k].tokens.length, 0);
+const stats = [
+  { n: tokenCount, label: 'トークン', sub: 'tokens.json ひとつから' },
+  { n: components.length, label: '部品のページ', sub: '6 つの状態をそろえて' },
+  { n: 58, label: 'コントラスト検査', sub: 'ライトとダークで全部合格' },
+  { n: docs.length, label: '設計の文書', sub: '思想から仕様まで' },
+];
+const cards = [
+  { href: '/tokens/', t: 'トークン', d: '色・文字・余白・動き。値はすべてここから。', art: 'tokens', tag: 'Foundations' },
+  { href: '/components/', t: 'コンポーネント', d: '.sp- のクラス。HTML でも React でも同じ見た目。', art: 'parts', tag: 'Components' },
+  { href: '/screens/', t: 'サンプル画面', d: 'サイト・Web アプリ・iOS を部品だけで。', art: 'screens', tag: 'Screens' },
+  { href: '/ai/', t: 'AI で使う', d: 'CLAUDE.md と llms.txt。AI が迷わず作る。', art: 'ai', tag: 'AI' },
+  { href: '/foundations/writing/', t: '文言', d: '短く、やさしく、言い切る。', art: 'writing', tag: 'Writing' },
+  { href: '/foundations/graphics/', t: 'グラフィック', d: 'サムネもバナーも、同じ星の下で。', art: 'graphics', tag: 'Graphics' },
+];
+const ascii = String.raw`   .        *       .
+      ✦  S P I C A  ✦
+  *    .-~~~-.    playfully
+      | -- ✦ -- |   precise.
+   .   '-.___.-'      *
+  > npm i spica
   ✔ 精緻に、遊び心を。`;
 ---
 <Base title="" graphic>
   <Header overlay />
   <main class="lp" data-pagefind-body>
-    <!-- ── ヒーロー ── -->
-    <section class="lp-hero sp-ambient">
-      <span class="sp-orb lp-hero__orb1" />
-      <span class="sp-orb sp-orb--aurora lp-hero__orb2" />
-      <div class="lp-wrap">
-        <p class="lp-kicker"><Star class="lp-kicker__star" id="k-star" />spst design system · v{pkg.version}</p>
-        <h1 class="lp-title">
-          <span class="lp-line">Playfully</span>
-          <span class="lp-line">
-            <span class="lp-sticker lp-sticker--pill" aria-hidden="true"><Star fill="currentColor" class="lp-sticker__star" /></span>Precise.
-          </span>
-          <span class="lp-ja">精緻に、<em>遊び心</em>を。</span>
-        </h1>
-        <div class="lp-hero__foot">
-          <p class="lp-lead">SPICA は spst（Speedstar）のデザインシステム。Web・iOS・グラフィックまで、同じ色と文字と動きで作るための、トークン・部品・ルールの一式です。</p>
-          <div class="lp-cta">
-            <a class="sp-button sp-button--lg" href={withBase('/getting-started/')}>使いはじめる<Icon name="arrow" size={18} /></a>
-            <a class="sp-button sp-button--lg sp-button--secondary" href={withBase('/components/')}>部品を見る</a>
-          </div>
-          <button class="lp-install" type="button" data-copy="lp-install-cmd" aria-label="インストールのコマンドをコピー">
-            <span class="lp-install__prompt">$</span><code id="lp-install-cmd">npm i github:spst-tm/design-system</code><Icon name="copy" size={16} />
-          </button>
+    <!-- ── ヒーロー（暗い面） ── -->
+    <section class="lp-hero" data-theme="dark">
+      <div class="lp-hero__glow" aria-hidden="true" />
+      <canvas class="lp-stars" id="lp-stars" aria-hidden="true"></canvas>
+      <div class="lp-wrap lp-hero__in">
+        <p class="lp-live"><span class="lp-live__dot" />公開中 · v{pkg.version}</p>
+        <h1 class="lp-title">Playfully<br /><span class="lp-title__row">Precise<span class="lp-title__star" aria-hidden="true"><Star fill="currentColor" /></span></span></h1>
+        <div class="lp-hero__sub">
+          <p class="lp-hero__ja">精緻に、遊び心を。</p>
+          <p class="lp-hero__lead">spst（Speedstar）のデザインシステム。アプリもサイトもサムネも、同じ色と文字と動きでつくる。</p>
+          <a class="lp-hero__link" href={withBase('/brand/')}>SPICA の考え方<Icon name="arrow" size={18} /></a>
         </div>
       </div>
-      <!-- 浮かぶステッカー（グラフィック） -->
-      <div class="lp-floaters" aria-hidden="true">
-        <span class="lp-f lp-f--burst"><svg viewBox="0 0 100 100"><path d="M50 0l9 26 25-13-11 26 27 11-27 11 11 26-25-13-9 26-9-26-25 13 11-26L0 50l27-11-11-26 25 13z" /></svg><b>NEW</b></span>
-        <span class="lp-f lp-f--tag">遊び心</span>
-        <span class="lp-f lp-f--ring" />
-        <span class="lp-f lp-f--pixel"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
-        <span class="lp-f lp-f--star"><Star fill="currentColor" /></span>
+
+      <!-- 流れるコラージュ：SPICA でつくったもの -->
+      <div class="lp-reel" aria-label="SPICA でつくったものの例">
+        {[0, 1].map((row) => (
+          <div class:list={['lp-reel__track', { 'lp-reel__track--rev': row === 1 }]} aria-hidden={row === 1 ? 'true' : undefined}>
+            {[0, 1].map((dup) => (
+              <div class="lp-reel__set" aria-hidden={dup === 1 ? 'true' : undefined}>
+                {row === 0 ? (
+                  <>
+                    <div class="tile tile--street"><span class="tile-street__big">SPST</span><span class="tile-street__tag">✦ SPEEDSTAR</span></div>
+                    <div class="tile tile--phone" data-theme="dark">
+                      <div class="tile-phone__screen">
+                        <p class="tile-phone__label">今月の売上</p>
+                        <p class="tile-phone__num">¥443,500</p>
+                        <p class="tile-phone__chg">↗ +9.4%</p>
+                        <svg class="tile-phone__spark" viewBox="0 0 120 36" preserveAspectRatio="none"><path d="M0 28 L12 24 L22 30 L34 18 L46 22 L58 12 L70 16 L84 8 L96 14 L108 4 L120 8" fill="none" stroke="var(--success)" stroke-width="2" /></svg>
+                        <div class="tile-phone__actions"><span /><span /><span /></div>
+                      </div>
+                    </div>
+                    <div class="tile tile--type"><span class="tile-type__aa">Aa</span><span class="tile-type__ja">あ</span><span class="tile-type__name">LINE Seed JP · 400 / 700 / 800</span></div>
+                    <div class="tile tile--sparks">{sparks.map((s: string) => <span style={`background:var(--spark-${s})`} />)}</div>
+                    <div class="tile tile--ascii"><pre>{ascii}</pre></div>
+                    <div class="tile tile--aurora"><span class="tile-aurora__en"><i>Make the future</i><br />feel close.</span></div>
+                    <div class="tile tile--sticker"><Star fill="currentColor" /></div>
+                    {photos.filter((_, i) => i % 2 === 0).map((src) => <div class="tile tile--photo"><img src={src} alt="" loading="lazy" /></div>)}
+                  </>
+                ) : (
+                  <>
+                    <div class="tile tile--game"><span class="tile-game__burst" /><span class="tile-game__bubble">LEVEL UP!</span><span class="tile-game__hp"><i /></span></div>
+                    <div class="tile tile--ui">
+                      <div class="tile-ui__row"><span class="sp-button sp-button--sm">保存</span><span class="sp-button sp-button--sm sp-button--secondary">キャンセル</span></div>
+                      <div class="tile-ui__row"><span class="sp-tag sp-tag--pink">ストリート</span><span class="sp-tag sp-tag--cyan">ASCII</span></div>
+                      <div class="tile-ui__toast"><Icon name="check" size={16} />保存しました<span>元に戻す</span></div>
+                    </div>
+                    <div class="tile tile--count"><span class="tile-count__n">58<small>/58</small></span><span class="tile-count__l">contrast ok</span></div>
+                    <div class="tile tile--prompt"><span class="tile-prompt__bar">ログイン画面を SPICA で<span class="tile-prompt__go">↑</span></span></div>
+                    <div class="tile tile--ramp">{Array.from({ length: 12 }, (_, i) => <span style={`background:var(--spica-${i + 1})`} />)}</div>
+                    <div class="tile tile--thumb"><span class="tile-thumb__no">note #12</span><span class="tile-thumb__t">デザインシステムを<br />AI と育てる</span></div>
+                    {photos.filter((_, i) => i % 2 === 1).map((src) => <div class="tile tile--photo"><img src={src} alt="" loading="lazy" /></div>)}
+                    <div class="tile tile--icons">{(['search', 'sparkles', 'layers', 'grid', 'palette', 'phone', 'bot', 'book', 'sun'] as const).map((n) => <Icon name={n} size={22} />)}</div>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
 
-    <!-- ── マーキー ── -->
-    <div class="lp-marquee" aria-hidden="true">
-      <div class="lp-marquee__track">
-        {[0, 1].map(() => marquee.map((m) => <span>{m}<Star fill="currentColor" class="lp-marquee__star" /></span>))}
-      </div>
-    </div>
-
-    <!-- ── 原則 ── -->
-    <section class="lp-section lp-wrap">
-      <header class="lp-sechead">
-        <p class="lp-eyebrow">Principles</p>
-        <h2 class="lp-h2">6 つの原則が、<br />すべての値を決める。</h2>
+    <!-- ── 使命と数字 ── -->
+    <section data-reveal class="lp-mission lp-wrap">
+      <h2 class="lp-mission__title">未来を、<br />誰にとっても<br />身近なものに。</h2>
+      <div class="lp-mission__side">
+        <p class="lp-mission__text">新しいものを、難しくなく。便利なものを、退屈にせず。SPICA は、6 つの原則をすべての値と部品と言葉に落としこんだ、spst のものづくりの土台です。</p>
         <a class="sp-link" href={withBase('/principles-to-spec/')}>原則から仕様へ →</a>
+      </div>
+      <dl class="lp-stats">
+        {stats.map((s) => (
+          <div class="lp-stat">
+            <dt class="lp-stat__label">{s.label}</dt>
+            <dd class="lp-stat__n" data-count={s.n}>{s.n}</dd>
+            <dd class="lp-stat__sub">{s.sub}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- ── 中身のカード ── -->
+    <section data-reveal class="lp-section lp-wrap">
+      <header class="lp-sechead">
+        <h2 class="lp-h2">ひらいて、<br />つかう。</h2>
+        <p class="lp-sechead__text">トークンから画面まで。必要なところから読めます。</p>
       </header>
-      <div class="lp-bento">
-        {principles.map((p, i) => (
-          <a class={`lp-tile lp-tile--${i}`} href={withBase('/principles-to-spec/')} style={`--c:var(--spark-${p.c});--on:var(--on-spark-${p.c})`}>
-            <span class="lp-tile__n">{p.n}</span>
-            <span class="lp-tile__en">{p.en}</span>
-            <span class="lp-tile__ja">{p.ja}</span>
+      <div class="lp-cards">
+        {cards.map((c) => (
+          <a class="lp-card" href={withBase(c.href)}>
+            <div class={`lp-card__art lp-art--${c.art}`} aria-hidden="true">
+              {c.art === 'tokens' && (<><div class="art-swatches">{sparks.map((s: string) => <span style={`background:var(--spark-${s})`} />)}</div><div class="art-ramp">{Array.from({ length: 12 }, (_, i) => <span style={`background:var(--gray-${i + 1})`} />)}</div></>)}
+              {c.art === 'parts' && (<div class="art-parts"><span class="sp-button">はじめる</span><span class="sp-badge sp-badge--glow">AI</span><span class="sp-switch"><input type="checkbox" checked tabindex="-1" inert /></span></div>)}
+              {c.art === 'screens' && (<iframe src={withBase('/samples/app-dashboard.html')} title="" loading="lazy" tabindex="-1" width="1440" height="900" />)}
+              {c.art === 'ai' && (<div class="art-ai"><code>## Design system: SPICA</code><code>- 色は意味トークンだけ</code><code>- 文言は短く言い切る</code></div>)}
+              {c.art === 'writing' && (<div class="art-writing"><s>OK</s><b>削除する</b></div>)}
+              {c.art === 'graphics' && (<div class="art-graphics"><span>SPST</span></div>)}
+            </div>
+            <div class="lp-card__body">
+              <p class="lp-card__tag">{c.tag}</p>
+              <p class="lp-card__t">{c.t}</p>
+              <p class="lp-card__d">{c.d}</p>
+            </div>
           </a>
         ))}
       </div>
     </section>
 
-    <!-- ── 中身 ── -->
-    <section class="lp-section lp-wrap">
-      <header class="lp-sechead">
-        <p class="lp-eyebrow">Inside</p>
-        <h2 class="lp-h2">値から画面まで、<br />ひとつながり。</h2>
+    {photos.length > 0 && (
+      <section class="lp-section lp-wrap" data-reveal>
+        <header class="lp-sechead"><h2 class="lp-h2">つくる場所から。</h2></header>
+        <div class="lp-photos">{photos.slice(0, 5).map((src, i) => <figure class={`lp-photo lp-photo--${i}`}><img src={src} alt="" loading="lazy" /></figure>)}</div>
+      </section>
+    )}
+
+    <!-- ── 原則：横に流れる大きなカード ── -->
+    <section class="lp-section" data-reveal>
+      <header class="lp-sechead lp-wrap">
+        <h2 class="lp-h2">6 つの原則</h2>
+        <p class="lp-sechead__text">迷ったら、ここに戻る。</p>
       </header>
-      <div class="lp-inside">
-        <a class="lp-box lp-box--tokens" href={withBase('/tokens/')}>
-          <div class="lp-box__art" aria-hidden="true">
-            <div class="lp-swatches">{sparks.map((s) => <span style={`background:var(--spark-${s})`} />)}</div>
-            <div class="lp-ramp">{Array.from({ length: 12 }, (_, i) => <span style={`background:var(--gray-${i + 1})`} />)}</div>
-            <div class="lp-ramp">{Array.from({ length: 12 }, (_, i) => <span style={`background:var(--spica-${i + 1})`} />)}</div>
-          </div>
-          <p class="lp-box__t">トークン</p>
-          <p class="lp-box__d">tokens.json ひとつから、CSS・Tailwind・SwiftUI・Figma へ。</p>
-        </a>
-        <a class="lp-box lp-box--parts" href={withBase('/components/')}>
-          <div class="lp-box__art lp-parts" aria-hidden="true" inert>
-            <div class="lp-parts__row"><span class="sp-button">保存</span><span class="sp-button sp-button--secondary">キャンセル</span><span class="sp-badge sp-badge--glow">AI</span></div>
-            <div class="lp-parts__row"><span class="sp-switch"><input type="checkbox" checked tabindex="-1" /></span><span class="sp-tag sp-tag--pink">ストリート</span><span class="sp-tag sp-tag--cyan">ASCII</span><span class="sp-tag sp-tag--lime">ゲーム</span></div>
-            <div class="sp-toast sp-toast--glass lp-parts__toast"><span class="sp-toast__message">保存しました</span><span class="sp-link">元に戻す</span></div>
-          </div>
-          <p class="lp-box__t">コンポーネント <span>{components.length}</span></p>
-          <p class="lp-box__d">.sp- のクラス。6 つの状態をそろえた部品と、組み合わせのパーツ。</p>
-        </a>
-        <a class="lp-box lp-box--screens" href={withBase('/screens/')}>
-          <div class="lp-box__art lp-shot" aria-hidden="true"><iframe src={withBase('/samples/app-dashboard.html')} title="" loading="lazy" tabindex="-1" width="1440" height="900" /></div>
-          <p class="lp-box__t">画面</p>
-          <p class="lp-box__d">サイト・Web アプリ・iOS のサンプル。部品だけで組んだ実物。</p>
-        </a>
-        <a class="lp-box lp-box--ai" href={withBase('/ai/')}>
-          <div class="lp-box__art lp-ai" aria-hidden="true" inert>
-            <div class="sp-glow-prompt"><span class="sp-glow-prompt__input lp-ai__typed">ログイン画面を SPICA で作って</span><span class="sp-glow-prompt__send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" /></svg></span></div>
-            <code class="lp-ai__file">CLAUDE.md · llms.txt · tokens.json</code>
-          </div>
-          <p class="lp-box__t">AI で使う</p>
-          <p class="lp-box__d">Claude Code に渡すルールと目次。AI が迷わず SPICA で作る。</p>
-        </a>
+      <div class="lp-rail" tabindex="0" aria-label="6 つの原則（横にスクロール）">
+        {principles.map((p) => (
+          <a class="lp-pcard" href={withBase('/brand/')} style={`--c:var(--spark-${p.c});--on:var(--on-spark-${p.c})`}>
+            <span class="lp-pcard__n">{p.n}</span>
+            <span class="lp-pcard__en">{p.en}</span>
+            <span class="lp-pcard__ja">{p.ja}</span>
+          </a>
+        ))}
       </div>
     </section>
 
-    <!-- ── 表現 ── -->
-    <section class="lp-section lp-wrap">
-      <header class="lp-sechead">
-        <p class="lp-eyebrow">Graphics</p>
-        <h2 class="lp-h2">UI は静かに。<br />グラフィックは思いきり。</h2>
-        <a class="sp-link" href={withBase('/foundations/graphics/')}>グラフィックのルール →</a>
-      </header>
-      <div class="lp-modes">
-        <figure class="lp-mode lp-mode--street">
-          <div class="lp-mode__art" aria-hidden="true">
-            <span class="lp-street__big">SPST</span>
-            <span class="lp-street__ja">速く、<br />かろやかに。</span>
-            <span class="lp-street__drip" />
-            <span class="lp-street__sticker">✦ SPEEDSTAR</span>
-          </div>
-          <figcaption><b>Street</b> グラフィティ・ステッカー</figcaption>
-        </figure>
-        <figure class="lp-mode lp-mode--game">
-          <div class="lp-mode__art" aria-hidden="true">
-            <span class="lp-game__burst" />
-            <span class="lp-game__bubble">LEVEL UP!</span>
-            <span class="lp-game__ja">はじめての<br />公開、達成。</span>
-            <span class="lp-game__hp"><i style="width:72%" /></span>
-          </div>
-          <figcaption><b>Game · Anime</b> 集中線・吹き出し・達成</figcaption>
-        </figure>
-        <figure class="lp-mode lp-mode--ascii">
-          <div class="lp-mode__art" aria-hidden="true"><pre>{ascii}</pre></div>
-          <figcaption><b>ASCII</b> インターネットの手ざわり</figcaption>
-        </figure>
-        <figure class="lp-mode lp-mode--gradient">
-          <div class="lp-mode__art" aria-hidden="true">
-            <span class="lp-grad__en"><i>Make the future</i><br />feel close.</span>
-            <span class="lp-grad__ja">未来を、誰にとっても身近なものに。</span>
-          </div>
-          <figcaption><b>Gradient</b> 光の溶けあい</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ── 締め ── -->
+    <!-- ── 締め（暗い面） ── -->
     <section class="lp-end" data-theme="dark">
+      <div class="lp-hero__glow lp-hero__glow--end" aria-hidden="true" />
       <div class="lp-wrap lp-end__in">
-        <p class="lp-eyebrow">Never Stand Still.</p>
-        <h2 class="lp-end__title">つくろう、<br /><span>すぐに。</span></h2>
+        <h2 class="lp-end__title">次をつくろう、<br /><span>いっしょに。</span></h2>
         <div class="lp-cta">
           <a class="sp-button sp-button--lg" href={withBase('/getting-started/')}>使いはじめる<Icon name="arrow" size={18} /></a>
           <a class="sp-button sp-button--lg sp-button--secondary" href="https://github.com/spst-tm/design-system"><Icon name="github" size={18} />GitHub</a>
@@ -190,153 +200,235 @@ const ascii = String.raw`        .            *
       </div>
     </section>
   </main>
+  <script is:inline>
+    // 流れ星（Speedstar）：ヒーローの奥を光の筋が斜めに走る。動きを減らす設定では止めた星だけ描く。
+    (function () {
+      var c = document.getElementById('lp-stars'); if (!c) return;
+      var x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W, H, stars = [], streaks = [];
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var cols = ['#5c86ff', '#3cc4ee', '#4fd9a0', '#ffd60a', '#ff3d9a'];
+      function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars = Array.from({ length: Math.round(W * H / 5200) }, function () { return { x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + .2, p: Math.random() * 6.28 }; }); }
+      function spawn() { var a = Math.PI * .82; streaks.push({ x: Math.random() * W * 1.2, y: -20 - Math.random() * H * .3, vx: Math.cos(a) * 9, vy: Math.sin(a) * 9, len: 120 + Math.random() * 180, life: 0, c: cols[(Math.random() * cols.length) | 0] }); }
+      var vis = true; new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(c);
+      function frame(t) {
+        x.clearRect(0, 0, W, H);
+        stars.forEach(function (s) { x.globalAlpha = still ? .6 : .35 + .35 * Math.sin(t / 900 + s.p); x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.28); x.fill(); });
+        x.globalAlpha = 1;
+        if (!still) {
+          if (Math.random() < .035 && streaks.length < 6) spawn();
+          streaks = streaks.filter(function (s) { s.x += s.vx; s.y += s.vy; s.life++; return s.y < H + 200 && s.x > -400; });
+          streaks.forEach(function (s) {
+            var n = Math.hypot(s.vx, s.vy), tx = s.x - s.vx / n * s.len, ty = s.y - s.vy / n * s.len;
+            var g = x.createLinearGradient(s.x, s.y, tx, ty); g.addColorStop(0, s.c); g.addColorStop(1, 'transparent');
+            x.strokeStyle = g; x.lineWidth = 2; x.lineCap = 'round'; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(tx, ty); x.stroke();
+            x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, 1.8, 0, 6.28); x.fill();
+          });
+          requestAnimationFrame(function loop(t2) { if (vis) frame(t2); else requestAnimationFrame(loop); });
+        }
+      }
+      size(); addEventListener('resize', size); requestAnimationFrame(frame);
+    })();
+    // 見えたら下からふわっと出す
+    (function () {
+      var els = document.querySelectorAll('[data-reveal]');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.dataset.reveal = 'in'; io.unobserve(e.target); } }); }, { threshold: .12 });
+      els.forEach(function (el) { el.dataset.reveal = 'wait'; io.observe(el); });
+    })();
+    // 数字：見えたときに 0 から数える（動きを減らす設定では数えない）
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var els = document.querySelectorAll('[data-count]');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          var el = e.target, to = +el.dataset.count, t0 = performance.now();
+          (function step(t) { var k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+        });
+      }, { threshold: .6 });
+      els.forEach(function (el) { el.textContent = '0'; io.observe(el); });
+    })();
+  </script>
 </Base>
 
 <style>
   .lp { overflow-x: clip; }
-  .lp-wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--space-8); }
+  .lp-wrap { max-width: 1360px; margin: 0 auto; padding-inline: var(--space-8); }
 
   /* ヒーロー */
-  .lp-hero { position: relative; padding: 140px 0 var(--space-16); overflow: hidden; }
-  .lp-hero__orb1 { --_size: 520px; top: -160px; right: -120px; }
-  .lp-hero__orb2 { --_size: 420px; bottom: -200px; left: 30%; opacity: .35; }
-  .lp-kicker { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-6); padding: 6px 14px 6px 10px; border-radius: var(--radius-full); background: var(--glass); border: 1px solid var(--glass-line); font: 500 13px/20px var(--font-mono); color: var(--fg-muted); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
-  :global(.lp-kicker__star) { width: 16px; height: 16px; }
-  .lp-title { position: relative; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(56px, 11.2vw, 168px); line-height: .92; letter-spacing: -0.055em; color: var(--fg); }
-  .lp-line { display: flex; align-items: center; gap: .12em; }
-  .lp-sticker { display: inline-grid; place-items: center; flex: none; }
-  .lp-sticker--pill { width: 1.5em; height: .82em; border-radius: 999px; background: var(--spark-yellow); color: var(--on-spark-yellow); transform: rotate(-6deg); box-shadow: 0 .04em 0 var(--fg); border: .025em solid var(--fg); }
-  :global(.lp-sticker__star) { width: .5em; height: .5em; animation: lp-spin 9s linear infinite; }
-  .lp-ja { display: block; margin-top: var(--space-6); font: 400 clamp(28px, 4vw, 56px)/1.2 var(--font-editorial); letter-spacing: 0; color: var(--fg); }
-  .lp-ja em { font-style: normal; padding: 0 .12em; background: linear-gradient(transparent 58%, var(--spark-pink) 58% 90%, transparent 90%); }
-  .lp-hero__foot { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-6) var(--space-12); align-items: end; margin-top: var(--space-12); }
-  .lp-lead { margin: 0; max-width: 560px; font-size: 18px; line-height: 30px; color: var(--fg-muted); }
-  .lp-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .lp-install { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: var(--space-3); height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--fg-muted); font: 400 14px/1 var(--font-mono); cursor: pointer; transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
-  .lp-install:hover { border-color: var(--line-strong); color: var(--fg); }
-  .lp-install { max-width: 100%; }
-  .lp-install code { color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lp-install__prompt { color: var(--primary); }
-  .lp-install[data-done] svg { color: var(--success); }
+  .lp-hero { position: relative; background: var(--bg-100); color: var(--fg); padding-top: 132px; overflow: hidden; }
+  .lp-hero__glow { position: absolute; inset: -20% -10% auto; height: 120%; background: var(--gradient-ambient); opacity: 1.4; pointer-events: none; }
+  .lp-hero__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-8); align-items: end; }
+  .lp-live { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; margin: 0; padding: 4px 12px; border-radius: var(--radius-full); border: 1px solid var(--glass-line); background: var(--glass); font: 500 12px/20px var(--font-mono); letter-spacing: .06em; color: var(--fg-muted); }
+  .lp-live__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--spark-lime); box-shadow: 0 0 0 4px color-mix(in srgb, var(--spark-lime) 25%, transparent); animation: lp-pulse 2s var(--ease-standard) infinite; }
+  .lp-title { margin: 0; font: 800 clamp(64px, 12.5vw, 200px)/.88 var(--font-display); letter-spacing: -0.06em; }
+  .lp-title__row { display: inline-flex; align-items: center; gap: .08em; }
+  .lp-title__star { display: inline-grid; width: .62em; height: .62em; color: var(--spark-yellow); animation: lp-spin 12s linear infinite; }
+  .lp-title__star :global(svg) { width: 100%; height: 100%; }
+  .lp-hero__sub { display: grid; gap: var(--space-3); padding-bottom: var(--space-3); }
+  .lp-hero__ja { margin: 0; font: 500 32px/1.3 "Shippori Mincho", var(--font-editorial); }
+  .lp-hero__lead { margin: 0; color: var(--fg-muted); font-size: 16px; line-height: 28px; }
+  .lp-hero__link { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; color: var(--fg); font: 700 15px/24px var(--font-sans); text-decoration: none; border-bottom: 1px solid var(--line-strong); transition: border-color var(--duration-fast) var(--ease-standard), gap var(--duration-fast) var(--ease-standard); }
+  .lp-hero__link:hover { border-color: var(--fg); gap: var(--space-3); }
 
-  .lp-floaters { position: absolute; inset: 0; pointer-events: none; }
-  .lp-f { position: absolute; display: grid; place-items: center; }
-  .lp-f--burst { top: 120px; right: 8%; width: 132px; height: 132px; color: var(--spark-red); animation: lp-spin 24s linear infinite; }
-  .lp-f--burst svg { position: absolute; inset: 0; fill: currentColor; }
-  .lp-f--burst b { position: relative; font: 800 22px/1 var(--font-display); color: var(--on-spark-red); letter-spacing: -0.04em; transform: rotate(-12deg); }
-  .lp-f--tag { top: 330px; right: 4%; padding: 10px 18px; border-radius: 12px; background: var(--spark-lime); color: var(--on-spark-lime); font: 400 28px/1 "Dela Gothic One", var(--font-display); transform: rotate(8deg); border: 2px solid var(--fg); box-shadow: 4px 4px 0 var(--fg); }
-  .lp-f--ring { top: 210px; right: 22%; width: 64px; height: 64px; border-radius: 50%; border: 10px solid var(--spark-cyan); animation: lp-bob 4s var(--ease-standard) infinite alternate; }
-  .lp-f--pixel { top: 460px; right: 18%; display: grid; grid-template-columns: repeat(3, 14px); gap: 0; transform: rotate(-8deg); }
-  .lp-f--pixel i { width: 14px; height: 14px; background: var(--spark-violet); }
-  .lp-f--pixel i:nth-child(2n) { background: transparent; }
-  .lp-f--star { top: 96px; right: 30%; width: 40px; color: var(--spark-orange); animation: lp-bob 3s var(--ease-standard) infinite alternate-reverse; }
-  .lp-f--star :global(svg) { width: 40px; height: 40px; }
+  .lp-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  [data-reveal="wait"] { opacity: 0; transform: translateY(32px); }
+  [data-reveal="in"] { opacity: 1; transform: none; transition: opacity var(--duration-slower) var(--ease-enter), transform var(--duration-slower) var(--ease-enter); }
+  .lp-reel .tile { transition: transform var(--duration-base) var(--ease-spring); }
+  .lp-reel .tile:hover { transform: translateY(-6px) rotate(-1.5deg); }
 
-  /* マーキー */
-  .lp-marquee { overflow: hidden; background: var(--spark-blue); color: var(--on-spark-blue); border-block: 2px solid var(--fg); }
-  .lp-marquee__track { display: flex; width: max-content; animation: lp-marquee 40s linear infinite; }
-  .lp-marquee__track span { display: inline-flex; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-6) var(--space-4) 0; font: 800 clamp(24px, 3vw, 40px)/1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
-  :global(.lp-marquee__star) { width: .8em; height: .8em; color: var(--spark-yellow); }
+  /* 写真 */
+  .tile--photo { width: 300px; background: var(--gray-3); }
+  .tile--photo img, .lp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lp-photos { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 260px 260px; gap: var(--space-4); }
+  .lp-photo { margin: 0; border-radius: var(--radius-xl); overflow: hidden; background: var(--bg-200); }
+  .lp-photo img { transition: transform var(--duration-slower) var(--ease-standard); }
+  .lp-photo:hover img { transform: scale(1.04); }
+  .lp-photo--0 { grid-row: span 2; }
 
-  /* セクション */
-  .lp-section { padding-top: 120px; }
-  .lp-sechead { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--space-2) var(--space-8); margin-bottom: var(--space-8); }
-  .lp-eyebrow { grid-column: 1 / -1; margin: 0; font: 500 13px/20px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
-  .lp-h2 { margin: 0; font: 800 clamp(32px, 4.4vw, 56px)/1.15 var(--font-sans); letter-spacing: -0.03em; font-feature-settings: "palt"; }
+  /* コラージュ */
+  .lp-reel { position: relative; z-index: 1; display: grid; gap: var(--space-4); margin-top: var(--space-12); padding-bottom: var(--space-16); }
+  .lp-reel__track { display: flex; width: max-content; animation: lp-reel 70s linear infinite; }
+  .lp-reel__track--rev { animation-direction: reverse; animation-duration: 80s; }
+  .lp-reel:hover .lp-reel__track { animation-play-state: paused; }
+  .lp-reel__set { display: flex; align-items: center; gap: var(--space-4); padding-right: var(--space-4); }
+  .tile { position: relative; flex: none; height: 240px; border-radius: var(--radius-xl); overflow: hidden; }
+  .lp-reel__track--rev .tile { height: 200px; }
+  .tile--street { width: 340px; background: var(--spark-yellow); }
+  .tile-street__big { position: absolute; left: -10px; bottom: -22px; font: 800 140px/1 var(--font-display); letter-spacing: -0.07em; color: #0a0a0b; transform: rotate(-7deg); }
+  .tile-street__tag { position: absolute; top: 22px; right: 20px; padding: 6px 12px; border-radius: 999px; background: #0a0a0b; color: var(--spark-lime); font: 800 13px/1 var(--font-display); transform: rotate(6deg); }
+  .tile--phone { width: 180px; padding: 10px; background: var(--gray-4); border-radius: 32px; }
+  .tile-phone__screen { height: 100%; border-radius: 24px; background: var(--bg-100); padding: 22px 14px; display: grid; align-content: start; gap: 2px; color: var(--fg); }
+  .tile-phone__label { margin: 0; font-size: 11px; color: var(--fg-muted); }
+  .tile-phone__num { margin: 0; font: 800 24px/1.2 var(--font-sans); font-variant-numeric: tabular-nums; }
+  .tile-phone__chg { margin: 0; font: 700 11px/1.4 var(--font-sans); color: var(--success); }
+  .tile-phone__spark { width: 100%; height: 40px; margin: 8px 0; }
+  .tile-phone__actions { display: flex; gap: 8px; }
+  .tile-phone__actions span { width: 32px; height: 32px; border-radius: 50%; background: var(--fill-strong); }
+  .tile-phone__actions span:first-child { background: var(--primary); }
+  .tile--type { width: 280px; background: #f4f1ea; color: #0a0a0b; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 20px; }
+  .tile-type__aa { font: 800 96px/1 var(--font-sans); letter-spacing: -0.04em; }
+  .tile-type__ja { font: 800 96px/1 var(--font-sans); }
+  .tile-type__name { grid-column: 1 / -1; align-self: end; font: 500 11px/1 var(--font-mono); opacity: .7; }
+  .tile--sparks { width: 200px; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tile--ascii { width: 320px; display: grid; place-items: center; background: #05070a; color: var(--spark-lime); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .tile--ascii pre { margin: 0; font: 400 12px/1.5 "M PLUS 1 Code", var(--font-mono); text-shadow: 0 0 10px color-mix(in srgb, var(--spark-lime) 50%, transparent); }
+  .tile--aurora { width: 300px; display: grid; align-content: end; padding: 22px; background: var(--gradient-aurora); color: #fff; }
+  .tile-aurora__en { font: 400 40px/1 var(--font-editorial); }
+  .tile--sticker { width: 240px; display: grid; place-items: center; background: var(--spark-pink); color: #0a0a0b; }
+  .tile--sticker :global(svg) { width: 140px; height: 140px; animation: lp-spin 16s linear infinite; }
+  .tile--game { width: 320px; background: var(--spark-violet); }
+  .tile-game__burst { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.16) 0 4deg, transparent 4deg 12deg); }
+  .tile-game__bubble { position: absolute; top: 34%; left: 50%; translate: -50% -50%; padding: 10px 18px; border-radius: 24px; background: #fff; color: #0a0a0b; border: 3px solid #0a0a0b; font: 800 28px/1 var(--font-display); letter-spacing: -0.04em; white-space: nowrap; rotate: -5deg; }
+  .tile-game__hp { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 14px; border: 3px solid #0a0a0b; background: #0a0a0b; border-radius: 4px; }
+  .tile-game__hp i { display: block; width: 72%; height: 100%; background: var(--spark-lime); }
+  .tile--ui { width: 300px; display: grid; align-content: center; gap: 12px; padding: 22px; background: var(--gray-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .tile-ui__row { display: flex; gap: 8px; }
+  .tile-ui__row .sp-button { pointer-events: none; }
+  .tile-ui__toast { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--radius-md); background: var(--glass-strong); box-shadow: var(--shadow-glass); font: 700 13px/1 var(--font-sans); }
+  .tile-ui__toast span { margin-left: auto; color: var(--primary); }
+  .tile--count { width: 240px; display: grid; align-content: center; justify-items: start; padding: 24px; background: var(--spark-green); color: var(--on-spark-green); }
+  .tile-count__n { font: 800 84px/1 var(--font-display); letter-spacing: -0.06em; }
+  .tile-count__n small { font-size: .35em; letter-spacing: 0; }
+  .tile-count__l { font: 500 13px/1 var(--font-mono); }
+  .tile--prompt { width: 380px; display: grid; place-items: center; padding: 24px; background: var(--gradient-ambient), var(--gray-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .tile-prompt__bar { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 6px 6px 18px; border-radius: var(--radius-full); background: var(--surface); box-shadow: 0 0 0 2px transparent, 0 0 24px color-mix(in srgb, var(--glow-2) 45%, transparent); border: 1.5px solid var(--glow-2); font: 400 14px/1 var(--font-sans); color: var(--fg); }
+  .tile-prompt__go { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border-radius: 50%; background: var(--gradient-glow); color: #fff; font-weight: 700; }
+  .tile--ramp { width: 260px; display: grid; grid-template-columns: repeat(12, 1fr); }
+  .tile--thumb { width: 360px; display: grid; align-content: space-between; padding: 22px; background: var(--spark-orange); color: #0a0a0b; }
+  .tile-thumb__no { font: 500 12px/1 var(--font-mono); }
+  .tile-thumb__t { font: 400 30px/1.25 "Dela Gothic One", var(--font-display); }
+  .tile--icons { width: 220px; display: grid; grid-template-columns: repeat(3, 1fr); place-items: center; padding: 18px; background: var(--gray-3); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
 
-  .lp-bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 220px; gap: var(--space-3); }
-  .lp-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-1); padding: var(--space-6); border-radius: var(--radius-xl); background: var(--c); color: var(--on); text-decoration: none; overflow: hidden; transition: transform var(--duration-base) var(--ease-spring); }
-  .lp-tile:hover { transform: translateY(-4px) rotate(-.6deg); }
-  .lp-tile:active { transform: translateY(0); }
-  .lp-tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .lp-tile__n { position: absolute; top: -.12em; right: .06em; font: 800 clamp(96px, 11vw, 168px)/1 var(--font-display); letter-spacing: -0.06em; opacity: .9; }
-  .lp-tile__en { position: relative; font: 800 clamp(20px, 2vw, 28px)/1.1 var(--font-display); letter-spacing: -0.03em; }
-  .lp-tile__ja { position: relative; font: 700 15px/22px var(--font-sans); }
-  .lp-tile--0 { grid-column: span 3; grid-row: span 2; }
-  .lp-tile--0 .lp-tile__n { font-size: clamp(160px, 20vw, 300px); }
-  .lp-tile--3 .lp-tile__n, .lp-tile--4 .lp-tile__n, .lp-tile--5 .lp-tile__n { font-size: clamp(72px, 7vw, 112px); }
-  .lp-tile--0 .lp-tile__en { font-size: clamp(32px, 3.6vw, 52px); }
-  .lp-tile--1, .lp-tile--2 { grid-column: span 3; }
-  .lp-tile--3, .lp-tile--4, .lp-tile--5 { grid-column: span 2; }
+  /* 使命と数字 */
+  .lp-mission { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-8) var(--space-16); padding-top: 140px; }
+  .lp-mission__title { margin: 0; font: 800 clamp(40px, 5.6vw, 80px)/1.1 var(--font-sans); letter-spacing: -0.04em; font-feature-settings: "palt"; }
+  .lp-mission__side { display: grid; align-content: end; gap: var(--space-4); }
+  .lp-mission__text { margin: 0; font-size: 18px; line-height: 32px; color: var(--fg-muted); }
+  .lp-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); margin: var(--space-8) 0 0; border-top: 1px solid var(--line); }
+  .lp-stat { padding: var(--space-6) var(--space-6) 0 0; }
+  .lp-stat + .lp-stat { padding-left: var(--space-6); border-left: 1px solid var(--line); }
+  .lp-stat__label { font: 700 14px/20px var(--font-sans); }
+  .lp-stat__n { margin: var(--space-2) 0 0; font: 800 clamp(56px, 6vw, 96px)/1 var(--font-display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+  .lp-stat__sub { margin: var(--space-2) 0 0; font-size: 13px; color: var(--fg-muted); }
 
-  .lp-inside { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
-  .lp-box { display: grid; grid-template-rows: 240px auto 1fr; gap: var(--space-1); padding: var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-1); color: var(--fg); text-decoration: none; transition: box-shadow var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
-  .lp-box:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
-  .lp-box:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .lp-box__art { position: relative; display: grid; align-content: center; gap: var(--space-3); margin-bottom: var(--space-3); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--bg-200); overflow: hidden; }
-  .lp-box__t { margin: 0; padding: 0 var(--space-2); font: 700 18px/28px var(--font-sans); }
-  .lp-box__t span { font: 500 13px/1 var(--font-mono); color: var(--fg-muted); }
-  .lp-box__d { margin: 0; padding: 0 var(--space-2); font-size: 14px; line-height: 22px; color: var(--fg-muted); }
-  .lp-swatches { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
-  .lp-swatches span { aspect-ratio: 1 / 1.6; border-radius: var(--radius-sm); }
-  .lp-ramp { display: grid; grid-template-columns: repeat(12, 1fr); height: 28px; border-radius: var(--radius-sm); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
-  .lp-parts { justify-items: start; }
-  .lp-parts__row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
-  .lp-parts .sp-button { pointer-events: none; }
-  .lp-parts__toast { position: static; transform: none; }
-  .lp-shot { padding: 0; align-content: start; }
-  .lp-shot iframe { width: 1440px; height: 900px; border: 0; transform: scale(.19); transform-origin: 0 0; pointer-events: none; }
-  .lp-ai { background: var(--gradient-ambient), var(--bg-200); }
-  .lp-ai .sp-glow-prompt { width: 100%; }
-  .lp-ai__typed { display: flex; align-items: center; color: var(--fg); white-space: nowrap; overflow: hidden; }
-  .lp-ai__typed::after { content: ""; width: 2px; height: 1.2em; margin-left: 2px; background: var(--primary); animation: lp-caret 1s steps(1) infinite; }
-  .lp-ai__file { font: 400 12px/16px var(--font-mono); color: var(--fg-muted); }
+  /* セクション共通 */
+  .lp-section { padding-top: 140px; }
+  .lp-sechead { display: flex; align-items: end; justify-content: space-between; gap: var(--space-8); margin-bottom: var(--space-8); }
+  .lp-h2 { margin: 0; font: 800 clamp(36px, 4.6vw, 64px)/1.1 var(--font-sans); letter-spacing: -0.04em; font-feature-settings: "palt"; }
+  .lp-sechead__text { margin: 0; color: var(--fg-muted); }
 
-  /* 表現のモード */
-  .lp-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
-  .lp-mode { margin: 0; }
-  .lp-mode figcaption { margin-top: var(--space-3); font-size: 14px; color: var(--fg-muted); }
-  .lp-mode figcaption b { margin-right: var(--space-2); color: var(--fg); font: 800 14px/1 var(--font-display); letter-spacing: -0.02em; }
-  .lp-mode__art { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-xl); overflow: hidden; }
-  .lp-mode--street .lp-mode__art { background: var(--spark-yellow); color: var(--on-spark-yellow); }
-  .lp-street__big { position: absolute; left: -2%; bottom: -8%; font: 800 clamp(96px, 15vw, 210px)/1 var(--font-display); letter-spacing: -0.07em; color: #0a0a0b; transform: rotate(-7deg); -webkit-text-stroke: 0; }
-  .lp-street__ja { position: absolute; top: 9%; right: 7%; font: 400 clamp(28px, 3.4vw, 46px)/1.1 "Dela Gothic One", var(--font-display); text-align: right; color: var(--spark-pink); -webkit-text-stroke: 2px #0a0a0b; paint-order: stroke fill; transform: rotate(4deg); }
-  .lp-street__drip { position: absolute; top: 0; left: 18%; width: 18px; height: 42%; border-radius: 0 0 9px 9px; background: var(--spark-blue); box-shadow: 34px -30px 0 -4px var(--spark-blue), 62px -60px 0 -2px var(--spark-blue); }
-  .lp-street__sticker { position: absolute; top: 46%; right: 10%; padding: 8px 14px; border-radius: 999px; background: #0a0a0b; color: var(--spark-lime); font: 800 15px/1 var(--font-display); letter-spacing: -0.02em; transform: rotate(-10deg); }
-  .lp-mode--game .lp-mode__art { background: var(--spark-violet); color: var(--on-spark-violet); }
-  .lp-game__burst { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.16) 0 4deg, transparent 4deg 12deg); animation: lp-spin 60s linear infinite; }
-  .lp-game__bubble { position: absolute; top: 12%; left: 8%; padding: 12px 22px; border-radius: 28px; background: #fff; color: #0a0a0b; border: 3px solid #0a0a0b; font: 800 clamp(22px, 2.6vw, 34px)/1 var(--font-display); letter-spacing: -0.04em; transform: rotate(-5deg); }
-  .lp-game__bubble::after { content: ""; position: absolute; left: 30px; bottom: -18px; border: 9px solid transparent; border-top: 12px solid #0a0a0b; }
-  .lp-game__ja { position: absolute; right: 8%; bottom: 22%; font: 400 clamp(28px, 3.4vw, 48px)/1.15 "Dela Gothic One", var(--font-display); text-align: right; color: var(--spark-yellow); text-shadow: 4px 4px 0 #0a0a0b; }
-  .lp-game__hp { position: absolute; left: 8%; right: 8%; bottom: 9%; height: 16px; border: 3px solid #0a0a0b; background: #0a0a0b; border-radius: 4px; }
-  .lp-game__hp i { display: block; height: 100%; background: var(--spark-lime); }
-  .lp-mode--ascii .lp-mode__art { display: grid; place-items: center; background: #0a0b0f; color: var(--spark-lime); }
-  .lp-mode--ascii pre { margin: 0; font: 400 clamp(11px, 1.15vw, 16px)/1.45 "M PLUS 1 Code", var(--font-mono); white-space: pre; text-shadow: 0 0 12px color-mix(in srgb, var(--spark-lime) 50%, transparent); }
-  .lp-mode--gradient .lp-mode__art { display: grid; align-content: end; padding: 7%; background: var(--gradient-aurora); color: #fff; }
-  .lp-grad__en { font: 400 clamp(40px, 5vw, 72px)/1 var(--font-editorial); letter-spacing: -0.01em; }
-  .lp-grad__ja { margin-top: var(--space-3); font: 500 clamp(15px, 1.4vw, 20px)/1.5 "Shippori Mincho", var(--font-editorial); }
+  .lp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6) var(--space-4); }
+  .lp-card { display: grid; gap: var(--space-3); color: var(--fg); text-decoration: none; }
+  .lp-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-xl); }
+  .lp-card__art { position: relative; aspect-ratio: 3 / 2; border-radius: var(--radius-xl); overflow: hidden; display: grid; align-content: center; gap: var(--space-3); padding: var(--space-8); background: var(--bg-200); box-shadow: inset 0 0 0 1px var(--line); transition: transform var(--duration-base) var(--ease-standard); }
+  .lp-card:hover .lp-card__art { transform: scale(.985); }
+  .lp-card__body { display: grid; gap: 2px; }
+  .lp-card__tag { margin: 0; font: 500 12px/16px var(--font-mono); color: var(--fg-muted); }
+  .lp-card__t { margin: 0; font: 700 20px/28px var(--font-sans); }
+  .lp-card__d { margin: 0; color: var(--fg-muted); font-size: 14px; line-height: 22px; }
+  .art-swatches { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; }
+  .art-swatches span { aspect-ratio: 1 / 1.4; border-radius: var(--radius-sm); }
+  .art-ramp { display: grid; grid-template-columns: repeat(12, 1fr); height: 28px; border-radius: var(--radius-sm); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .art-parts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3); transform: scale(1.4); }
+  .art-parts .sp-button { pointer-events: none; }
+  .lp-art--screens { padding: 0; align-content: start; background: #0a0b0f; }
+  .lp-art--screens iframe { width: 1440px; height: 900px; border: 0; transform: scale(.29); transform-origin: 0 0; pointer-events: none; }
+  .lp-art--ai { background: var(--gradient-ambient), var(--bg-200); }
+  .art-ai { display: grid; gap: 6px; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--glass-strong); box-shadow: var(--shadow-glass); }
+  .art-ai code { font: 400 13px/20px var(--font-mono); }
+  .art-ai code:first-child { color: var(--primary); }
+  .lp-art--writing { justify-items: center; background: var(--spark-cyan); color: #0a0a0b; }
+  .art-writing { display: flex; align-items: center; gap: var(--space-6); font: 800 44px/1 var(--font-sans); }
+  .art-writing s { opacity: .4; text-decoration-thickness: 4px; }
+  .art-writing b { padding: 12px 22px; border-radius: var(--radius-lg); background: #0a0a0b; color: #fff; font-size: 30px; }
+  .lp-art--graphics { background: var(--gradient-aurora); }
+  .art-graphics span { font: 800 120px/1 var(--font-display); letter-spacing: -0.07em; color: #fff; text-align: center; mix-blend-mode: overlay; }
+
+  .lp-rail { display: flex; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(var(--space-8), calc((100vw - 1360px) / 2 + var(--space-8))) var(--space-4); scrollbar-width: none; }
+  .lp-rail:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .lp-pcard { position: relative; flex: none; width: min(420px, 80vw); aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2); padding: var(--space-8); border-radius: var(--radius-xl); background: var(--c); color: var(--on); text-decoration: none; overflow: hidden; scroll-snap-align: start; transition: transform var(--duration-base) var(--ease-spring); }
+  .lp-pcard:hover { transform: translateY(-6px) rotate(-1deg); }
+  .lp-pcard:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .lp-pcard__n { position: absolute; top: .02em; right: .06em; font: 800 200px/1 var(--font-display); letter-spacing: -0.07em; }
+  .lp-pcard__en { font: 800 36px/1.05 var(--font-display); letter-spacing: -0.04em; }
+  .lp-pcard__ja { font: 700 16px/24px var(--font-sans); }
 
   /* 締め */
-  .lp-end { margin-top: 140px; background: var(--bg-100); color: var(--fg); position: relative; overflow: hidden; }
-  .lp-end::before { content: ""; position: absolute; inset: 0; background: var(--gradient-ambient); }
-  .lp-end__in { position: relative; padding-top: 120px; padding-bottom: var(--space-8); }
-  .lp-end__title { margin: var(--space-4) 0 var(--space-8); font: 800 clamp(64px, 12vw, 180px)/.95 var(--font-display); letter-spacing: -0.06em; }
-  .lp-end__title span { padding-right: .12em; background: var(--gradient-glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lp-end { position: relative; margin-top: 140px; background: var(--bg-100); color: var(--fg); overflow: hidden; }
+  .lp-hero__glow--end { inset: 0; height: auto; }
+  .lp-end__in { position: relative; padding-top: 140px; padding-bottom: var(--space-8); }
+  .lp-end__title { margin: 0 0 var(--space-8); font: 800 clamp(56px, 9vw, 140px)/1 var(--font-sans); letter-spacing: -0.05em; font-feature-settings: "palt"; }
+  .lp-end__title span { padding-right: .1em; background: var(--gradient-glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lp-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .lp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); margin-top: 120px; padding-top: var(--space-6); border-top: 1px solid var(--line); color: var(--fg-muted); font-size: 13px; }
   .lp-foot nav { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-right: auto; }
   .lp-foot nav a { color: var(--fg-muted); text-decoration: none; }
   .lp-foot nav a:hover { color: var(--fg); }
 
   @keyframes lp-spin { to { transform: rotate(360deg); } }
-  @keyframes lp-bob { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
-  @keyframes lp-marquee { to { transform: translateX(-50%); } }
-  @keyframes lp-caret { 50% { opacity: 0; } }
+  @keyframes lp-reel { to { transform: translateX(-50%); } }
+  @keyframes lp-pulse { 50% { box-shadow: 0 0 0 8px transparent; } }
   @media (prefers-reduced-motion: reduce) {
-    .lp *, .lp *::after { animation: none !important; }
+    .lp *, .lp :global(*) { animation: none !important; }
   }
 
-  @media (max-width: 1100px) {
-    .lp-inside { grid-template-columns: repeat(2, 1fr); }
-    .lp-floaters { display: none; }
+  @media (max-width: 1000px) {
+    .lp-hero__in, .lp-mission { grid-template-columns: 1fr; }
+    .lp-cards { grid-template-columns: repeat(2, 1fr); }
+    .lp-stats { grid-template-columns: 1fr 1fr; }
+    .lp-stat:nth-child(odd) { border-left: 0; padding-left: 0; }
   }
-  @media (max-width: 760px) {
-    .lp-wrap { padding: 0 var(--space-4); }
-    .lp-hero { padding-top: 112px; }
-    .lp-hero__foot, .lp-sechead { grid-template-columns: 1fr; }
-    .lp-bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
-    .lp-tile--0 { grid-column: span 2; }
-    .lp-tile--1, .lp-tile--2, .lp-tile--3, .lp-tile--4, .lp-tile--5 { grid-column: span 1; }
-    .lp-tile { padding: var(--space-4); }
-    .lp-inside, .lp-modes { grid-template-columns: 1fr; }
+  @media (max-width: 640px) {
+    .lp-wrap { padding-inline: var(--space-4); }
+    .lp-hero { padding-top: 104px; }
+    .lp-cards { grid-template-columns: 1fr; }
+    .lp-photos { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-rows: 160px; }
+    .lp-photo--0 { grid-column: span 2; grid-row: auto; height: 240px; }
+    .lp-sechead { flex-direction: column; align-items: start; }
+    .lp-reel { zoom: .7; }
+    .lp-pcard__n { font-size: 140px; }
   }
 </style>

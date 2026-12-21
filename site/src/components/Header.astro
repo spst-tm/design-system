@@ -11,7 +11,7 @@ const links = [
   ['コンポーネント', '/components/'], ['画面', '/screens/'], ['AI', '/ai/'],
 ];
 ---
-<header class:list={['doc-header sp-glass', { 'doc-header--overlay': overlay }]}>
+<header class:list={['doc-header sp-glass', { 'doc-header--overlay': overlay }]} data-theme={overlay ? 'dark' : undefined}>
   <button class="sp-button sp-button--ghost sp-button--icon doc-header__menu" type="button" aria-label="メニュー" aria-controls="doc-nav" onclick="document.body.classList.toggle('doc-nav-open')"><Icon name="menu" /></button>
   <a class="sp-wordmark" href={withBase('/')}><Star class="sp-wordmark__star" id="hdr-star" />spica</a>
   <span class="sp-badge doc-header__ver">v{pkg.version}</span>

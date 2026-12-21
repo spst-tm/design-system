@@ -6,6 +6,7 @@ a { color: inherit; }
 
 /* ── ヘッダー ── */
 .doc-header {
+  color: var(--fg);
   position: sticky; top: 0; z-index: var(--z-sticky);
   display: flex; align-items: center; gap: var(--space-3);
   height: 64px; padding: 0 var(--space-6);
