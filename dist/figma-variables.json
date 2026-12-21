@@ -9,57 +9,75 @@
       ],
       "variables": [
         {
-          "name": "surface-100",
+          "name": "bg-100",
           "type": "COLOR",
-          "description": "ページの地。和紙のような温かいオフホワイト。ダークでは墨色。",
-          "values": {
-            "Light": "#f7f5f0",
-            "Dark": "#17181a"
-          }
-        },
-        {
-          "name": "surface-200",
-          "type": "COLOR",
-          "description": "カード・モーダル・入力欄など一段持ち上がった面。",
+          "description": "ページの地。Vercel のように白／漆黒をベースに、色は意味があるときだけ載せる。",
           "values": {
             "Light": "#ffffff",
-            "Dark": "#202225"
+            "Dark": "#0a0a0b"
           }
         },
         {
-          "name": "surface-000",
+          "name": "bg-200",
           "type": "COLOR",
-          "description": "サイドバー・コードブロックなど沈んだ面。",
+          "description": "セクションの切り替え・サイドバーなど、地をわずかに分けたい面。",
           "values": {
-            "Light": "#eeebe4",
-            "Dark": "#111214"
+            "Light": "#fafafa",
+            "Dark": "#111113"
           }
         },
         {
-          "name": "ink",
+          "name": "surface",
           "type": "COLOR",
-          "description": "本文・見出しのテキスト。surface 全段で 14:1 以上。",
+          "description": "カード・モーダル・入力欄など持ち上がった面。ライトでは影とリングで、ダークでは明度で浮かせる。",
           "values": {
-            "Light": "#1c1d1f",
-            "Dark": "#ecebe7"
+            "Light": "#ffffff",
+            "Dark": "#18181b"
           }
         },
         {
-          "name": "ink-muted",
+          "name": "fill-subtle",
           "type": "COLOR",
-          "description": "補足テキスト・ラベル・プレースホルダー。surface 上で 5.8:1 以上。",
+          "description": "ニュートラルなボタン・タグの地、行のホバー。",
           "values": {
-            "Light": "#5c5f66",
-            "Dark": "#a3a6ad"
+            "Light": "#f4f4f5",
+            "Dark": "#1f1f23"
+          }
+        },
+        {
+          "name": "fill-strong",
+          "type": "COLOR",
+          "description": "押下中・選択中のニュートラルな地。",
+          "values": {
+            "Light": "#e9e9eb",
+            "Dark": "#2a2a2f"
+          }
+        },
+        {
+          "name": "fg",
+          "type": "COLOR",
+          "description": "本文・見出し。どの面の上でも 14:1 以上。",
+          "values": {
+            "Light": "#0a0a0b",
+            "Dark": "#ededee"
+          }
+        },
+        {
+          "name": "fg-muted",
+          "type": "COLOR",
+          "description": "補足テキスト・ラベル・プレースホルダー（4.5:1 以上）。",
+          "values": {
+            "Light": "#62626a",
+            "Dark": "#a0a0a8"
           }
         },
         {
           "name": "line",
           "type": "COLOR",
-          "description": "区切り線・カードの枠などの装飾的なヘアライン。情報を担わせない。",
+          "description": "カードの枠・区切り線などの装飾的なヘアライン。情報を担わせない。",
           "values": {
-            "Light": "#e2ded5",
-            "Dark": "#2e3135"
+            "Light": "#e9e9eb",
+            "Dark": "#232327"
           }
         },
         {
@@ -67,62 +85,116 @@
           "type": "COLOR",
           "description": "入力欄・チェックボックスなど操作できる要素の枠線（3:1 以上）。",
           "values": {
-            "Light": "#8a8d94",
-            "Dark": "#74787f"
+            "Light": "#8f8f96",
+            "Dark": "#6b6b73"
           }
         },
         {
-          "name": "brand",
+          "name": "primary",
           "type": "COLOR",
-          "description": "藍。主ボタン・リンク・選択状態。1 画面の主役アクションは 1 つだけ。",
+          "description": "シグナルブルー。主アクション・リンク・選択状態。1 画面の主役は 1 つ。",
           "values": {
-            "Light": "#24507a",
-            "Dark": "#7fb0dd"
+            "Light": "#1f5cff",
+            "Dark": "#6f9bff"
           }
         },
         {
-          "name": "on-brand",
+          "name": "primary-hover",
           "type": "COLOR",
-          "description": "brand を地にしたときのテキスト・アイコン（8:1 前後）。",
+          "description": "primary のホバー・押下。",
+          "values": {
+            "Light": "#1a4fd9",
+            "Dark": "#8fb1ff"
+          }
+        },
+        {
+          "name": "on-primary",
+          "type": "COLOR",
+          "description": "primary を地にしたときの文字・アイコン。",
           "values": {
             "Light": "#ffffff",
-            "Dark": "#0e1824"
+            "Dark": "#0a0a0b"
           }
         },
         {
-          "name": "brand-tint",
+          "name": "primary-wash",
           "type": "COLOR",
-          "description": "選択行・ハイライト・タグの淡い地。上には ink を載せる。",
+          "description": "選択行・情報バナーなど primary の淡い地。上には fg を載せる。",
           "values": {
-            "Light": "#e3ebf3",
-            "Dark": "#1d2a37"
+            "Light": "#eef3ff",
+            "Dark": "#101a33"
           }
         },
         {
-          "name": "accent",
+          "name": "inverse",
           "type": "COLOR",
-          "description": "朱。新着バッジ・ロゴ周りなど、ごく少量の差し色。状態（エラー等）には使わない。",
+          "description": "反転面。モノクロの強いボタン、ツールチップ、トースト。",
           "values": {
-            "Light": "#c2410c",
-            "Dark": "#ff8a5c"
+            "Light": "#0a0a0b",
+            "Dark": "#ededee"
+          }
+        },
+        {
+          "name": "on-inverse",
+          "type": "COLOR",
+          "description": "inverse の上の文字・アイコン。",
+          "values": {
+            "Light": "#ffffff",
+            "Dark": "#0a0a0b"
           }
         },
         {
           "name": "danger",
           "type": "COLOR",
-          "description": "エラー・削除などの破壊的操作。必ずアイコンか文言を添え、色だけで伝えない。",
+          "description": "エラー・削除などの破壊的操作。色だけで伝えず文言かアイコンを添える。",
           "values": {
-            "Light": "#b42318",
-            "Dark": "#f97066"
+            "Light": "#c42b1c",
+            "Dark": "#ff7a6e"
+          }
+        },
+        {
+          "name": "danger-wash",
+          "type": "COLOR",
+          "description": "エラーバナー・入力エラーの淡い地。",
+          "values": {
+            "Light": "#fdf0ee",
+            "Dark": "#2a1210"
           }
         },
         {
           "name": "success",
           "type": "COLOR",
-          "description": "完了・保存済みなどの成功状態。",
+          "description": "完了・保存済みなど成功状態。",
           "values": {
-            "Light": "#1e7a46",
-            "Dark": "#5cc98a"
+            "Light": "#16794a",
+            "Dark": "#4cc38a"
+          }
+        },
+        {
+          "name": "success-wash",
+          "type": "COLOR",
+          "description": "成功バナーの淡い地。",
+          "values": {
+            "Light": "#ecf7f1",
+            "Dark": "#0f2219"
+          }
+        },
+        {
+          "name": "warning",
+          "type": "COLOR",
+          "description": "注意。取り消せるが確認が要る状態。",
+          "values": {
+            "Light": "#9a5b00",
+            "Dark": "#f0b54a"
+          }
+        },
+        {
+          "name": "warning-wash",
+          "type": "COLOR",
+          "description": "注意バナーの淡い地。",
+          "values": {
+            "Light": "#fdf5e6",
+            "Dark": "#261c09"
           }
         },
         {
@@ -131,11 +203,38 @@
           "description": "キーボードフォーカスのリング（2px、要素から 2px 離す）。",
           "values": {
             "Light": {
-              "alias": "brand"
+              "alias": "primary"
             },
             "Dark": {
-              "alias": "brand"
+              "alias": "primary"
             }
+          }
+        },
+        {
+          "name": "ai-1",
+          "type": "COLOR",
+          "description": "AI グラデーションの始点（青）。AI が生成・提案した要素にだけ使う。",
+          "values": {
+            "Light": "#3d6bff",
+            "Dark": "#5c86ff"
+          }
+        },
+        {
+          "name": "ai-2",
+          "type": "COLOR",
+          "description": "AI グラデーションの中間（シアン）。",
+          "values": {
+            "Light": "#12a8d8",
+            "Dark": "#3cc4ee"
+          }
+        },
+        {
+          "name": "ai-3",
+          "type": "COLOR",
+          "description": "AI グラデーションの終点（ミント）。紫に寄せず、自分らしい AI 表現にする。",
+          "values": {
+            "Light": "#2fc48a",
+            "Dark": "#4fd9a0"
           }
         }
       ]
@@ -157,7 +256,7 @@
         {
           "name": "spacing/space-2",
           "type": "FLOAT",
-          "description": "関連の強い要素同士（ボタン内の上下、タグ間）。",
+          "description": "関連の強い要素同士、ボタン内の上下。",
           "values": {
             "Default": 8
           }
@@ -165,7 +264,7 @@
         {
           "name": "spacing/space-3",
           "type": "FLOAT",
-          "description": "フォーム要素の内側余白、リスト行の上下。",
+          "description": "フォーム要素の内側、リスト行の上下。",
           "values": {
             "Default": 12
           }
@@ -173,9 +272,17 @@
         {
           "name": "spacing/space-4",
           "type": "FLOAT",
-          "description": "カードの内側余白・要素間の基本単位。",
+          "description": "カードの内側・要素間の基本単位。",
           "values": {
             "Default": 16
+          }
+        },
+        {
+          "name": "spacing/space-5",
+          "type": "FLOAT",
+          "description": "カード内のブロック間。",
+          "values": {
+            "Default": 20
           }
         },
         {
@@ -197,39 +304,55 @@
         {
           "name": "spacing/space-12",
           "type": "FLOAT",
-          "description": "ページ上下の余白・大きな区切り。",
+          "description": "ページ上下の余白。",
           "values": {
             "Default": 48
           }
         },
         {
+          "name": "spacing/space-16",
+          "type": "FLOAT",
+          "description": "LP のセクション間。",
+          "values": {
+            "Default": 64
+          }
+        },
+        {
           "name": "radius/radius-sm",
           "type": "FLOAT",
-          "description": "タグ・チェックボックス・小さな要素。",
+          "description": "タグ・チェックボックス・小さなボタン。",
           "values": {
-            "Default": 4
+            "Default": 6
           }
         },
         {
           "name": "radius/radius-md",
           "type": "FLOAT",
-          "description": "ボタン・入力欄・カード。既定値。",
+          "description": "ボタン・入力欄。既定値。",
           "values": {
-            "Default": 8
+            "Default": 10
           }
         },
         {
           "name": "radius/radius-lg",
           "type": "FLOAT",
+          "description": "カード・ポップオーバー。",
+          "values": {
+            "Default": 14
+          }
+        },
+        {
+          "name": "radius/radius-xl",
+          "type": "FLOAT",
           "description": "モーダル・シート・大きなパネル。",
           "values": {
-            "Default": 16
+            "Default": 20
           }
         },
         {
           "name": "radius/radius-full",
           "type": "FLOAT",
-          "description": "アバター・ピル型のバッジ。",
+          "description": "アバター・ピル型のバッジ・AI 入力欄。",
           "values": {
             "Default": 9999
           }
@@ -240,52 +363,68 @@
   "textStyles": [
     {
       "name": "display",
-      "fontFamily": "Inter, \"Noto Sans JP\", system-ui, sans-serif",
-      "fontSize": "40px",
-      "lineHeight": "52px",
-      "fontWeight": 700,
-      "letterSpacing": "-0.01em"
+      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontSize": "56px",
+      "lineHeight": "64px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.03em"
+    },
+    {
+      "name": "headline",
+      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontSize": "36px",
+      "lineHeight": "44px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.02em"
     },
     {
       "name": "title",
-      "fontFamily": "Inter, \"Noto Sans JP\", system-ui, sans-serif",
-      "fontSize": "28px",
-      "lineHeight": "40px",
-      "fontWeight": 700
+      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontSize": "24px",
+      "lineHeight": "32px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.01em"
     },
     {
       "name": "heading",
-      "fontFamily": "Inter, \"Noto Sans JP\", system-ui, sans-serif",
-      "fontSize": "20px",
-      "lineHeight": "30px",
+      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontSize": "18px",
+      "lineHeight": "28px",
       "fontWeight": 600
     },
     {
       "name": "body",
-      "fontFamily": "Inter, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "16px",
       "lineHeight": "28px",
       "fontWeight": 400
     },
     {
       "name": "body-sm",
-      "fontFamily": "Inter, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "14px",
       "lineHeight": "22px",
       "fontWeight": 400
     },
     {
-      "name": "caption",
-      "fontFamily": "Inter, \"Noto Sans JP\", system-ui, sans-serif",
-      "fontSize": "12px",
-      "lineHeight": "18px",
+      "name": "label",
+      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "20px",
       "fontWeight": 500
     },
     {
+      "name": "caption",
+      "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
+      "fontSize": "12px",
+      "lineHeight": "18px",
+      "fontWeight": 400
+    },
+    {
       "name": "code",
-      "fontFamily": "\"JetBrains Mono\", ui-monospace, monospace",
-      "fontSize": "14px",
-      "lineHeight": "22px",
+      "fontFamily": "\"Geist Mono\", ui-monospace, monospace",
+      "fontSize": "13px",
+      "lineHeight": "20px",
       "fontWeight": 400
     }
   ],
@@ -293,15 +432,22 @@
     {
       "name": "shadow-1",
       "values": {
-        "light": "0 1px 2px rgba(28,29,31,0.06), 0 1px 3px rgba(28,29,31,0.08)",
-        "dark": "0 1px 2px rgba(0,0,0,0.4)"
+        "light": "0 0 0 1px rgba(10,10,11,0.06), 0 1px 2px rgba(10,10,11,0.06)",
+        "dark": "0 0 0 1px rgba(255,255,255,0.08), 0 1px 2px rgba(0,0,0,0.5)"
       }
     },
     {
       "name": "shadow-2",
       "values": {
-        "light": "0 8px 24px rgba(28,29,31,0.12)",
-        "dark": "0 8px 24px rgba(0,0,0,0.5)"
+        "light": "0 0 0 1px rgba(10,10,11,0.06), 0 4px 12px rgba(10,10,11,0.08)",
+        "dark": "0 0 0 1px rgba(255,255,255,0.08), 0 4px 12px rgba(0,0,0,0.5)"
+      }
+    },
+    {
+      "name": "shadow-3",
+      "values": {
+        "light": "0 0 0 1px rgba(10,10,11,0.06), 0 16px 40px rgba(10,10,11,0.16)",
+        "dark": "0 0 0 1px rgba(255,255,255,0.08), 0 16px 40px rgba(0,0,0,0.6)"
       }
     }
   ]

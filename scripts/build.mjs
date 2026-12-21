@@ -41,6 +41,10 @@ for (const th of themes.slice(1)) {
 const flat = [...src.spacing.tokens, ...src.radius.tokens];
 css += `:root {\n${flat.map((t) => `  --${t.name}: ${t.value};`).join('\n')}\n`;
 css += Object.entries(src.type.families).map(([k, v]) => `  --font-${k}: ${v};`).join('\n') + '\n}\n\n';
+// AI グラデーション（ai-1..ai-3 があるときだけ）
+if (['ai-1', 'ai-2', 'ai-3'].every((n) => src.color.tokens.some((t) => t.name === n))) {
+  css += `:root {\n  --gradient-ai: linear-gradient(120deg, var(--ai-1), var(--ai-2) 55%, var(--ai-3));\n}\n\n`;
+}
 for (const g of src.type.groups) {
   for (const s of g.styles) {
     css += `.text-${s.name} {\n  font-family: var(--font-${s.family ?? g.family});\n  font-size: ${s.fontSize};\n  line-height: ${s.lineHeight};\n  font-weight: ${s.fontWeight};\n`;
