@@ -948,7 +948,7 @@
   "textStyles": [
     {
       "name": "display",
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP Display\", \"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "56px",
       "lineHeight": "64px",
       "fontWeight": 800,
@@ -957,7 +957,7 @@
     },
     {
       "name": "headline",
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP Display\", \"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "36px",
       "lineHeight": "44px",
       "fontWeight": 800,
@@ -966,7 +966,7 @@
     },
     {
       "name": "title",
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "24px",
       "lineHeight": "32px",
       "fontWeight": 700,
@@ -975,7 +975,7 @@
     },
     {
       "name": "heading",
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "18px",
       "lineHeight": "28px",
       "fontWeight": 700,
@@ -983,28 +983,28 @@
     },
     {
       "name": "body",
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "16px",
       "lineHeight": "28px",
       "fontWeight": 400
     },
     {
       "name": "body-sm",
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "14px",
       "lineHeight": "24px",
       "fontWeight": 400
     },
     {
       "name": "label",
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "14px",
       "lineHeight": "20px",
       "fontWeight": 700
     },
     {
       "name": "caption",
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "12px",
       "lineHeight": "20px",
       "fontWeight": 400

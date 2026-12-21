@@ -24,7 +24,8 @@ const pageTitle = title ? `${title} — SPICA` : 'SPICA — Playfully Precise.';
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap" />
+    {["400", "700", "800", "display-800"].map((w) => <link rel="stylesheet" href={`${base}/fonts/gen-interface-jp/${w}.css`} />)}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap" />
     {graphic && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800&family=Dela+Gothic+One&family=Instrument+Serif:ital@0;1&family=Shippori+Mincho:wght@500;800&display=swap" />}
     <link rel="stylesheet" href={`${base}/dist/tokens.css`} />
     <link rel="stylesheet" href={`${base}/dist/components.css`} />

@@ -269,14 +269,15 @@ export const tokens = {
     "gradient-pop": "linear-gradient(120deg, #a3e635 0%, #00c2ff 100%)"
   },
   "fontFamily": {
-    "sans": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+    "sans": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+    "heading": "\"Gen Interface JP Display\", \"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
     "mono": "\"Geist Mono\", \"M PLUS 1 Code\", ui-monospace, \"SF Mono\", monospace",
-    "display": "Unbounded, \"Dela Gothic One\", \"LINE Seed JP\", sans-serif",
+    "display": "Unbounded, \"Dela Gothic One\", \"Gen Interface JP Display\", sans-serif",
     "editorial": "\"Instrument Serif\", \"Shippori Mincho\", serif"
   },
   "typography": {
     "display": {
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP Display\", \"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "56px",
       "lineHeight": "64px",
       "fontWeight": 800,
@@ -284,7 +285,7 @@ export const tokens = {
       "fontFeatureSettings": "\"palt\""
     },
     "headline": {
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP Display\", \"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "36px",
       "lineHeight": "44px",
       "fontWeight": 800,
@@ -292,7 +293,7 @@ export const tokens = {
       "fontFeatureSettings": "\"palt\""
     },
     "title": {
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "24px",
       "lineHeight": "32px",
       "fontWeight": 700,
@@ -300,32 +301,32 @@ export const tokens = {
       "fontFeatureSettings": "\"palt\""
     },
     "heading": {
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "18px",
       "lineHeight": "28px",
       "fontWeight": 700,
       "fontFeatureSettings": "\"palt\""
     },
     "body": {
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "16px",
       "lineHeight": "28px",
       "fontWeight": 400
     },
     "body-sm": {
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "14px",
       "lineHeight": "24px",
       "fontWeight": 400
     },
     "label": {
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "14px",
       "lineHeight": "20px",
       "fontWeight": 700
     },
     "caption": {
-      "fontFamily": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
+      "fontFamily": "\"Gen Interface JP\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
       "fontSize": "12px",
       "lineHeight": "20px",
       "fontWeight": 400

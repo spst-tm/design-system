@@ -4,10 +4,11 @@
 
 | 役割 | 書体 | 理由 |
 | --- | --- | --- |
-| 和文・欧文 | [LINE Seed JP](https://fonts.google.com/specimen/LINE+Seed+JP) | 幾何学的で骨格が明快なのに、角が丸く親しみがある。Precise と Playful を 1 書体で両立できる。欧文（LINE Seed Sans）も同梱で、和欧の調子が揃う。SIL OFL |
+| 和文・欧文 | [Gen Interface JP](https://gen.typesetting.jp/) | 画面のために作られた混植書体。欧文は UI 向けに明快な Inter、和文は Noto Sans JP を合わせ、大きさ・太さ・字間を和欧でそろえてある。細部まで整っていて（Precise）、だれにでも読みやすい（Design for Everyone）。SIL OFL |
+| 大きな見出し | Gen Interface JP Display | 同じ書体の見出し用。大きいサイズで字間が締まり、`display` と `headline` だけに使う（`--font-heading`） |
 | 等幅 | Geist Mono | コード・計器ラベル・ASCII 表現 |
 
-ウェイトは 400 / 700 / 800 の 3 つだけ使う（100 は使わない）。500 と 600 は存在しないので書かない。
+8 ウェイト（100〜800）あるが、使うのは 400 / 700 / 800 の 3 つだけ。段が増えると階層がぼやけるので、500・600・300 以下は使わない。
 
 ## スケール
 
@@ -33,12 +34,12 @@
 - **数字は `tabular-nums`。** 表・金額・時間・カウンター。
 - **改行は `text-wrap: balance`（見出し）と `pretty`（本文）。** 1 文字だけの最終行を作らない。
 - **800 は大きな見出しだけ。** UI の中は 400 と 700 の 2 段で階層を作る。
-- **iOS では Dynamic Type に追従させる。** `Font.custom("LINE Seed JP", size:, relativeTo:)` で、文字サイズの設定を大きくした人にも読めるようにする。
+- **iOS では Dynamic Type に追従させる。** `Font.custom("Gen Interface JP", size:, relativeTo:)` で、文字サイズの設定を大きくした人にも読めるようにする。
 - **`meta` は SPICA の署名。** 章番号（`01 — Button`）、型番（`No.01`）、単位に使う。日本語には使わない。
 
 ## グラフィック用の書体
 
-UI と文章は LINE Seed JP だけ。グラフィックでは表情を出すために、下の 2 組だけを足す。どちらも欧文と和文の組で、`font-family` は欧文を先に書く。
+UI と文章は Gen Interface JP だけ。グラフィックでは表情を出すために、下の 2 組だけを足す。どちらも欧文と和文の組で、`font-family` は欧文を先に書く。
 
 | トークン | 欧文 | 和文 | モード | 使い方 |
 | --- | --- | --- | --- | --- |
@@ -49,7 +50,7 @@ ASCII モードは UI と同じ等幅（Geist Mono、和文を混ぜて罫線を
 
 ルール：
 
-- **1 枚に使う書体は LINE Seed JP ＋ 1 組まで。** 表情の書体は主題に、説明や署名は LINE Seed JP に。
+- **1 枚に使う書体は Gen Interface JP ＋ 1 組まで。** 表情の書体は主題に、説明や署名は Gen Interface JP に。
 - **display と editorial を 1 枚に混ぜない。** 熱（display）と静けさ（editorial）は別の絵にする。
 - **グラフィック用の書体を UI に入れない。** 例外はアプリの中のイラスト・達成演出の画像だけ。
 - 読み込みは `tokens.json` の `type.graphicFonts` の URL を使う（使うページだけで読む）。
@@ -60,7 +61,7 @@ ASCII モードは UI と同じ等幅（Geist Mono、和文を混ぜて罫線を
 
 | 書体 | 権利者 | 入手先 |
 | --- | --- | --- |
-| LINE Seed JP | LY Corporation | [Google Fonts](https://fonts.google.com/specimen/LINE+Seed+JP)・[GitHub](https://github.com/line/seed)（OFL 1.1、予約フォント名なし） |
+| Gen Interface JP / Display | Gen Interface JP Project Authors（Inter・Noto Sans JP をもとに制作） | [サイト](https://gen.typesetting.jp/)・[GitHub](https://github.com/yamatoiizuka/gen-interface-jp)・npm `gen-interface-jp`（OFL 1.1。Web は jsDelivr の CSS、iOS は GitHub の TTF） |
 | Geist Mono | Vercel | Google Fonts |
 | M PLUS 1 Code | M+ FONTS Project | Google Fonts |
 | Unbounded / Dela Gothic One / Instrument Serif / しっぽり明朝 | 各作者 | Google Fonts |

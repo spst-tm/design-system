@@ -206,7 +206,7 @@ const swiftSpark = list('expressive').map((t) => `    static let ${camel(t.name)
 const pxNum = (v) => parseFloat(v);
 const swiftDims = (sec) => list(sec).map((t) => `    static let ${camel(t.name.replace(/^(space|radius)-/, sec === 'spacing' ? 's' : 'r'))}: CGFloat = ${pxNum(valueFor(t, 'default', 'default'))}`).join('\n');
 const swiftDur = list('motion').filter((t) => t.name.startsWith('duration-')).map((t) => `    static let ${camel(t.name.replace('duration-', ''))}: Double = ${pxNum(t.value) / 1000}`).join('\n');
-const swiftType = styles.filter((s) => s.family === 'sans').map((s) => `    static let ${camel(s.name)} = Font.custom("LINE Seed JP", size: ${pxNum(s.fontSize)}).weight(${({ 400: '.regular', 700: '.bold', 800: '.heavy', 500: '.medium', 600: '.semibold' })[s.fontWeight]})`).join('\n');
+const swiftType = styles.filter((s) => s.family === 'sans' || s.family === 'heading').map((s) => `    static let ${camel(s.name)} = Font.custom("${s.family === 'heading' ? 'Gen Interface JP Display' : 'Gen Interface JP'}", size: ${pxNum(s.fontSize)}).weight(${({ 400: '.regular', 700: '.bold', 800: '.heavy', 500: '.medium', 600: '.semibold' })[s.fontWeight]})`).join('\n');
 const swift = `// ${src.name} — generated from tokens/tokens.json by scripts/build.mjs. Do not edit.
 // アプリは基本ダーク専用（.preferredColorScheme(.dark)）。ライトの値も持っているので Web と揃えたいときに使える。
 import SwiftUI
