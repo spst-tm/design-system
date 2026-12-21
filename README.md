@@ -105,7 +105,17 @@ cssVar('primary');         // 'var(--primary)'
 | Toast | `.sp-toast`、`.sp-toast__action`（元に戻す） |
 | Tabs | `.sp-tabs` `.sp-tab[aria-selected]` |
 | Glow prompt | `.sp-glow-prompt`（AI への入力） |
-| その他 | `.sp-kbd` `.sp-num` `.sp-spark` |
+| Avatar / Tag / Chip | `.sp-avatar`（`--sm` `--lg` `--xl`、`.sp-avatar-group`）、`.sp-tag--{表現色}`、`.sp-chip[aria-pressed]` |
+| Select / Search / Radio / Segmented | `.sp-select` `.sp-search` `.sp-radio` `.sp-segmented` |
+| Progress / Spinner / Skeleton | `.sp-progress`（`--glow`）、`.sp-spinner`、`.sp-skeleton` |
+| Tooltip / Menu / Dialog | `.sp-tooltip`、`.sp-menu`、`.sp-scrim` `.sp-dialog` |
+| List / Table / Stat / Empty | `.sp-list`（`--divided`）、`.sp-table`、`.sp-stat`、`.sp-empty` |
+| Price / Item / Balance | `.sp-price-tag` `.sp-change` `.sp-sparkline`、`.sp-item`（作品・商品）、`.sp-balance` `.sp-actions-row` |
+| サイト | `.sp-site-header` `.sp-hero` `.sp-feature-grid` `.sp-price` `.sp-site-footer` |
+| アプリ | `.sp-app` `.sp-sidebar` `.sp-topbar` `.sp-page`、iOS は `.sp-tabbar` `.sp-ios-nav` `.sp-ios-group` |
+| その他 | `.sp-icon` `.sp-kbd` `.sp-num` `.sp-spark` `.sp-link` `.sp-breadcrumb` `.sp-divider` |
+
+サンプル画面は [samples/](samples/index.html)：部品の一覧、サイトのトップ（ライト）、Web アプリのホームと設定（ダーク）、iOS アプリ 4 画面（ダーク）。
 
 ## ロードマップ
 
