@@ -5,7 +5,7 @@
 **墨（モノクロ）を基調に、シグナルブルーで行動を示し、AI だけがグラデーションをまとう。**
 Vercel Geist の白黒の潔さ、Coinbase の信頼感のある青、Shopify Polaris の輪郭のはっきりした部品、Google の AI 表現（グラデーションと流れ）を参考に、自分のプロダクト用に組み直しています。
 
-> v0.2 はトークン（色・文字・余白・角丸・影）のみ。コンポーネントはこれから。
+> v0.2：トークン（色・文字・余白・角丸・影）と、CSS だけで使える基本コンポーネント（`components/`）。見本は `components/index.html` をブラウザで開いて確認できます。
 
 ## 原則
 
@@ -50,6 +50,8 @@ scripts/check-contrast.mjs ← 全テーマでコントラストを検査
 dist/tokens.css            ← CSS 変数 + テキストスタイルのクラス
 dist/tokens.js / .d.ts     ← JS/TS から値を参照
 dist/figma-variables.json  ← Figma Variables 同期用
+components/components.css  ← コンポーネント（.sm- で始まるクラス）→ dist/components.css
+components/index.html      ← コンポーネントの見本ページ
 ```
 
 値を変えるときは `tokens/tokens.json` を編集して `npm run check` を実行し、`dist/` ごとコミットします。CI でも同じ検査が走り、`dist/` の更新漏れやコントラスト不足があると失敗します。
@@ -69,8 +71,33 @@ npm i github:spst-tm/design-system
   box-shadow: var(--shadow-1);
   padding: var(--space-5);
 }
-.ai-badge { background: var(--gradient-ai); color: #fff; }
+.ai-glow { border-image: var(--gradient-ai) 1; }
 ```
+
+コンポーネントは `components.css` を追加で読み込み、クラスを付けるだけで使えます。
+
+```css
+@import "@spst-tm/design-system/components.css";
+```
+
+```html
+<body class="sm-root">
+  <button class="sm-button">保存する</button>
+  <button class="sm-button sm-button--secondary">キャンセル</button>
+  <span class="sm-badge sm-badge--ai">AI が作成</span>
+</body>
+```
+
+| コンポーネント | クラス |
+| --- | --- |
+| Button | `.sm-button` + `--secondary` `--inverse` `--ghost` `--danger` / `--sm` `--lg` `--icon` |
+| Field | `.sm-field` `.sm-field__label` `.sm-field__help` `.sm-field__error` / `.sm-input`（`aria-invalid="true"` でエラー） |
+| Checkbox / Switch | `.sm-checkbox` + `.sm-checkbox__box`、`.sm-switch` + `.sm-switch__track` |
+| Card | `.sm-card` + `--flat` `--interactive`、`.sm-card__title` `.sm-card__body` |
+| Badge | `.sm-badge` + `--primary` `--success` `--warning` `--danger` `--ai` |
+| Alert | `.sm-alert` + `--success` `--warning` `--danger` |
+| Tabs | `.sm-tabs` + `.sm-tab[aria-selected]` |
+| AI prompt | `.sm-ai-prompt` `.sm-ai-prompt__input` `.sm-ai-prompt__send` |
 
 ```ts
 import { tokens, cssVar } from '@spst-tm/design-system';
@@ -92,6 +119,8 @@ cssVar('primary');          // 'var(--primary)'
 
 ## ロードマップ
 
-- [ ] 基本コンポーネント：Button / Input / Select / Checkbox / Card / Dialog / Toast / Tabs / AI 入力欄
+- [x] 基本コンポーネント（CSS）：Button / Field / Checkbox / Switch / Card / Badge / Alert / Tabs / AI prompt
+- [ ] 追加コンポーネント：Select / Dialog / Toast / Tooltip / Table
+- [ ] React ラッパー
 - [ ] Figma への同期スクリプト
 - [ ] ドキュメントサイト

@@ -1,6 +1,6 @@
 // tokens/tokens.json から dist/ の各フォーマットを生成する（依存なし）。
 // 使い方: node scripts/build.mjs
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -135,4 +135,7 @@ const figma = {
 };
 writeFileSync(join(out, 'figma-variables.json'), JSON.stringify(figma, null, 2) + '\n');
 
-console.log('built: dist/tokens.css, dist/tokens.js, dist/tokens.d.ts, dist/figma-variables.json');
+// ---------- components.css ----------
+copyFileSync(join(root, 'components/components.css'), join(out, 'components.css'));
+
+console.log('built: dist/tokens.css, dist/tokens.js, dist/tokens.d.ts, dist/figma-variables.json, dist/components.css');

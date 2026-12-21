@@ -1,0 +1,240 @@
+/*
+ * Sumi components — フレームワークに依存しない CSS コンポーネント。
+ * tokens.css を先に読み込むこと。クラス名は .sm- で始まる。
+ */
+
+/* ---------- Base ---------- */
+.sm-root,
+.sm-root *,
+.sm-root *::before,
+.sm-root *::after { box-sizing: border-box; }
+
+.sm-root {
+  background: var(--bg-100);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sm-focusable:focus-visible,
+.sm-button:focus-visible,
+.sm-input:focus-visible,
+.sm-checkbox input:focus-visible + .sm-checkbox__box,
+.sm-switch input:focus-visible + .sm-switch__track,
+.sm-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Button ---------- */
+.sm-button {
+  --_bg: var(--primary);
+  --_bg-hover: var(--primary-hover);
+  --_fg: var(--on-primary);
+  --_ring: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: inset 0 0 0 1px var(--_ring);
+  font: 500 14px/20px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+.sm-button:hover { background: var(--_bg-hover); }
+.sm-button:active { transform: translateY(1px); }
+.sm-button:disabled,
+.sm-button[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.sm-button:disabled:hover { background: var(--_bg); }
+
+.sm-button--secondary { --_bg: var(--surface); --_bg-hover: var(--fill-subtle); --_fg: var(--fg); --_ring: var(--line-strong); }
+.sm-button--inverse   { --_bg: var(--inverse); --_bg-hover: var(--inverse); --_fg: var(--on-inverse); }
+.sm-button--inverse:hover { opacity: 0.88; }
+.sm-button--ghost     { --_bg: transparent; --_bg-hover: var(--fill-subtle); --_fg: var(--fg); }
+.sm-button--danger    { --_bg: var(--danger); --_bg-hover: var(--danger); --_fg: var(--on-primary); }
+.sm-button--danger:hover { opacity: 0.9; }
+
+.sm-button--sm { height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: 13px; }
+.sm-button--lg { height: 48px; padding: 0 var(--space-6); font-size: 16px; }
+.sm-button--icon { width: 40px; padding: 0; }
+.sm-button svg { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Field / Input ---------- */
+.sm-field { display: grid; gap: var(--space-2); }
+.sm-field__label { font: 500 14px/20px var(--font-sans); color: var(--fg); }
+.sm-field__help { font: 400 12px/18px var(--font-sans); color: var(--fg-muted); }
+.sm-field__error { font: 400 12px/18px var(--font-sans); color: var(--danger); }
+
+.sm-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--fg);
+  font: 400 14px/20px var(--font-sans);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.sm-input::placeholder { color: var(--fg-muted); }
+.sm-input:hover { border-color: var(--fg-muted); }
+.sm-input:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-wash); }
+.sm-input[aria-invalid="true"] { border-color: var(--danger); }
+.sm-input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px var(--danger-wash); }
+.sm-input:disabled { background: var(--fill-subtle); color: var(--fg-muted); cursor: not-allowed; }
+textarea.sm-input { height: auto; min-height: 96px; padding: var(--space-3); line-height: 22px; resize: vertical; }
+
+/* ---------- Checkbox ---------- */
+.sm-checkbox { display: inline-flex; align-items: center; gap: var(--space-2); font: 400 14px/20px var(--font-sans); cursor: pointer; }
+.sm-checkbox input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sm-checkbox__box {
+  display: grid; place-items: center;
+  width: 18px; height: 18px; flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.sm-checkbox__box::after {
+  content: ""; width: 10px; height: 6px; margin-top: -2px;
+  border-left: 2px solid var(--on-primary); border-bottom: 2px solid var(--on-primary);
+  transform: rotate(-45deg) scale(0);
+  transition: transform 120ms ease;
+}
+.sm-checkbox input:checked + .sm-checkbox__box { background: var(--primary); border-color: var(--primary); }
+.sm-checkbox input:checked + .sm-checkbox__box::after { transform: rotate(-45deg) scale(1); }
+
+/* ---------- Switch ---------- */
+.sm-switch { display: inline-flex; align-items: center; gap: var(--space-2); font: 400 14px/20px var(--font-sans); cursor: pointer; }
+.sm-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sm-switch__track {
+  position: relative; width: 36px; height: 20px; flex: none;
+  border-radius: var(--radius-full);
+  background: var(--line-strong);
+  transition: background-color 150ms ease;
+}
+.sm-switch__track::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(10, 10, 11, 0.2);
+  transition: transform 150ms ease;
+}
+.sm-switch input:checked + .sm-switch__track { background: var(--primary); }
+.sm-switch input:checked + .sm-switch__track::after { transform: translateX(16px); }
+
+/* ---------- Card ---------- */
+.sm-card {
+  display: grid; gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.sm-card--flat { box-shadow: none; border: 1px solid var(--line); }
+.sm-card--interactive { cursor: pointer; transition: box-shadow 150ms ease, transform 150ms ease; }
+.sm-card--interactive:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.sm-card__title { margin: 0; font: 600 18px/28px var(--font-sans); }
+.sm-card__body { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--fg-muted); }
+
+/* ---------- Badge ---------- */
+.sm-badge {
+  --_bg: var(--fill-subtle); --_fg: var(--fg);
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  height: 22px; padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--_bg); color: var(--_fg);
+  font: 500 12px/18px var(--font-sans);
+  white-space: nowrap;
+}
+.sm-badge--primary { --_bg: var(--primary-wash); --_fg: var(--primary); }
+.sm-badge--success { --_bg: var(--success-wash); --_fg: var(--success); }
+.sm-badge--warning { --_bg: var(--warning-wash); --_fg: var(--warning); }
+.sm-badge--danger  { --_bg: var(--danger-wash);  --_fg: var(--danger); }
+.sm-badge--ai {
+  --_fg: var(--fg);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gradient-ai) border-box;
+}
+
+/* ---------- Alert ---------- */
+.sm-alert {
+  --_bg: var(--primary-wash); --_accent: var(--primary);
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--_bg); color: var(--fg);
+  font: 400 14px/22px var(--font-sans);
+}
+.sm-alert__icon { grid-row: span 2; width: 18px; height: 18px; margin-top: 2px; color: var(--_accent); }
+.sm-alert__title { margin: 0; font-weight: 600; }
+.sm-alert__body { margin: 0; color: var(--fg); }
+.sm-alert--success { --_bg: var(--success-wash); --_accent: var(--success); }
+.sm-alert--warning { --_bg: var(--warning-wash); --_accent: var(--warning); }
+.sm-alert--danger  { --_bg: var(--danger-wash);  --_accent: var(--danger); }
+
+/* ---------- Tabs ---------- */
+.sm-tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--line); }
+.sm-tab {
+  position: relative;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border: 0; background: none;
+  color: var(--fg-muted);
+  font: 500 14px/20px var(--font-sans);
+  cursor: pointer;
+}
+.sm-tab:hover { color: var(--fg); }
+.sm-tab[aria-selected="true"] { color: var(--fg); }
+.sm-tab[aria-selected="true"]::after {
+  content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: -1px;
+  height: 2px; border-radius: 2px; background: var(--fg);
+}
+
+/* ---------- AI prompt ---------- */
+.sm-ai-prompt {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: 6px 6px 6px var(--space-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-full);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gradient-ai) border-box;
+  box-shadow: var(--shadow-2);
+}
+.sm-ai-prompt__input {
+  flex: 1; min-width: 0;
+  border: 0; outline: none; background: none;
+  color: var(--fg);
+  font: 400 15px/24px var(--font-sans);
+}
+.sm-ai-prompt__input::placeholder { color: var(--fg-muted); }
+.sm-ai-prompt__send {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; flex: none;
+  border: 0; border-radius: 50%;
+  background: var(--inverse); color: var(--on-inverse);
+  cursor: pointer;
+}
+.sm-ai-prompt__send svg { width: 16px; height: 16px; }
+.sm-ai-prompt:focus-within { box-shadow: var(--shadow-2), 0 0 0 4px var(--primary-wash); }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sm-button, .sm-input, .sm-checkbox__box, .sm-checkbox__box::after,
+  .sm-switch__track, .sm-switch__track::after, .sm-card--interactive {
+    transition: none;
+  }
+  .sm-card--interactive:hover, .sm-button:active { transform: none; }
+}
