@@ -1,0 +1,129 @@
+/* Generated from tokens/tokens.json by scripts/build.mjs. Do not edit. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --surface-100: #f7f5f0;
+  --surface-200: #ffffff;
+  --surface-000: #eeebe4;
+  --ink: #1c1d1f;
+  --ink-muted: #5c5f66;
+  --line: #e2ded5;
+  --line-strong: #8a8d94;
+  --brand: #24507a;
+  --on-brand: #ffffff;
+  --brand-tint: #e3ebf3;
+  --accent: #c2410c;
+  --danger: #b42318;
+  --success: #1e7a46;
+  --focus: var(--brand);
+  --shadow-1: 0 1px 2px rgba(28,29,31,0.06), 0 1px 3px rgba(28,29,31,0.08);
+  --shadow-2: 0 8px 24px rgba(28,29,31,0.12);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-100: #17181a;
+  --surface-200: #202225;
+  --surface-000: #111214;
+  --ink: #ecebe7;
+  --ink-muted: #a3a6ad;
+  --line: #2e3135;
+  --line-strong: #74787f;
+  --brand: #7fb0dd;
+  --on-brand: #0e1824;
+  --brand-tint: #1d2a37;
+  --accent: #ff8a5c;
+  --danger: #f97066;
+  --success: #5cc98a;
+  --focus: var(--brand);
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-2: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --surface-100: #17181a;
+    --surface-200: #202225;
+    --surface-000: #111214;
+    --ink: #ecebe7;
+    --ink-muted: #a3a6ad;
+    --line: #2e3135;
+    --line-strong: #74787f;
+    --brand: #7fb0dd;
+    --on-brand: #0e1824;
+    --brand-tint: #1d2a37;
+    --accent: #ff8a5c;
+    --danger: #f97066;
+    --success: #5cc98a;
+    --focus: var(--brand);
+    --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-2: 0 8px 24px rgba(0,0,0,0.5);
+  }
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --font-sans: Inter, "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.text-display {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.text-title {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+}
+
+.text-heading {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 600;
+}
+
+.text-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.text-code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@spst-tm/design-system",
+  "version": "0.1.0",
+  "description": "自分のアプリ・サービス共通のデザインシステム（Sumi）",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "./dist/tokens.js",
+  "types": "./dist/tokens.d.ts",
+  "exports": {
+    ".": { "types": "./dist/tokens.d.ts", "default": "./dist/tokens.js" },
+    "./tokens.css": "./dist/tokens.css",
+    "./figma-variables.json": "./dist/figma-variables.json"
+  },
+  "files": ["dist", "tokens"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node scripts/check-contrast.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
