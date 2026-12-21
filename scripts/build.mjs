@@ -44,7 +44,7 @@ for (const th of themes.slice(1)) {
   css += `[data-theme="${th}"] {\n  color-scheme: ${th};\n${block(th)}\n}\n\n`;
   css += `@media (prefers-color-scheme: ${th}) {\n  :root:not([data-theme]) {\n    color-scheme: ${th};\n${block(th, '    ')}\n  }\n}\n\n`;
 }
-const flat = [...list('spacing'), ...list('radius'), ...list('size'), ...list('motion'), ...list('z')];
+const flat = [...list('spacing'), ...list('radius'), ...list('size'), ...list('motion'), ...list('z'), ...list('effect')];
 css += `:root {\n${decls(flat)}\n`;
 css += Object.entries(src.type.families).map(([k, v]) => `  --font-${k}: ${v};`).join('\n') + '\n}\n\n';
 // 密度: 値に compact を持つトークンだけ上書き
@@ -94,6 +94,7 @@ const data = {
   size: plain('size'),
   motion: plain('motion'),
   z: plain('z'),
+  effect: plain('effect'),
   expressive: Object.fromEntries(list('expressive').map((t) => [t.name, { value: t.value, on: t.on }])),
   gradient: plain('gradient'),
   fontFamily: src.type.families,
@@ -192,9 +193,14 @@ writeFileSync(join(out, 'tailwind.css'), `${HEADER}/* 使い方: @import "tailwi
 // ---------- ios/SpicaTokens.swift（SwiftUI） ----------
 const hex = (h) => `0x${h.replace('#', '').toUpperCase()}`;
 const camel = (n) => n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
-const swiftColors = list('color').filter((t) => colors[first][t.name].startsWith('#')).map((t) => {
+const rgbaOf = (c) => c.startsWith('#')
+  ? [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16), 1]
+  : c.match(/rgba?\(([^)]+)\)/)[1].split(',').map((x) => parseFloat(x));
+const swiftRGBA = (c) => { const [r, g, b, a] = rgbaOf(c); return `(${r}, ${g}, ${b}, ${a})`; };
+const swiftColors = list('color').map((t) => {
   const l = colors.light[t.name], d = colors.dark[t.name];
-  return `    /// ${t.usage}\n    static let ${camel(t.name)} = Color(light: ${hex(l)}, dark: ${hex(d)})`;
+  const both = l.startsWith('#') && d.startsWith('#');
+  return `    /// ${t.usage}\n    static let ${camel(t.name)} = ${both ? `Color(light: ${hex(l)}, dark: ${hex(d)})` : `Color(light: ${swiftRGBA(l)}, dark: ${swiftRGBA(d)})`}`;
 }).join('\n');
 const swiftSpark = list('expressive').map((t) => `    static let ${camel(t.name)} = Color(hex: ${hex(t.value)})\n    static let on${camel(t.name).replace(/^./, (c) => c.toUpperCase())} = Color(hex: ${hex(t.on)})`).join('\n');
 const pxNum = (v) => parseFloat(v);
@@ -212,6 +218,11 @@ extension Color {
     }
     init(light: UInt32, dark: UInt32) {
         self.init(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })
+    }
+    /// 半透明の色（線・面・ガラス）。(r, g, b, alpha)
+    init(light: (Double, Double, Double, Double), dark: (Double, Double, Double, Double)) {
+        func ui(_ c: (Double, Double, Double, Double)) -> UIColor { UIColor(red: c.0 / 255, green: c.1 / 255, blue: c.2 / 255, alpha: c.3) }
+        self.init(UIColor { $0.userInterfaceStyle == .dark ? ui(dark) : ui(light) })
     }
 }
 

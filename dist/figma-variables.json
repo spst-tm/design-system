@@ -11,109 +11,109 @@
         {
           "name": "gray-1",
           "type": "COLOR",
-          "description": "グレー 1：アプリの地。",
+          "description": "クールグレー 1：アプリの地。",
           "values": {
             "Light": "#ffffff",
-            "Dark": "#0a0a0b"
+            "Dark": "#0a0b0f"
           }
         },
         {
           "name": "gray-2",
           "type": "COLOR",
-          "description": "グレー 2：サブの地。",
+          "description": "クールグレー 2：サブの地。",
           "values": {
-            "Light": "#fafafa",
-            "Dark": "#111113"
+            "Light": "#f9fafb",
+            "Dark": "#101218"
           }
         },
         {
           "name": "gray-3",
           "type": "COLOR",
-          "description": "グレー 3：部品の地。",
+          "description": "クールグレー 3：部品の地。",
           "values": {
-            "Light": "#f4f4f5",
-            "Dark": "#18181b"
+            "Light": "#f3f4f6",
+            "Dark": "#16181f"
           }
         },
         {
           "name": "gray-4",
           "type": "COLOR",
-          "description": "グレー 4：部品の地（ホバー）・ヘアライン。",
+          "description": "クールグレー 4：部品の地（ホバー）・ヘアライン。",
           "values": {
-            "Light": "#e9e9eb",
-            "Dark": "#1f1f23"
+            "Light": "#eceef2",
+            "Dark": "#1c1f27"
           }
         },
         {
           "name": "gray-5",
           "type": "COLOR",
-          "description": "グレー 5：部品の地（押下）。",
+          "description": "クールグレー 5：部品の地（押下）。",
           "values": {
-            "Light": "#dedee1",
-            "Dark": "#232327"
+            "Light": "#e3e6eb",
+            "Dark": "#21242d"
           }
         },
         {
           "name": "gray-6",
           "type": "COLOR",
-          "description": "グレー 6：区切り線。",
+          "description": "クールグレー 6：区切り線。",
           "values": {
-            "Light": "#d4d4d8",
-            "Dark": "#2a2a2f"
+            "Light": "#d8dce3",
+            "Dark": "#282c36"
           }
         },
         {
           "name": "gray-7",
           "type": "COLOR",
-          "description": "グレー 7：強めの区切り線。",
+          "description": "クールグレー 7：強めの区切り線。",
           "values": {
-            "Light": "#b4b4bb",
-            "Dark": "#3a3a40"
+            "Light": "#b9bfca",
+            "Dark": "#363b47"
           }
         },
         {
           "name": "gray-8",
           "type": "COLOR",
-          "description": "グレー 8：操作要素の枠線。",
+          "description": "クールグレー 8：操作要素の枠線。",
           "values": {
-            "Light": "#8f8f96",
-            "Dark": "#6b6b73"
+            "Light": "#8a91a0",
+            "Dark": "#646b7a"
           }
         },
         {
           "name": "gray-9",
           "type": "COLOR",
-          "description": "グレー 9：無効なアイコン。",
+          "description": "クールグレー 9：無効なアイコン。",
           "values": {
-            "Light": "#75757d",
-            "Dark": "#7a7a82"
+            "Light": "#737a89",
+            "Dark": "#737a89"
           }
         },
         {
           "name": "gray-10",
           "type": "COLOR",
-          "description": "グレー 10：プレースホルダー。",
+          "description": "クールグレー 10：プレースホルダー。",
           "values": {
-            "Light": "#6b6b73",
-            "Dark": "#8a8a92"
+            "Light": "#676e7d",
+            "Dark": "#838a99"
           }
         },
         {
           "name": "gray-11",
           "type": "COLOR",
-          "description": "グレー 11：補足テキスト。",
+          "description": "クールグレー 11：補足テキスト。",
           "values": {
-            "Light": "#62626a",
-            "Dark": "#a0a0a8"
+            "Light": "#5a6070",
+            "Dark": "#9aa1b0"
           }
         },
         {
           "name": "gray-12",
           "type": "COLOR",
-          "description": "グレー 12：本文。",
+          "description": "クールグレー 12：本文。",
           "values": {
-            "Light": "#0a0a0b",
-            "Dark": "#ededee"
+            "Light": "#0b0d12",
+            "Dark": "#eceef3"
           }
         },
         {
@@ -329,27 +329,19 @@
         {
           "name": "fill-subtle",
           "type": "COLOR",
-          "description": "ニュートラルなボタン・タグの地、行のホバー。",
+          "description": "ニュートラルな地（ボタン・タグ・行のホバー）。半透明なので、白・グレー・ガラス・グラデーションのどの面に載せても同じ「一段沈んだ」見え方になる。",
           "values": {
-            "Light": {
-              "alias": "gray-3"
-            },
-            "Dark": {
-              "alias": "gray-4"
-            }
+            "Light": "rgba(11,13,18,0.04)",
+            "Dark": "rgba(255,255,255,0.05)"
           }
         },
         {
           "name": "fill-strong",
           "type": "COLOR",
-          "description": "押下中・選択中のニュートラルな地。",
+          "description": "押下中・選択中のニュートラルな地。半透明。",
           "values": {
-            "Light": {
-              "alias": "gray-4"
-            },
-            "Dark": {
-              "alias": "gray-6"
-            }
+            "Light": "rgba(11,13,18,0.08)",
+            "Dark": "rgba(255,255,255,0.10)"
           }
         },
         {
@@ -381,14 +373,10 @@
         {
           "name": "line",
           "type": "COLOR",
-          "description": "装飾的なヘアライン。情報を担わせない。",
+          "description": "装飾的なヘアライン。半透明なので面の色になじむ。情報を担わせない。",
           "values": {
-            "Light": {
-              "alias": "gray-4"
-            },
-            "Dark": {
-              "alias": "gray-5"
-            }
+            "Light": "rgba(11,13,18,0.08)",
+            "Dark": "rgba(255,255,255,0.08)"
           }
         },
         {
@@ -584,6 +572,42 @@
             "Dark": {
               "alias": "primary"
             }
+          }
+        },
+        {
+          "name": "glass",
+          "type": "COLOR",
+          "description": "ガラスの面。ヘッダー・タブバー・メニュー・トーストなど、内容の上に浮く層だけに使う。必ず backdrop-filter（--glass-blur）と組み合わせる。",
+          "values": {
+            "Light": "rgba(255,255,255,0.64)",
+            "Dark": "rgba(22,24,31,0.56)"
+          }
+        },
+        {
+          "name": "glass-strong",
+          "type": "COLOR",
+          "description": "文字の多いガラス面（メニュー・ダイアログ）。背景が透けすぎて読みにくくならない濃さ。",
+          "values": {
+            "Light": "rgba(255,255,255,0.82)",
+            "Dark": "rgba(22,24,31,0.78)"
+          }
+        },
+        {
+          "name": "glass-edge",
+          "type": "COLOR",
+          "description": "ガラスの縁の光（上辺の 1px のハイライト）。",
+          "values": {
+            "Light": "rgba(255,255,255,0.80)",
+            "Dark": "rgba(255,255,255,0.10)"
+          }
+        },
+        {
+          "name": "glass-line",
+          "type": "COLOR",
+          "description": "ガラスの輪郭線。",
+          "values": {
+            "Light": "rgba(11,13,18,0.08)",
+            "Dark": "rgba(255,255,255,0.08)"
           }
         },
         {
@@ -1036,6 +1060,13 @@
       "values": {
         "light": "inset 0 1px 2px rgba(0,0,0,0.25)",
         "dark": "inset 0 1px 2px rgba(0,0,0,0.45)"
+      }
+    },
+    {
+      "name": "shadow-glass",
+      "values": {
+        "light": "inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-line), 0 8px 32px rgba(11,13,18,0.10)",
+        "dark": "inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-line), 0 8px 32px rgba(0,0,0,0.45)"
       }
     }
   ]

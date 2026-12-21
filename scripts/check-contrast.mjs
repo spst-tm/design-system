@@ -28,13 +28,28 @@ const PAIRS = [
   ['warning', 'warning-wash', 4.5, '注意バナー'],
   ['line-strong', 'bg-100', 3, '操作要素の枠線'],
   ['line-strong', 'surface', 3, '操作要素の枠線（カード上）'],
+  ['fg', 'glass', 4.5, 'ガラス面の文字（白／漆黒の地の上）'],
+  ['fg-muted', 'glass-strong', 4.5, 'ガラス面の補足テキスト'],
   ['focus', 'bg-100', 3, 'フォーカスリング'],
   ['focus', 'surface', 3, 'フォーカスリング（カード上）'],
 ];
 
-const lum = (hex) => {
-  const h = hex.replace('#', '');
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+// 色を [r, g, b, a]（0〜255, 0〜1）に。#rrggbb と rgba() に対応
+const parse = (c) => {
+  if (c.startsWith('#')) return [0, 2, 4].map((i) => parseInt(c.slice(1 + i, 3 + i), 16)).concat(1);
+  const m = c.match(/rgba?\(([^)]+)\)/);
+  const [r, g, b, a = '1'] = m[1].split(',').map((x) => x.trim());
+  return [+r, +g, +b, +a];
+};
+// 半透明の色は、その下の面（既定は bg-100）に重ねた色で測る
+const over = (c, base) => {
+  const [r, g, b, a] = parse(c);
+  if (a >= 1) return [r, g, b];
+  const [R, G, B] = over(base, '#ffffff');
+  return [r * a + R * (1 - a), g * a + G * (1 - a), b * a + B * (1 - a)];
+};
+const lum = (rgb) => {
+  const [r, g, b] = rgb.map((v) => v / 255)
     .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
@@ -46,7 +61,10 @@ const ratio = (a, b) => {
 let failed = 0;
 for (const theme of tokens.themes) {
   for (const [fg, bg, min, label] of PAIRS) {
-    const r = ratio(tokens.color[theme][fg], tokens.color[theme][bg]);
+    const c = tokens.color[theme];
+    const base = over(c[bg], c['bg-100']);
+    const toHex = (rgb) => '#' + rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+    const r = ratio(over(c[fg], toHex(base)), base);
     const ok = r >= min;
     if (!ok) failed++;
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${theme.padEnd(5)} ${fg} on ${bg}: ${r.toFixed(2)} (>= ${min}) ${label}`);

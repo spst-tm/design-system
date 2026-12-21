@@ -45,7 +45,7 @@ spst（Speedstar）のデザインシステム。アプリ・Web サービス・
 
 | 種類 | 中身 |
 | --- | --- |
-| palette | gray・spica 各 12 段、red・green・amber の 3 と 9（ライト／ダーク） |
+| palette | クールグレー・spica 各 12 段、red・green・amber の 3 と 9（ライト／ダーク） |
 | color | 意味トークン 24 個（パレットへの参照）と Spica Glow 3 色 |
 | type | LINE Seed JP + Geist Mono、10 スタイル（16 → 24 → 36 → 56）。グラフィック用に英和の書体 2 組（display・editorial） |
 | expressive | パキッとした表現色 9 色（文字色つき） |
@@ -113,6 +113,7 @@ cssVar('primary');         // 'var(--primary)'
 | Price / Item / Balance | `.sp-price-tag` `.sp-change` `.sp-sparkline`、`.sp-item`（作品・商品）、`.sp-balance` `.sp-actions-row` |
 | サイト | `.sp-site-header` `.sp-hero` `.sp-feature-grid` `.sp-price` `.sp-site-footer` |
 | アプリ | `.sp-app` `.sp-sidebar` `.sp-topbar` `.sp-page`、iOS は `.sp-tabbar` `.sp-ios-nav` `.sp-ios-group` |
+| Glass | `.sp-glass`（`--strong`）、`.sp-card--glass`、`.sp-toast--glass`、`.sp-ambient`、`.sp-orb` |
 | その他 | `.sp-icon` `.sp-kbd` `.sp-num` `.sp-spark` `.sp-link` `.sp-breadcrumb` `.sp-divider` |
 
 サンプル画面は [samples/](samples/index.html)：部品の一覧、サイトのトップ（ライト）、Web アプリのホームと設定（ダーク）、iOS アプリ 4 画面（ダーク）。

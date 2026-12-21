@@ -11,6 +11,7 @@ Claude Code などで spst のアプリ・サイト・グラフィックを作�
 ### 必ず守ること
 - 色・余白・角丸・影・時間・重なり順は CSS 変数（`var(--primary)` など）だけを使う。hex や px を直書きしない（1px の線は例外）。
 - 色は意味トークン（`bg-100` `surface` `fg` `fg-muted` `line` `line-strong` `primary` `danger` `success` `warning` と各 `-wash`）を使う。`gray-*` `spica-*` などのパレットを UI で直接使わない。
+- グレーは不透明の色を直書きせず、線は `line`、面は `fill-subtle` / `fill-strong`（半透明）を使う。浮く層（ヘッダー・メニュー・トースト・ダイアログ）は `.sp-glass` などのガラスにし、後ろに `.sp-ambient` か `.sp-orb` の光を置く。ガラスを重ねない。
 - `primary` の塗りボタンは 1 画面に 1 つ。ほかは `.sp-button--secondary` か `--ghost`。
 - 部品は `.sp-` のクラス（components.css）を先に探し、なければ同じトークンで作る。
 - 文字は `.text-display` `headline` `title` `heading` `body` `body-sm` `label` `caption` `code` `meta` のどれか。12px 未満は使わない。見出しは palt、数字は `.sp-num`。
