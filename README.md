@@ -21,6 +21,14 @@ spst（Speedstar）のデザインシステム。アプリ・Web サービス・
 
 全文は [docs/brand.md](docs/brand.md)、原則と実装の対応は [docs/principles-to-spec.md](docs/principles-to-spec.md)。
 
+## ドキュメントサイト
+
+**https://spst-tm.github.io/design-system/** （main に入ると GitHub Actions が公開）
+
+- `site/` に Astro で作っています。中身は `docs/`・`tokens/tokens.json`・`components/docs/` から自動で作るので、サイト側で文章を書き直しません。
+- AI 向けに `/llms.txt`・`/llms-full.txt`・`/tokens.json` を出しています。
+- 手元で見る：`npm run build && npm run site:dev`
+
 ## ドキュメント
 
 | 領域 | ファイル |

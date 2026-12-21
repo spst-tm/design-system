@@ -1,0 +1,342 @@
+---
+// トップ：Shopify.design のような大きな文字と色の塊で、SPICA の「遊び心」を先に見せる。
+// 表現色（--spark-*）とグラフィック用書体はここ（グラフィックの面）だけで使う。UI の部品は通常どおり。
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Star from '../components/Star.astro';
+import Icon from '../components/Icon.astro';
+import { withBase, components } from '../lib/content';
+import pkg from '../../../package.json';
+
+const principles = [
+  { n: '01', en: 'Be Precise.', ja: '細部まで研ぎ澄ます。', c: 'blue' },
+  { n: '02', en: 'Make It Intuitive.', ja: '説明よりも、体験で伝える。', c: 'yellow' },
+  { n: '03', en: 'Think One Step Ahead.', ja: '人の気持ちを先回りする。', c: 'green' },
+  { n: '04', en: 'Design for Everyone.', ja: '誰も置いていかない。', c: 'pink' },
+  { n: '05', en: 'Add a Little Magic.', ja: '小さな驚きと喜びを仕込む。', c: 'violet' },
+  { n: '06', en: 'Never Stand Still.', ja: '常識を疑い、進化し続ける。', c: 'orange' },
+];
+const marquee = principles.map((p) => p.en.replace('.', '').toUpperCase());
+const sparks = ['red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'blue', 'violet', 'pink'];
+const ascii = String.raw`        .            *
+   *         ✦  SPICA  ✦       .
+        .-~~~-.          *
+  .   /  \ | /  \   playfully
+     |  -- ✦ --  |    precise.
+      \  / | \  /   .
+   *   '-.___.-'         *
+  > npm i github:spst-tm/design-system
+  ✔ 精緻に、遊び心を。`;
+---
+<Base title="" graphic>
+  <Header overlay />
+  <main class="lp" data-pagefind-body>
+    <!-- ── ヒーロー ── -->
+    <section class="lp-hero sp-ambient">
+      <span class="sp-orb lp-hero__orb1" />
+      <span class="sp-orb sp-orb--aurora lp-hero__orb2" />
+      <div class="lp-wrap">
+        <p class="lp-kicker"><Star class="lp-kicker__star" id="k-star" />spst design system · v{pkg.version}</p>
+        <h1 class="lp-title">
+          <span class="lp-line">Playfully</span>
+          <span class="lp-line">
+            <span class="lp-sticker lp-sticker--pill" aria-hidden="true"><Star fill="currentColor" class="lp-sticker__star" /></span>Precise.
+          </span>
+          <span class="lp-ja">精緻に、<em>遊び心</em>を。</span>
+        </h1>
+        <div class="lp-hero__foot">
+          <p class="lp-lead">SPICA は spst（Speedstar）のデザインシステム。Web・iOS・グラフィックまで、同じ色と文字と動きで作るための、トークン・部品・ルールの一式です。</p>
+          <div class="lp-cta">
+            <a class="sp-button sp-button--lg" href={withBase('/getting-started/')}>使いはじめる<Icon name="arrow" size={18} /></a>
+            <a class="sp-button sp-button--lg sp-button--secondary" href={withBase('/components/')}>部品を見る</a>
+          </div>
+          <button class="lp-install" type="button" data-copy="lp-install-cmd" aria-label="インストールのコマンドをコピー">
+            <span class="lp-install__prompt">$</span><code id="lp-install-cmd">npm i github:spst-tm/design-system</code><Icon name="copy" size={16} />
+          </button>
+        </div>
+      </div>
+      <!-- 浮かぶステッカー（グラフィック） -->
+      <div class="lp-floaters" aria-hidden="true">
+        <span class="lp-f lp-f--burst"><svg viewBox="0 0 100 100"><path d="M50 0l9 26 25-13-11 26 27 11-27 11 11 26-25-13-9 26-9-26-25 13 11-26L0 50l27-11-11-26 25 13z" /></svg><b>NEW</b></span>
+        <span class="lp-f lp-f--tag">遊び心</span>
+        <span class="lp-f lp-f--ring" />
+        <span class="lp-f lp-f--pixel"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+        <span class="lp-f lp-f--star"><Star fill="currentColor" /></span>
+      </div>
+    </section>
+
+    <!-- ── マーキー ── -->
+    <div class="lp-marquee" aria-hidden="true">
+      <div class="lp-marquee__track">
+        {[0, 1].map(() => marquee.map((m) => <span>{m}<Star fill="currentColor" class="lp-marquee__star" /></span>))}
+      </div>
+    </div>
+
+    <!-- ── 原則 ── -->
+    <section class="lp-section lp-wrap">
+      <header class="lp-sechead">
+        <p class="lp-eyebrow">Principles</p>
+        <h2 class="lp-h2">6 つの原則が、<br />すべての値を決める。</h2>
+        <a class="sp-link" href={withBase('/principles-to-spec/')}>原則から仕様へ →</a>
+      </header>
+      <div class="lp-bento">
+        {principles.map((p, i) => (
+          <a class={`lp-tile lp-tile--${i}`} href={withBase('/principles-to-spec/')} style={`--c:var(--spark-${p.c});--on:var(--on-spark-${p.c})`}>
+            <span class="lp-tile__n">{p.n}</span>
+            <span class="lp-tile__en">{p.en}</span>
+            <span class="lp-tile__ja">{p.ja}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── 中身 ── -->
+    <section class="lp-section lp-wrap">
+      <header class="lp-sechead">
+        <p class="lp-eyebrow">Inside</p>
+        <h2 class="lp-h2">値から画面まで、<br />ひとつながり。</h2>
+      </header>
+      <div class="lp-inside">
+        <a class="lp-box lp-box--tokens" href={withBase('/tokens/')}>
+          <div class="lp-box__art" aria-hidden="true">
+            <div class="lp-swatches">{sparks.map((s) => <span style={`background:var(--spark-${s})`} />)}</div>
+            <div class="lp-ramp">{Array.from({ length: 12 }, (_, i) => <span style={`background:var(--gray-${i + 1})`} />)}</div>
+            <div class="lp-ramp">{Array.from({ length: 12 }, (_, i) => <span style={`background:var(--spica-${i + 1})`} />)}</div>
+          </div>
+          <p class="lp-box__t">トークン</p>
+          <p class="lp-box__d">tokens.json ひとつから、CSS・Tailwind・SwiftUI・Figma へ。</p>
+        </a>
+        <a class="lp-box lp-box--parts" href={withBase('/components/')}>
+          <div class="lp-box__art lp-parts" aria-hidden="true" inert>
+            <div class="lp-parts__row"><span class="sp-button">保存</span><span class="sp-button sp-button--secondary">キャンセル</span><span class="sp-badge sp-badge--glow">AI</span></div>
+            <div class="lp-parts__row"><span class="sp-switch"><input type="checkbox" checked tabindex="-1" /></span><span class="sp-tag sp-tag--pink">ストリート</span><span class="sp-tag sp-tag--cyan">ASCII</span><span class="sp-tag sp-tag--lime">ゲーム</span></div>
+            <div class="sp-toast sp-toast--glass lp-parts__toast"><span class="sp-toast__message">保存しました</span><span class="sp-link">元に戻す</span></div>
+          </div>
+          <p class="lp-box__t">コンポーネント <span>{components.length}</span></p>
+          <p class="lp-box__d">.sp- のクラス。6 つの状態をそろえた部品と、組み合わせのパーツ。</p>
+        </a>
+        <a class="lp-box lp-box--screens" href={withBase('/screens/')}>
+          <div class="lp-box__art lp-shot" aria-hidden="true"><iframe src={withBase('/samples/app-dashboard.html')} title="" loading="lazy" tabindex="-1" width="1440" height="900" /></div>
+          <p class="lp-box__t">画面</p>
+          <p class="lp-box__d">サイト・Web アプリ・iOS のサンプル。部品だけで組んだ実物。</p>
+        </a>
+        <a class="lp-box lp-box--ai" href={withBase('/ai/')}>
+          <div class="lp-box__art lp-ai" aria-hidden="true" inert>
+            <div class="sp-glow-prompt"><span class="sp-glow-prompt__input lp-ai__typed">ログイン画面を SPICA で作って</span><span class="sp-glow-prompt__send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" /></svg></span></div>
+            <code class="lp-ai__file">CLAUDE.md · llms.txt · tokens.json</code>
+          </div>
+          <p class="lp-box__t">AI で使う</p>
+          <p class="lp-box__d">Claude Code に渡すルールと目次。AI が迷わず SPICA で作る。</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── 表現 ── -->
+    <section class="lp-section lp-wrap">
+      <header class="lp-sechead">
+        <p class="lp-eyebrow">Graphics</p>
+        <h2 class="lp-h2">UI は静かに。<br />グラフィックは思いきり。</h2>
+        <a class="sp-link" href={withBase('/foundations/graphics/')}>グラフィックのルール →</a>
+      </header>
+      <div class="lp-modes">
+        <figure class="lp-mode lp-mode--street">
+          <div class="lp-mode__art" aria-hidden="true">
+            <span class="lp-street__big">SPST</span>
+            <span class="lp-street__ja">速く、<br />かろやかに。</span>
+            <span class="lp-street__drip" />
+            <span class="lp-street__sticker">✦ SPEEDSTAR</span>
+          </div>
+          <figcaption><b>Street</b> グラフィティ・ステッカー</figcaption>
+        </figure>
+        <figure class="lp-mode lp-mode--game">
+          <div class="lp-mode__art" aria-hidden="true">
+            <span class="lp-game__burst" />
+            <span class="lp-game__bubble">LEVEL UP!</span>
+            <span class="lp-game__ja">はじめての<br />公開、達成。</span>
+            <span class="lp-game__hp"><i style="width:72%" /></span>
+          </div>
+          <figcaption><b>Game · Anime</b> 集中線・吹き出し・達成</figcaption>
+        </figure>
+        <figure class="lp-mode lp-mode--ascii">
+          <div class="lp-mode__art" aria-hidden="true"><pre>{ascii}</pre></div>
+          <figcaption><b>ASCII</b> インターネットの手ざわり</figcaption>
+        </figure>
+        <figure class="lp-mode lp-mode--gradient">
+          <div class="lp-mode__art" aria-hidden="true">
+            <span class="lp-grad__en"><i>Make the future</i><br />feel close.</span>
+            <span class="lp-grad__ja">未来を、誰にとっても身近なものに。</span>
+          </div>
+          <figcaption><b>Gradient</b> 光の溶けあい</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── 締め ── -->
+    <section class="lp-end" data-theme="dark">
+      <div class="lp-wrap lp-end__in">
+        <p class="lp-eyebrow">Never Stand Still.</p>
+        <h2 class="lp-end__title">つくろう、<br /><span>すぐに。</span></h2>
+        <div class="lp-cta">
+          <a class="sp-button sp-button--lg" href={withBase('/getting-started/')}>使いはじめる<Icon name="arrow" size={18} /></a>
+          <a class="sp-button sp-button--lg sp-button--secondary" href="https://github.com/spst-tm/design-system"><Icon name="github" size={18} />GitHub</a>
+        </div>
+        <footer class="lp-foot">
+          <a class="sp-wordmark" href={withBase('/')}><Star class="sp-wordmark__star" id="ft-star" />spica</a>
+          <nav>
+            <a href={withBase('/brand/')}>ブランド</a><a href={withBase('/foundations/color/')}>基礎</a><a href={withBase('/tokens/')}>トークン</a><a href={withBase('/components/')}>コンポーネント</a><a href={withBase('/decisions/0001-name-spica/')}>決定の記録</a><a href={withBase('/llms.txt')}>llms.txt</a>
+          </nav>
+          <span>MIT License · © 2026 spst</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .lp { overflow-x: clip; }
+  .lp-wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--space-8); }
+
+  /* ヒーロー */
+  .lp-hero { position: relative; padding: 140px 0 var(--space-16); overflow: hidden; }
+  .lp-hero__orb1 { --_size: 520px; top: -160px; right: -120px; }
+  .lp-hero__orb2 { --_size: 420px; bottom: -200px; left: 30%; opacity: .35; }
+  .lp-kicker { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-6); padding: 6px 14px 6px 10px; border-radius: var(--radius-full); background: var(--glass); border: 1px solid var(--glass-line); font: 500 13px/20px var(--font-mono); color: var(--fg-muted); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  :global(.lp-kicker__star) { width: 16px; height: 16px; }
+  .lp-title { position: relative; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(56px, 11.2vw, 168px); line-height: .92; letter-spacing: -0.055em; color: var(--fg); }
+  .lp-line { display: flex; align-items: center; gap: .12em; }
+  .lp-sticker { display: inline-grid; place-items: center; flex: none; }
+  .lp-sticker--pill { width: 1.5em; height: .82em; border-radius: 999px; background: var(--spark-yellow); color: var(--on-spark-yellow); transform: rotate(-6deg); box-shadow: 0 .04em 0 var(--fg); border: .025em solid var(--fg); }
+  :global(.lp-sticker__star) { width: .5em; height: .5em; animation: lp-spin 9s linear infinite; }
+  .lp-ja { display: block; margin-top: var(--space-6); font: 400 clamp(28px, 4vw, 56px)/1.2 var(--font-editorial); letter-spacing: 0; color: var(--fg); }
+  .lp-ja em { font-style: normal; padding: 0 .12em; background: linear-gradient(transparent 58%, var(--spark-pink) 58% 90%, transparent 90%); }
+  .lp-hero__foot { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-6) var(--space-12); align-items: end; margin-top: var(--space-12); }
+  .lp-lead { margin: 0; max-width: 560px; font-size: 18px; line-height: 30px; color: var(--fg-muted); }
+  .lp-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .lp-install { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: var(--space-3); height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--fg-muted); font: 400 14px/1 var(--font-mono); cursor: pointer; transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
+  .lp-install:hover { border-color: var(--line-strong); color: var(--fg); }
+  .lp-install { max-width: 100%; }
+  .lp-install code { color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lp-install__prompt { color: var(--primary); }
+  .lp-install[data-done] svg { color: var(--success); }
+
+  .lp-floaters { position: absolute; inset: 0; pointer-events: none; }
+  .lp-f { position: absolute; display: grid; place-items: center; }
+  .lp-f--burst { top: 120px; right: 8%; width: 132px; height: 132px; color: var(--spark-red); animation: lp-spin 24s linear infinite; }
+  .lp-f--burst svg { position: absolute; inset: 0; fill: currentColor; }
+  .lp-f--burst b { position: relative; font: 800 22px/1 var(--font-display); color: var(--on-spark-red); letter-spacing: -0.04em; transform: rotate(-12deg); }
+  .lp-f--tag { top: 330px; right: 4%; padding: 10px 18px; border-radius: 12px; background: var(--spark-lime); color: var(--on-spark-lime); font: 400 28px/1 "Dela Gothic One", var(--font-display); transform: rotate(8deg); border: 2px solid var(--fg); box-shadow: 4px 4px 0 var(--fg); }
+  .lp-f--ring { top: 210px; right: 22%; width: 64px; height: 64px; border-radius: 50%; border: 10px solid var(--spark-cyan); animation: lp-bob 4s var(--ease-standard) infinite alternate; }
+  .lp-f--pixel { top: 460px; right: 18%; display: grid; grid-template-columns: repeat(3, 14px); gap: 0; transform: rotate(-8deg); }
+  .lp-f--pixel i { width: 14px; height: 14px; background: var(--spark-violet); }
+  .lp-f--pixel i:nth-child(2n) { background: transparent; }
+  .lp-f--star { top: 96px; right: 30%; width: 40px; color: var(--spark-orange); animation: lp-bob 3s var(--ease-standard) infinite alternate-reverse; }
+  .lp-f--star :global(svg) { width: 40px; height: 40px; }
+
+  /* マーキー */
+  .lp-marquee { overflow: hidden; background: var(--spark-blue); color: var(--on-spark-blue); border-block: 2px solid var(--fg); }
+  .lp-marquee__track { display: flex; width: max-content; animation: lp-marquee 40s linear infinite; }
+  .lp-marquee__track span { display: inline-flex; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-6) var(--space-4) 0; font: 800 clamp(24px, 3vw, 40px)/1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
+  :global(.lp-marquee__star) { width: .8em; height: .8em; color: var(--spark-yellow); }
+
+  /* セクション */
+  .lp-section { padding-top: 120px; }
+  .lp-sechead { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--space-2) var(--space-8); margin-bottom: var(--space-8); }
+  .lp-eyebrow { grid-column: 1 / -1; margin: 0; font: 500 13px/20px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+  .lp-h2 { margin: 0; font: 800 clamp(32px, 4.4vw, 56px)/1.15 var(--font-sans); letter-spacing: -0.03em; font-feature-settings: "palt"; }
+
+  .lp-bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 220px; gap: var(--space-3); }
+  .lp-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-1); padding: var(--space-6); border-radius: var(--radius-xl); background: var(--c); color: var(--on); text-decoration: none; overflow: hidden; transition: transform var(--duration-base) var(--ease-spring); }
+  .lp-tile:hover { transform: translateY(-4px) rotate(-.6deg); }
+  .lp-tile:active { transform: translateY(0); }
+  .lp-tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .lp-tile__n { position: absolute; top: -.12em; right: .06em; font: 800 clamp(96px, 11vw, 168px)/1 var(--font-display); letter-spacing: -0.06em; opacity: .9; }
+  .lp-tile__en { position: relative; font: 800 clamp(20px, 2vw, 28px)/1.1 var(--font-display); letter-spacing: -0.03em; }
+  .lp-tile__ja { position: relative; font: 700 15px/22px var(--font-sans); }
+  .lp-tile--0 { grid-column: span 3; grid-row: span 2; }
+  .lp-tile--0 .lp-tile__n { font-size: clamp(160px, 20vw, 300px); }
+  .lp-tile--3 .lp-tile__n, .lp-tile--4 .lp-tile__n, .lp-tile--5 .lp-tile__n { font-size: clamp(72px, 7vw, 112px); }
+  .lp-tile--0 .lp-tile__en { font-size: clamp(32px, 3.6vw, 52px); }
+  .lp-tile--1, .lp-tile--2 { grid-column: span 3; }
+  .lp-tile--3, .lp-tile--4, .lp-tile--5 { grid-column: span 2; }
+
+  .lp-inside { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+  .lp-box { display: grid; grid-template-rows: 240px auto 1fr; gap: var(--space-1); padding: var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-1); color: var(--fg); text-decoration: none; transition: box-shadow var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
+  .lp-box:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+  .lp-box:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .lp-box__art { position: relative; display: grid; align-content: center; gap: var(--space-3); margin-bottom: var(--space-3); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--bg-200); overflow: hidden; }
+  .lp-box__t { margin: 0; padding: 0 var(--space-2); font: 700 18px/28px var(--font-sans); }
+  .lp-box__t span { font: 500 13px/1 var(--font-mono); color: var(--fg-muted); }
+  .lp-box__d { margin: 0; padding: 0 var(--space-2); font-size: 14px; line-height: 22px; color: var(--fg-muted); }
+  .lp-swatches { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  .lp-swatches span { aspect-ratio: 1 / 1.6; border-radius: var(--radius-sm); }
+  .lp-ramp { display: grid; grid-template-columns: repeat(12, 1fr); height: 28px; border-radius: var(--radius-sm); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .lp-parts { justify-items: start; }
+  .lp-parts__row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .lp-parts .sp-button { pointer-events: none; }
+  .lp-parts__toast { position: static; transform: none; }
+  .lp-shot { padding: 0; align-content: start; }
+  .lp-shot iframe { width: 1440px; height: 900px; border: 0; transform: scale(.19); transform-origin: 0 0; pointer-events: none; }
+  .lp-ai { background: var(--gradient-ambient), var(--bg-200); }
+  .lp-ai .sp-glow-prompt { width: 100%; }
+  .lp-ai__typed { display: flex; align-items: center; color: var(--fg); white-space: nowrap; overflow: hidden; }
+  .lp-ai__typed::after { content: ""; width: 2px; height: 1.2em; margin-left: 2px; background: var(--primary); animation: lp-caret 1s steps(1) infinite; }
+  .lp-ai__file { font: 400 12px/16px var(--font-mono); color: var(--fg-muted); }
+
+  /* 表現のモード */
+  .lp-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+  .lp-mode { margin: 0; }
+  .lp-mode figcaption { margin-top: var(--space-3); font-size: 14px; color: var(--fg-muted); }
+  .lp-mode figcaption b { margin-right: var(--space-2); color: var(--fg); font: 800 14px/1 var(--font-display); letter-spacing: -0.02em; }
+  .lp-mode__art { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-xl); overflow: hidden; }
+  .lp-mode--street .lp-mode__art { background: var(--spark-yellow); color: var(--on-spark-yellow); }
+  .lp-street__big { position: absolute; left: -2%; bottom: -8%; font: 800 clamp(96px, 15vw, 210px)/1 var(--font-display); letter-spacing: -0.07em; color: #0a0a0b; transform: rotate(-7deg); -webkit-text-stroke: 0; }
+  .lp-street__ja { position: absolute; top: 9%; right: 7%; font: 400 clamp(28px, 3.4vw, 46px)/1.1 "Dela Gothic One", var(--font-display); text-align: right; color: var(--spark-pink); -webkit-text-stroke: 2px #0a0a0b; paint-order: stroke fill; transform: rotate(4deg); }
+  .lp-street__drip { position: absolute; top: 0; left: 18%; width: 18px; height: 42%; border-radius: 0 0 9px 9px; background: var(--spark-blue); box-shadow: 34px -30px 0 -4px var(--spark-blue), 62px -60px 0 -2px var(--spark-blue); }
+  .lp-street__sticker { position: absolute; top: 46%; right: 10%; padding: 8px 14px; border-radius: 999px; background: #0a0a0b; color: var(--spark-lime); font: 800 15px/1 var(--font-display); letter-spacing: -0.02em; transform: rotate(-10deg); }
+  .lp-mode--game .lp-mode__art { background: var(--spark-violet); color: var(--on-spark-violet); }
+  .lp-game__burst { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.16) 0 4deg, transparent 4deg 12deg); animation: lp-spin 60s linear infinite; }
+  .lp-game__bubble { position: absolute; top: 12%; left: 8%; padding: 12px 22px; border-radius: 28px; background: #fff; color: #0a0a0b; border: 3px solid #0a0a0b; font: 800 clamp(22px, 2.6vw, 34px)/1 var(--font-display); letter-spacing: -0.04em; transform: rotate(-5deg); }
+  .lp-game__bubble::after { content: ""; position: absolute; left: 30px; bottom: -18px; border: 9px solid transparent; border-top: 12px solid #0a0a0b; }
+  .lp-game__ja { position: absolute; right: 8%; bottom: 22%; font: 400 clamp(28px, 3.4vw, 48px)/1.15 "Dela Gothic One", var(--font-display); text-align: right; color: var(--spark-yellow); text-shadow: 4px 4px 0 #0a0a0b; }
+  .lp-game__hp { position: absolute; left: 8%; right: 8%; bottom: 9%; height: 16px; border: 3px solid #0a0a0b; background: #0a0a0b; border-radius: 4px; }
+  .lp-game__hp i { display: block; height: 100%; background: var(--spark-lime); }
+  .lp-mode--ascii .lp-mode__art { display: grid; place-items: center; background: #0a0b0f; color: var(--spark-lime); }
+  .lp-mode--ascii pre { margin: 0; font: 400 clamp(11px, 1.15vw, 16px)/1.45 "M PLUS 1 Code", var(--font-mono); white-space: pre; text-shadow: 0 0 12px color-mix(in srgb, var(--spark-lime) 50%, transparent); }
+  .lp-mode--gradient .lp-mode__art { display: grid; align-content: end; padding: 7%; background: var(--gradient-aurora); color: #fff; }
+  .lp-grad__en { font: 400 clamp(40px, 5vw, 72px)/1 var(--font-editorial); letter-spacing: -0.01em; }
+  .lp-grad__ja { margin-top: var(--space-3); font: 500 clamp(15px, 1.4vw, 20px)/1.5 "Shippori Mincho", var(--font-editorial); }
+
+  /* 締め */
+  .lp-end { margin-top: 140px; background: var(--bg-100); color: var(--fg); position: relative; overflow: hidden; }
+  .lp-end::before { content: ""; position: absolute; inset: 0; background: var(--gradient-ambient); }
+  .lp-end__in { position: relative; padding-top: 120px; padding-bottom: var(--space-8); }
+  .lp-end__title { margin: var(--space-4) 0 var(--space-8); font: 800 clamp(64px, 12vw, 180px)/.95 var(--font-display); letter-spacing: -0.06em; }
+  .lp-end__title span { padding-right: .12em; background: var(--gradient-glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); margin-top: 120px; padding-top: var(--space-6); border-top: 1px solid var(--line); color: var(--fg-muted); font-size: 13px; }
+  .lp-foot nav { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-right: auto; }
+  .lp-foot nav a { color: var(--fg-muted); text-decoration: none; }
+  .lp-foot nav a:hover { color: var(--fg); }
+
+  @keyframes lp-spin { to { transform: rotate(360deg); } }
+  @keyframes lp-bob { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+  @keyframes lp-marquee { to { transform: translateX(-50%); } }
+  @keyframes lp-caret { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lp *, .lp *::after { animation: none !important; }
+  }
+
+  @media (max-width: 1100px) {
+    .lp-inside { grid-template-columns: repeat(2, 1fr); }
+    .lp-floaters { display: none; }
+  }
+  @media (max-width: 760px) {
+    .lp-wrap { padding: 0 var(--space-4); }
+    .lp-hero { padding-top: 112px; }
+    .lp-hero__foot, .lp-sechead { grid-template-columns: 1fr; }
+    .lp-bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
+    .lp-tile--0 { grid-column: span 2; }
+    .lp-tile--1, .lp-tile--2, .lp-tile--3, .lp-tile--4, .lp-tile--5 { grid-column: span 1; }
+    .lp-tile { padding: var(--space-4); }
+    .lp-inside, .lp-modes { grid-template-columns: 1fr; }
+  }
+</style>

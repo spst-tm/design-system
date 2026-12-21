@@ -1,0 +1,10 @@
+---
+import { Code } from 'astro:components';
+import Icon from './Icon.astro';
+interface Props { code: string; lang?: string }
+const { code, lang = 'html' } = Astro.props;
+---
+<div class="doc-code">
+  <Code code={code} lang={lang as any} themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+  <button class="doc-code__copy" type="button" data-copy=""><Icon name="copy" size={14} /><span>コピー</span></button>
+</div>

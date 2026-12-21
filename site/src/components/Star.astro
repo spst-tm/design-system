@@ -1,0 +1,11 @@
+---
+// SPICA の星（4 つの尖り）。fill を渡さなければ Spica Glow。
+interface Props { class?: string; fill?: string; id?: string }
+const { class: cls, fill, id = 'star-' + Math.random().toString(36).slice(2, 8) } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" aria-hidden="true">
+  {!fill && (
+    <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--glow-1)" /><stop offset=".55" stop-color="var(--glow-2)" /><stop offset="1" stop-color="var(--glow-3)" /></linearGradient></defs>
+  )}
+  <path fill={fill ?? `url(#${id})`} d="M12 1c.7 7 1.9 8.6 9 11-7.1 2.4-8.3 4-9 11-.7-7-1.9-8.6-9-11 7.1-2.4 8.3-4 9-11z" />
+</svg>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+public/dist/
+public/samples/
+public/showcase/
+public/tokens.json

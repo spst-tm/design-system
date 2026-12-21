@@ -25,7 +25,9 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs && node scripts/check-contrast.mjs"
+    "check": "node scripts/build.mjs && node scripts/check-contrast.mjs",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build"
   },
   "engines": {
     "node": ">=18"

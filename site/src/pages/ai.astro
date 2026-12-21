@@ -1,0 +1,35 @@
+---
+// AI で使う：CDS の AI Overview にならい、AI に渡す入口をまとめる。本文は docs/ai-guide.md。
+import Docs from '../layouts/Docs.astro';
+import Icon from '../components/Icon.astro';
+import { docById, withBase } from '../lib/content';
+const doc = docById('ai-guide');
+const { Content } = doc.mod;
+const entries = [
+  { icon: 'bot', title: 'CLAUDE.md に貼る', text: '守るルールを 1 ブロックに。使う側のリポジトリに貼るだけで、AI が SPICA の値と文言で作る。', href: '#claude-md' },
+  { icon: 'book', title: 'llms.txt', text: 'このサイトの目次を AI 向けの形で。どのページに何があるかを先に渡す。', href: withBase('/llms.txt') },
+  { icon: 'layers', title: 'llms-full.txt', text: '思想・基礎・部品の説明を 1 ファイルに。会話にまるごと渡すとき。', href: withBase('/llms-full.txt') },
+  { icon: 'palette', title: 'tokens.json', text: 'すべての値の正。色・文字・余白・動きを、用途の説明つきで。', href: withBase('/tokens.json') },
+] as const;
+---
+<Docs title="AI で使う" description="Claude Code などの AI に SPICA で作らせるための入口。CLAUDE.md・llms.txt・tokens.json。" headings={[{ depth: 2, slug: 'entry', text: '入口' }, ...doc.mod.getHeadings().filter((h) => h.depth > 1)]}>
+  <Fragment slot="head">
+    <h1 class="doc-title">AI で使う</h1>
+    <p class="doc-lead">spst のアプリ・サイト・グラフィックは、Claude Code などの AI と作る前提です。AI が迷わないように、ルール・目次・値を機械が読める形で置いています。</p>
+    <h2 id="entry" class="doc-visually-hidden">入口</h2>
+    <div class="doc-cards">
+      {entries.map((e) => (
+        <a class="doc-card" href={e.href}>
+          <span class="doc-card__icon"><Icon name={e.icon} /></span>
+          <p class="doc-card__title">{e.title}</p>
+          <p class="doc-card__text">{e.text}</p>
+        </a>
+      ))}
+    </div>
+  </Fragment>
+  <div id="claude-md"><Content /></div>
+</Docs>
+<style>
+  .doc-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #claude-md :global(h1) { font-size: 28px; line-height: 36px; }
+</style>

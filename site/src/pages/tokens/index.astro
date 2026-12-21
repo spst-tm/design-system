@@ -1,0 +1,216 @@
+---
+// すべてのトークン：tokens/tokens.json から作る。見本は CSS 変数をそのまま使うので、値が変わればここも変わる。
+import Docs from '../../layouts/Docs.astro';
+import tokens from '../../../../tokens/tokens.json';
+
+const T: any = tokens;
+const val = (v: any, theme: 'light' | 'dark') => (typeof v === 'string' ? v : v[theme]);
+const isAlpha = (s: string) => /rgba|transparent|color-mix/.test(s);
+const groups = [
+  ['地と面', ['bg-100', 'bg-200', 'surface', 'fill-subtle', 'fill-strong']],
+  ['文字と線', ['fg', 'fg-muted', 'line', 'line-strong']],
+  ['主役と反転', ['primary', 'primary-hover', 'on-primary', 'primary-wash', 'inverse', 'on-inverse', 'focus']],
+  ['状態', ['danger', 'on-danger', 'danger-wash', 'success', 'success-wash', 'warning', 'warning-wash']],
+  ['ガラスと光', ['glass', 'glass-strong', 'glass-edge', 'glass-line', 'scrim', 'glow-1', 'glow-2', 'glow-3']],
+] as const;
+const colorByName = Object.fromEntries(T.color.tokens.map((t: any) => [t.name, t]));
+const palette = T.palette.tokens as any[];
+const ramps = ['gray', 'spica'].map((n) => ({ name: n, steps: palette.filter((t) => t.name.startsWith(n + '-')) }));
+const accents = palette.filter((t) => /^(red|green|amber)-/.test(t.name));
+const typeStyles = T.type.groups.flatMap((g: any) => g.styles.map((s: any) => ({ ...s, group: g.name })));
+const headings = [
+  ['color', '色'], ['palette', 'パレット'], ['expressive', '表現色'], ['gradient', 'グラデーション'],
+  ['type', '文字'], ['spacing', '余白'], ['radius', '角丸'], ['shadow', '影と高さ'], ['motion', '動き'], ['size', '大きさ'], ['z', '重なり順'],
+].map(([slug, text]) => ({ depth: 2, slug, text }));
+const ColorAlias = (v: string) => v.replace(/[{}]/g, '');
+---
+<Docs title="トークン" description="SPICA のすべてのトークン。tokens/tokens.json から自動で作っています。" headings={headings}>
+  <Fragment slot="head">
+    <h1 class="doc-title">トークン</h1>
+    <p class="doc-lead">色・文字・余白・動きの値はすべて <code>tokens/tokens.json</code> にあり、このページもそこから作っています。CSS では <code>var(--名前)</code>、Tailwind では同じ名前のクラス、iOS では <code>Spica.*</code> で使えます。</p>
+  </Fragment>
+
+  <h2 id="color">色</h2>
+  <p>UI で使うのは意味トークンだけです。パレットを直接使いません。左がライト、右がダーク。半透明の色は地の上に重ねた見え方です。</p>
+  {groups.map(([title, names]) => (
+    <>
+      <h3>{title}</h3>
+      <div class="tk-colors">
+        {names.map((n) => {
+          const t = colorByName[n];
+          return (
+            <div class="tk-color">
+              <div class="tk-color__pair">
+                <span data-theme="light" class="tk-color__theme"><span class="tk-color__chip" style={`background:var(--${n})`} /></span>
+                <span data-theme="dark" class="tk-color__theme"><span class="tk-color__chip" style={`background:var(--${n})`} /></span>
+              </div>
+              <div class="tk-color__meta">
+                <code class="tk-name">--{n}</code>
+                <span class="tk-val">{ColorAlias(val(t.value, 'light'))} / {ColorAlias(val(t.value, 'dark'))}</span>
+                <p class="tk-usage">{t.usage}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  ))}
+
+  <h2 id="palette">パレット</h2>
+  <p>{T.palette.description}</p>
+  {(['light', 'dark'] as const).map((th) => (
+    <div class="tk-ramps" data-theme={th}>
+      <p class="tk-ramps__label">{th === 'light' ? 'ライト' : 'ダーク'}</p>
+      {ramps.map((r) => (
+        <div class="tk-ramp">
+          <span class="tk-ramp__name">{r.name}</span>
+          {r.steps.map((s, i) => <span class="tk-ramp__step" style={`background:var(--${s.name})`} title={`${s.name} ${val(s.value, th)}`}><span>{i + 1}</span></span>)}
+        </div>
+      ))}
+      <div class="tk-ramp tk-ramp--accent">
+        <span class="tk-ramp__name">状態</span>
+        {accents.map((s) => <span class="tk-ramp__step" style={`background:var(--${s.name})`} title={`${s.name} ${val(s.value, th)}`}><span>{s.name}</span></span>)}
+      </div>
+    </div>
+  ))}
+
+  <h2 id="expressive">表現色</h2>
+  <p>{T.expressive.description}</p>
+  <div class="tk-sparks">
+    {T.expressive.tokens.map((t: any) => (
+      <div class="tk-spark" style={`background:var(--${t.name});color:var(--on-${t.name})`}>
+        <span class="tk-spark__name">{t.name.replace('spark-', '')}</span>
+        <span class="tk-spark__hex">{t.value}</span>
+        <span class="tk-spark__usage">{t.usage.split(' 上に')[0]}</span>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="gradient">グラデーション</h2>
+  <p>{T.gradient.description}</p>
+  <div class="tk-grads">
+    {T.gradient.tokens.map((t: any) => (
+      <div class="tk-grad">
+        <div class="tk-grad__swatch" style={`background:var(--${t.name}), var(--bg-200)`} />
+        <code class="tk-name">--{t.name}</code>
+        <p class="tk-usage">{t.usage}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="type">文字</h2>
+  <p>{T.type.scale}</p>
+  <p>{T.type.weights}</p>
+  <div class="tk-types">
+    {typeStyles.map((s: any) => (
+      <div class="tk-type">
+        <div class="tk-type__meta">
+          <code class="tk-name">.text-{s.name}</code>
+          <span class="tk-val">{s.fontSize} / {s.lineHeight} · {s.fontWeight}</span>
+        </div>
+        <p class={`tk-type__sample text-${s.name}`}>{s.sample ?? 'SPICA は精緻に、遊び心を。'}</p>
+        <p class="tk-usage">{s.usage}</p>
+      </div>
+    ))}
+  </div>
+  <h3>書体</h3>
+  <table>
+    <thead><tr><th>変数</th><th>書体</th><th>使いどころ</th></tr></thead>
+    <tbody>
+      {Object.entries(T.type.families).map(([k, v]) => <tr><td><code>--font-{k}</code></td><td style={`font-family:${v}`}>{(v as string).split(',').slice(0, 2).join(' ＋ ').replace(/"/g, '')}</td><td>{T.type.familyUsage?.[k]}</td></tr>)}
+    </tbody>
+  </table>
+
+  <h2 id="spacing">余白</h2>
+  <div class="tk-rows">
+    {T.spacing.tokens.map((t: any) => (
+      <div class="tk-row"><code class="tk-name">--{t.name}</code><span class="tk-val">{t.value}</span><span class="tk-bar" style={`width:var(--${t.name})`} /><span class="tk-usage">{t.usage}</span></div>
+    ))}
+  </div>
+
+  <h2 id="radius">角丸</h2>
+  <div class="tk-boxes">
+    {T.radius.tokens.map((t: any) => (
+      <div class="tk-box"><span class="tk-box__shape" style={`border-radius:var(--${t.name})`} /><code class="tk-name">--{t.name}</code><span class="tk-val">{t.value}</span><p class="tk-usage">{t.usage}</p></div>
+    ))}
+  </div>
+
+  <h2 id="shadow">影と高さ</h2>
+  <div class="tk-boxes">
+    {T.shadow.tokens.map((t: any) => (
+      <div class="tk-box"><span class="tk-box__shape tk-box__shape--card" style={`box-shadow:var(--${t.name})`} /><code class="tk-name">--{t.name}</code><p class="tk-usage">{t.usage}</p></div>
+    ))}
+  </div>
+  <h3>ガラスのぼかし</h3>
+  <p>{T.effect.description}</p>
+  <div class="tk-rows">{T.effect.tokens.map((t: any) => <div class="tk-row"><code class="tk-name">--{t.name}</code><span class="tk-val">{t.value}</span><span /><span class="tk-usage">{t.usage}</span></div>)}</div>
+
+  <h2 id="motion">動き</h2>
+  <p>見本にカーソルを重ねると、その時間とカーブで動きます。</p>
+  <div class="tk-rows">
+    {T.motion.tokens.map((t: any) => {
+      const dur = t.name.startsWith('duration') ? `var(--${t.name})` : 'var(--duration-slower)';
+      const ease = t.name.startsWith('ease') ? `var(--${t.name})` : 'var(--ease-standard)';
+      return <div class="tk-row tk-row--motion" style={`--d:${dur};--e:${ease}`}><code class="tk-name">--{t.name}</code><span class="tk-val">{t.value}</span><span class="tk-track"><span class="tk-dot" /></span><span class="tk-usage">{t.usage}</span></div>;
+    })}
+  </div>
+
+  <h2 id="size">大きさ</h2>
+  <p>{T.size.description}</p>
+  <table>
+    <thead><tr><th>トークン</th><th>標準</th><th>詰める</th><th>使いどころ</th></tr></thead>
+    <tbody>{T.size.tokens.map((t: any) => <tr><td><code>--{t.name}</code></td><td>{typeof t.value === 'string' ? t.value : t.value.default}</td><td>{typeof t.value === 'string' ? '—' : t.value.compact}</td><td>{t.usage}</td></tr>)}</tbody>
+  </table>
+
+  <h2 id="z">重なり順</h2>
+  <table>
+    <thead><tr><th>トークン</th><th>値</th><th>使いどころ</th></tr></thead>
+    <tbody>{T.z.tokens.map((t: any) => <tr><td><code>--{t.name}</code></td><td>{t.value}</td><td>{t.usage}</td></tr>)}</tbody>
+  </table>
+</Docs>
+
+<style>
+  .tk-name { font: 500 13px/20px var(--font-mono) !important; padding: 0 !important; background: none !important; border: 0 !important; color: var(--fg); }
+  .tk-val { font: 400 12px/18px var(--font-mono); color: var(--fg-muted); }
+  .tk-usage { margin: 0 !important; font-size: 13px; line-height: 20px; color: var(--fg-muted); }
+  .tk-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
+  .tk-color { display: grid; grid-template-columns: 112px 1fr; gap: var(--space-3); align-items: start; padding: var(--space-3); border-radius: var(--radius-lg); border: 1px solid var(--line); }
+  .tk-color__pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .tk-color__theme { display: block; padding: 10px; background: var(--bg-100); }
+  .tk-color__chip { display: block; height: 52px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--line); }
+  .tk-color__meta { display: grid; gap: 2px; min-width: 0; }
+  .tk-ramps { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--bg-100); color: var(--fg); box-shadow: 0 0 0 1px var(--line); margin-bottom: var(--space-3); }
+  .tk-ramps__label { margin: 0 0 var(--space-2) !important; font: 500 12px/16px var(--font-mono); color: var(--fg-muted); }
+  .tk-ramp { display: grid; grid-template-columns: 56px repeat(12, 1fr); gap: 4px; align-items: center; margin-top: 4px; }
+  .tk-ramp--accent { grid-template-columns: 56px repeat(6, 1fr); }
+  .tk-ramp__name { font: 500 12px/16px var(--font-mono); color: var(--fg-muted); }
+  .tk-ramp__step { display: grid; place-items: end start; height: 44px; padding: 4px 6px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--line); font: 400 10px/1 var(--font-mono); }
+  .tk-ramp__step span { color: var(--fg-muted); mix-blend-mode: difference; filter: invert(1) grayscale(1); }
+  .tk-sparks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
+  .tk-spark { display: grid; gap: 2px; align-content: end; min-height: 140px; padding: var(--space-3); border-radius: var(--radius-lg); }
+  .tk-spark__name { font: 800 20px/24px var(--font-sans); letter-spacing: -0.02em; }
+  .tk-spark__hex { font: 500 12px/16px var(--font-mono); }
+  .tk-spark__usage { font-size: 12px; line-height: 18px; opacity: .85; }
+  .tk-grads { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }
+  .tk-grad { display: grid; gap: var(--space-1); }
+  .tk-grad__swatch { height: 120px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--line); margin-bottom: var(--space-1); }
+  .tk-types { display: grid; border-top: 1px solid var(--line); margin-bottom: var(--space-6); }
+  .tk-type { display: grid; grid-template-columns: 180px 1fr; gap: 0 var(--space-6); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .tk-type__meta { grid-row: span 2; display: grid; align-content: start; gap: 2px; }
+  .tk-type__sample { margin: 0 !important; color: var(--fg); }
+  .tk-rows { display: grid; margin-bottom: var(--space-6); border-top: 1px solid var(--line); }
+  .tk-row { display: grid; grid-template-columns: 200px 120px 160px 1fr; gap: var(--space-4); align-items: center; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .tk-bar { display: block; height: 12px; border-radius: 2px; background: var(--primary); }
+  .tk-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }
+  .tk-box { display: grid; gap: 2px; align-content: start; }
+  .tk-box__shape { display: block; height: 88px; margin-bottom: var(--space-2); background: var(--primary-wash); border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent); }
+  .tk-box__shape--card { background: var(--surface); border: 0; border-radius: var(--radius-lg); margin: var(--space-2) var(--space-2) var(--space-3); }
+  .tk-track { position: relative; display: block; height: 20px; border-radius: var(--radius-full); background: var(--fill-subtle); }
+  .tk-dot { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--primary); transition: transform var(--d) var(--e); }
+  .tk-row--motion:hover .tk-dot { transform: translateX(136px); }
+  @media (max-width: 820px) {
+    .tk-row { grid-template-columns: 1fr 1fr; }
+    .tk-type { grid-template-columns: 1fr; }
+    .tk-type__meta { grid-row: auto; }
+  }
+</style>
