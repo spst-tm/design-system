@@ -1,0 +1,61 @@
+---
+// ドキュメントのページ：上のバー・左のナビ・本文・右の目次。
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import { nav, withBase } from '../lib/content';
+interface Props { title: string; description?: string; headings?: { depth: number; slug: string; text: string }[]; eyebrow?: string; wide?: boolean }
+const { title, description, headings = [], eyebrow, wide = false } = Astro.props;
+const here = Astro.url.pathname;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const section = eyebrow ?? nav.find((s) => s.items.some((i) => withBase(i.href) === here))?.title;
+---
+<Base title={title} description={description}>
+  <Header />
+  <div class:list={['doc-shell', { 'doc-shell--wide': wide }]}>
+    <nav class="doc-nav" id="doc-nav" aria-label="サイト内のページ">
+      {nav.map((s) => (
+        <div class="doc-nav__group">
+          <p class="doc-nav__title">{s.title}</p>
+          <ul>
+            {s.items.map((i) => (
+              <li><a class="doc-nav__link" href={withBase(i.href)} aria-current={withBase(i.href) === here ? 'page' : undefined}>{i.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+    <main class="doc-main" data-pagefind-body>
+      {section && <p class="doc-eyebrow" data-pagefind-ignore>{section}</p>}
+      <slot name="head" />
+      <div class="doc-prose">
+        <slot />
+      </div>
+      <footer class="doc-foot" data-pagefind-ignore>
+        <a class="sp-link" href="https://github.com/spst-tm/design-system">GitHub で見る</a>
+        <span>MIT License · © 2026 spst</span>
+      </footer>
+    </main>
+    {toc.length > 1 && !wide && (
+      <aside class="doc-toc" aria-label="このページの見出し">
+        <p class="doc-nav__title">このページ</p>
+        <ul>
+          {toc.map((h) => <li class={`doc-toc__d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ul>
+      </aside>
+    )}
+  </div>
+  <script is:inline>
+    // 目次：いま読んでいる見出しに印を付ける
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('.doc-toc a'));
+      if (!links.length) return;
+      var map = new Map(links.map(function (a) { return [decodeURIComponent(a.hash.slice(1)), a]; }));
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { links.forEach(function (l) { l.removeAttribute('aria-current'); }); var a = map.get(e.target.id); if (a) a.setAttribute('aria-current', 'true'); }
+        });
+      }, { rootMargin: '-72px 0px -70% 0px' });
+      map.forEach(function (_, id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+  </script>
+</Base>

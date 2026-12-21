@@ -1,0 +1,83 @@
+---
+// すべてのページの土台：フォント・トークン・部品 CSS・テーマ・検索。
+import '../styles/site.css';
+interface Props { title?: string; description?: string; graphic?: boolean }
+const { title, description = 'SPICA は spst（Speedstar）のデザインシステム。Playfully Precise. 精緻に、遊び心を。', graphic = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageTitle = title ? `${title} — SPICA` : 'SPICA — Playfully Precise.';
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <script is:inline>
+      // テーマ：保存した選択 → なければ OS の設定（tokens.css の prefers-color-scheme が効く）
+      (function () {
+        try { var t = localStorage.getItem('spica-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap" />
+    {graphic && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800&family=Dela+Gothic+One&family=Instrument+Serif:ital@0;1&family=Shippori+Mincho:wght@500;800&display=swap" />}
+    <link rel="stylesheet" href={`${base}/dist/tokens.css`} />
+    <link rel="stylesheet" href={`${base}/dist/components.css`} />
+    <link rel="stylesheet" href={`${base}/pagefind/pagefind-ui.css`} />
+  </head>
+  <body class="sp-root">
+    <slot />
+    <dialog class="doc-search sp-glass sp-glass--strong" id="doc-search" aria-label="検索">
+      <div id="doc-search-ui"></div>
+      <p class="doc-search__hint text-caption">探したい言葉を入れる。<kbd class="sp-kbd">Esc</kbd> で閉じる。</p>
+    </dialog>
+    <script is:inline define:vars={{ base }}>
+      // 検索（Pagefind）：最初に開いたときに読み込む
+      var dlg = document.getElementById('doc-search');
+      var loaded = false;
+      function openSearch() {
+        if (!loaded) {
+          loaded = true;
+          var s = document.createElement('script');
+          s.src = base + '/pagefind/pagefind-ui.js';
+          s.onload = function () {
+            new PagefindUI({ element: '#doc-search-ui', showSubResults: true, showImages: false,
+              translations: { placeholder: 'トークン・部品・ルールを探す', zero_results: '「[SEARCH_TERM]」は見つかりません', many_results: '[COUNT] 件', one_result: '1 件', clear_search: '消す', load_more: 'もっと見る' } });
+            setTimeout(function () { var i = dlg.querySelector('input'); if (i) i.focus(); }, 0);
+          };
+          s.onerror = function () { document.getElementById('doc-search-ui').textContent = '検索はビルドしたサイトで使えます。'; };
+          document.head.appendChild(s);
+        }
+        dlg.showModal();
+        var i = dlg.querySelector('input'); if (i) i.focus();
+      }
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-open-search]')) openSearch();
+        if (e.target === dlg) dlg.close();
+        var t = e.target.closest('[data-theme-set]');
+        if (t) {
+          var v = t.dataset.themeSet;
+          if (v === 'system') { delete document.documentElement.dataset.theme; localStorage.removeItem('spica-theme'); }
+          else { document.documentElement.dataset.theme = v; localStorage.setItem('spica-theme', v); }
+          document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeSet === v)); });
+        }
+        var c = e.target.closest('[data-copy]');
+        if (c) {
+          var src = c.dataset.copy ? document.getElementById(c.dataset.copy) : c.closest('.doc-code').querySelector('pre');
+          navigator.clipboard.writeText(src.innerText).then(function () { c.dataset.done = 'true'; setTimeout(function () { delete c.dataset.done; }, 1600); });
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+        if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+      });
+      var cur = localStorage.getItem('spica-theme') || 'system';
+      document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeSet === cur)); });
+    </script>
+  </body>
+</html>

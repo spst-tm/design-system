@@ -1,0 +1,35 @@
+{
+  "name": "@spst-tm/spica",
+  "version": "0.3.0",
+  "description": "SPICA — Playfully Precise. spst（Speedstar）のデザインシステム",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/tokens.js",
+  "types": "./dist/tokens.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./components.css": "./dist/components.css",
+    "./figma-variables.json": "./dist/figma-variables.json",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./ios/SpicaTokens.swift": "./dist/ios/SpicaTokens.swift"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "components",
+    "docs"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node scripts/check-contrast.mjs",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

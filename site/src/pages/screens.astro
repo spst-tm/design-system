@@ -1,0 +1,52 @@
+---
+// サンプル画面：samples/ の HTML をそのまま iframe で見せる（部品を組み合わせた実物）。
+import Docs from '../layouts/Docs.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../lib/content';
+const screens = [
+  { file: 'site.html', title: 'Web サイト', theme: 'ライト基調', text: 'ガラスのヘッダー、光の上のヒーロー、機能・作品・料金・CTA。', w: 1440, h: 2400, show: 900 },
+  { file: 'app-dashboard.html', title: 'Web アプリ：ダッシュボード', theme: 'ダーク専用', text: 'サイドバー、数字のカード、グラフ、表、ガラスのトースト。', w: 1440, h: 960, show: 960 },
+  { file: 'app-settings.html', title: 'Web アプリ：設定', theme: 'ダーク専用', text: '入力欄・スイッチ・選択、取り消せない操作だけ確認のダイアログ。', w: 1440, h: 960, show: 960 },
+  { file: 'ios.html', title: 'iOS アプリ', theme: 'ダーク専用', text: 'ホーム・商品・ウォレット・達成の 4 画面。下のタブはガラス。', w: 1680, h: 1000, show: 1000 },
+  { file: 'parts.html', title: '組み合わせのパーツ', theme: 'ライト／ダーク', text: '部品を組んだ小さな単位（A1–A8）と、中くらいの単位（M1–M9）。', w: 1440, h: 2400, show: 1000 },
+];
+---
+<Docs title="サンプル画面" description="SPICA の部品を組み合わせたサイト・Web アプリ・iOS アプリのサンプル画面。" wide>
+  <Fragment slot="head">
+    <h1 class="doc-title">サンプル画面</h1>
+    <p class="doc-lead">部品とトークンだけで組んだ実物の画面です。アプリはダーク専用、サイトはライト基調。開くと全体を操作できます。</p>
+  </Fragment>
+  <div class="sc-list">
+    {screens.map((s) => (
+      <section class="sc">
+        <div class="sc__head">
+          <div>
+            <h2 id={s.file.replace('.html', '')}>{s.title} <span class="sp-badge">{s.theme}</span></h2>
+            <p>{s.text}</p>
+          </div>
+          <a class="sp-button sp-button--secondary sp-button--sm" href={withBase(`/samples/${s.file}`)}>開く<Icon name="external" size={16} /></a>
+        </div>
+        <div class="sc__frame" style={`--w:${s.w};--h:${s.show}`}>
+          <iframe src={withBase(`/samples/${s.file}`)} title={s.title} loading="lazy" width={s.w} height={s.show} tabindex="-1" />
+        </div>
+      </section>
+    ))}
+  </div>
+</Docs>
+<script is:inline>
+  // iframe を枠の幅に合わせて縮める
+  (function () {
+    var ro = new ResizeObserver(function (es) {
+      es.forEach(function (e) { var f = e.target.querySelector('iframe'); f.style.transform = 'scale(' + (e.contentRect.width / f.width) + ')'; });
+    });
+    document.querySelectorAll('.sc__frame').forEach(function (el) { ro.observe(el); });
+  })();
+</script>
+<style>
+  .sc-list { display: grid; gap: var(--space-12); }
+  .sc__head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+  .sc__head h2 { margin: 0 0 var(--space-1) !important; padding: 0 !important; border: 0 !important; display: flex; align-items: center; gap: var(--space-2); }
+  .sc__head p { margin: 0 !important; color: var(--fg-muted); }
+  .sc__frame { position: relative; aspect-ratio: calc(var(--w) / var(--h)); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-2); background: var(--bg-200); }
+  .sc__frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+</style>

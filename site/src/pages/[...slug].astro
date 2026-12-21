@@ -1,0 +1,18 @@
+---
+// docs/ の Markdown を 1 ファイル 1 ページで出す。AI のページだけは ai.astro。
+import Docs from '../layouts/Docs.astro';
+import { docs } from '../lib/content';
+
+export function getStaticPaths() {
+  return docs
+    .filter((d) => d.id !== 'ai-guide')
+    .map((d) => ({ params: { slug: d.route.replace(/^\/|\/$/g, '') }, props: { id: d.id } }));
+}
+const { id } = Astro.props;
+const doc = docs.find((d) => d.id === id)!;
+const { Content } = doc.mod;
+const desc = doc.mod.rawContent().split('\n').find((l) => l.trim() && !l.startsWith('#') && !l.startsWith('|') && !l.startsWith('>'))?.replace(/[`*]/g, '').slice(0, 140);
+---
+<Docs title={doc.title} description={desc} headings={doc.mod.getHeadings()}>
+  <Content />
+</Docs>

@@ -1,0 +1,50 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { components } from '../../lib/content';
+
+export function getStaticPaths() {
+  return components.map((c) => ({ params: { slug: c.slug }, props: { name: c.name } }));
+}
+const c = components.find((x) => x.name === Astro.props.name)!;
+const { Content } = c.readme;
+const headings = [{ depth: 2, slug: 'preview', text: '見本' }, { depth: 2, slug: 'code', text: 'コード' }, ...c.readme.getHeadings().filter((h) => h.depth > 1), { depth: 2, slug: 'rules', text: '使い方' }];
+---
+<Docs title={c.label} description={c.summary} headings={headings} eyebrow={`コンポーネント · ${c.group}`}>
+  <Fragment slot="head">
+    <h1 class="doc-title">{c.label} <span class="cp-en">{c.name}</span></h1>
+    <p class="doc-lead">{c.summary}</p>
+    <h2 id="preview" class="cp-h">見本</h2>
+    <div class="doc-preview">
+      <div class="doc-preview__bar" data-pagefind-ignore>
+        <span>components.css</span>
+        <div class="sp-segmented cp-theme" role="group" aria-label="見本のテーマ">
+          <button type="button" class="sp-segmented__item" aria-pressed="true" data-preview-theme="">サイトに合わせる</button>
+          <button type="button" class="sp-segmented__item" aria-pressed="false" data-preview-theme="light">ライト</button>
+          <button type="button" class="sp-segmented__item" aria-pressed="false" data-preview-theme="dark">ダーク</button>
+        </div>
+      </div>
+      <div class="doc-preview__stage" id="cp-stage" set:html={c.preview} />
+    </div>
+    <h2 id="code" class="cp-h">コード</h2>
+    <CodeBlock code={c.code} />
+    <h2 id="rules" class="cp-h">使い方</h2>
+  </Fragment>
+  <div class="cp-readme"><Content /></div>
+</Docs>
+<script is:inline>
+  document.querySelectorAll('[data-preview-theme]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var st = document.getElementById('cp-stage');
+      if (b.dataset.previewTheme) st.dataset.theme = b.dataset.previewTheme; else delete st.dataset.theme;
+      document.querySelectorAll('[data-preview-theme]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+</script>
+<style>
+  .cp-en { font: 400 16px/1 var(--font-mono); color: var(--fg-muted); letter-spacing: 0; }
+  .cp-h { margin: var(--space-8) 0 var(--space-3); font: 700 24px/32px var(--font-sans); }
+  #cp-stage { background: var(--bg-100); color: var(--fg); }
+  .cp-theme { transform: scale(.85); transform-origin: right center; }
+  .cp-readme :global(h1), .cp-readme :global(h1 + p) { display: none; }
+</style>

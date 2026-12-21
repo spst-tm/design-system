@@ -1,0 +1,34 @@
+---
+import Star from './Star.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../lib/content';
+import pkg from '../../../package.json';
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const here = Astro.url.pathname;
+const links = [
+  ['使いはじめる', '/getting-started/'], ['基礎', '/foundations/color/'], ['トークン', '/tokens/'],
+  ['コンポーネント', '/components/'], ['画面', '/screens/'], ['AI', '/ai/'],
+];
+---
+<header class:list={['doc-header sp-glass', { 'doc-header--overlay': overlay }]}>
+  <button class="sp-button sp-button--ghost sp-button--icon doc-header__menu" type="button" aria-label="メニュー" aria-controls="doc-nav" onclick="document.body.classList.toggle('doc-nav-open')"><Icon name="menu" /></button>
+  <a class="sp-wordmark" href={withBase('/')}><Star class="sp-wordmark__star" id="hdr-star" />spica</a>
+  <span class="sp-badge doc-header__ver">v{pkg.version}</span>
+  <nav class="doc-header__nav" aria-label="おもな場所">
+    {links.map(([label, href]) => {
+      const h = withBase(href);
+      const cur = href === '/foundations/color/' ? here.includes('/foundations/') : here.startsWith(h);
+      return <a class="sp-nav-link" href={h} aria-current={cur ? 'page' : undefined}>{label}</a>;
+    })}
+  </nav>
+  <button class="doc-searchbtn" type="button" data-open-search>
+    <Icon name="search" size={16} /><span>探す</span><kbd class="sp-kbd">⌘K</kbd>
+  </button>
+  <div class="doc-theme" role="group" aria-label="テーマ">
+    <button type="button" data-theme-set="light" aria-label="ライト"><Icon name="sun" size={16} /></button>
+    <button type="button" data-theme-set="system" aria-label="OS に合わせる"><Icon name="monitor" size={16} /></button>
+    <button type="button" data-theme-set="dark" aria-label="ダーク"><Icon name="moon" size={16} /></button>
+  </div>
+  <a class="sp-button sp-button--ghost sp-button--icon" href="https://github.com/spst-tm/design-system" aria-label="GitHub"><Icon name="github" /></a>
+</header>
