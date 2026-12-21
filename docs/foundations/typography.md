@@ -38,22 +38,21 @@
 
 ## グラフィック用の書体
 
-UI と文章は LINE Seed JP だけ。グラフィック（[graphics.md](graphics.md) の表現モード）では、表情を出すために下の書体を足す。どれも欧文と和文の組で、`font-family` は欧文を先に書く。
+UI と文章は LINE Seed JP だけ。グラフィックでは表情を出すために、下の 2 組だけを足す。どちらも欧文と和文の組で、`font-family` は欧文を先に書く。
 
 | トークン | 欧文 | 和文 | モード | 使い方 |
 | --- | --- | --- | --- | --- |
-| `--font-street` | Unbounded（800） | Dela Gothic One | Street | 幅広の極太。主題を大きく、傾けてもよい |
-| `--font-pixel` | Silkscreen | DotGothic16 | Game | HUD・効果音・「LV.03」。8px の格子に合わせ、拡大は整数倍 |
-| `--font-pop` | Mochiy Pop One | Mochiy Pop One | Game / Character | キャラクターのせりふ、ふきだし |
-| `--font-outline` | Rampart One | Rampart One | Game / Anime | アニメのタイトルのような袋文字。72px 以上だけ |
-| `--font-mono` | Geist Mono | M PLUS 1 Code | ASCII | 端末・罫線・ASCII アート。和文を混ぜて罫線を揃えるときは M PLUS 1 Code だけで組む（全角がちょうど半角 2 文字分になる） |
-| `--font-editorial` | Instrument Serif | しっぽり明朝 | Gradient | エッセイ・キービジュアル。細く大きく、イタリックも可 |
+| `--font-display` | Unbounded（400 / 800） | Dela Gothic One | Street・Game / Anime | 幅広の極太。主題を大きく、傾けてもよい。HUD 風の数字（「LV.03」）にも |
+| `--font-editorial` | Instrument Serif（イタリックあり） | しっぽり明朝 | Gradient | エッセイ・キービジュアル。細く大きく |
+
+ASCII モードは UI と同じ等幅（Geist Mono、和文を混ぜて罫線を揃えるときは M PLUS 1 Code だけ）で組む。
 
 ルール：
 
-- **1 枚に使う書体は LINE Seed JP ＋ 1 書体まで。** 表情の書体は主題に、説明や署名は LINE Seed JP に。
+- **1 枚に使う書体は LINE Seed JP ＋ 1 組まで。** 表情の書体は主題に、説明や署名は LINE Seed JP に。
+- **display と editorial を 1 枚に混ぜない。** 熱（display）と静けさ（editorial）は別の絵にする。
 - **グラフィック用の書体を UI に入れない。** 例外はアプリの中のイラスト・達成演出の画像だけ。
-- 読み込みは `tokens.json` の `type.graphicFonts` の URL を使う（UI の読み込みとは分けて、使うページだけで読む）。
+- 読み込みは `tokens.json` の `type.graphicFonts` の URL を使う（使うページだけで読む）。
 
 ## ライセンス
 
@@ -64,4 +63,4 @@ UI と文章は LINE Seed JP だけ。グラフィック（[graphics.md](graphic
 | LINE Seed JP | LY Corporation | [Google Fonts](https://fonts.google.com/specimen/LINE+Seed+JP)・[GitHub](https://github.com/line/seed)（OFL 1.1、予約フォント名なし） |
 | Geist Mono | Vercel | Google Fonts |
 | M PLUS 1 Code | M+ FONTS Project | Google Fonts |
-| Unbounded / Dela Gothic One / Silkscreen / DotGothic16 / Mochiy Pop One / Rampart One / Instrument Serif / しっぽり明朝 | 各作者 | Google Fonts |
+| Unbounded / Dela Gothic One / Instrument Serif / しっぽり明朝 | 各作者 | Google Fonts |

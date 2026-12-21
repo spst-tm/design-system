@@ -47,7 +47,7 @@ spst（Speedstar）のデザインシステム。アプリ・Web サービス・
 | --- | --- |
 | palette | gray・spica 各 12 段、red・green・amber の 3 と 9（ライト／ダーク） |
 | color | 意味トークン 24 個（パレットへの参照）と Spica Glow 3 色 |
-| type | LINE Seed JP + Geist Mono、10 スタイル（16 → 24 → 36 → 56）。グラフィック用に英和の書体 5 組 |
+| type | LINE Seed JP + Geist Mono、10 スタイル（16 → 24 → 36 → 56）。グラフィック用に英和の書体 2 組（display・editorial） |
 | expressive | パキッとした表現色 9 色（文字色つき） |
 | gradient | glow・aurora・sunset・pop |
 | spacing | 4px 格子 10 段 |

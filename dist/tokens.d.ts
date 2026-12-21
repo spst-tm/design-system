@@ -25,7 +25,7 @@ export declare const tokens: {
   z: Record<ZToken, string>;
   expressive: Record<ExpressiveToken, { value: string; on: string }>;
   gradient: Record<GradientToken, string>;
-  fontFamily: Record<"sans" | "mono" | "street" | "pixel" | "pop" | "outline" | "editorial", string>;
+  fontFamily: Record<"sans" | "mono" | "display" | "editorial", string>;
   typography: Record<TypographyToken, TextStyle>;
 };
 export declare const cssVar: (name: ColorToken | PaletteToken | ShadowToken | SpacingToken | RadiusToken | SizeToken | MotionToken | ZToken | ExpressiveToken | GradientToken) => string;

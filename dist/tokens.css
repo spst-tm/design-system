@@ -243,10 +243,7 @@
   --z-tooltip: 600;
   --font-sans: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Hiragino Sans", sans-serif;
   --font-mono: "Geist Mono", "M PLUS 1 Code", ui-monospace, "SF Mono", monospace;
-  --font-street: Unbounded, "Dela Gothic One", "LINE Seed JP", sans-serif;
-  --font-pixel: Silkscreen, DotGothic16, "Geist Mono", monospace;
-  --font-pop: "Mochiy Pop One", "LINE Seed JP", sans-serif;
-  --font-outline: "Rampart One", "LINE Seed JP", sans-serif;
+  --font-display: Unbounded, "Dela Gothic One", "LINE Seed JP", sans-serif;
   --font-editorial: "Instrument Serif", "Shippori Mincho", serif;
 }
 

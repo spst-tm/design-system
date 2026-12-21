@@ -18,7 +18,7 @@ Claude Code などで spst のアプリ・サイト・グラフィックを作�
 - 動きは `--duration-*` と `--ease-*`。`--ease-spring` は完了・達成の瞬間だけ。`prefers-reduced-motion` を尊重する。
 - Spica Glow（`--gradient-glow`）は UI では AI 関連と達成の瞬間だけ。表現色（`--spark-*`）とほかのグラデーションはグラフィック・イラスト・タグの色分けだけで、UI の状態には使わない。
 - テーマ：iOS アプリ・Web アプリはダーク専用（`<html data-theme="dark">`、iOS は `.preferredColorScheme(.dark)`）。Web サイトとグラフィックはライト基調。
-- 書体は LINE Seed JP（400 / 700 / 800 のみ）と Geist Mono。500 と 600 は使わない。グラフィック用の書体（`--font-street` `pixel` `pop` `outline` `editorial`）は UI に入れない。
+- 書体は LINE Seed JP（400 / 700 / 800 のみ）と Geist Mono。500 と 600 は使わない。グラフィック用の書体（`--font-display` = Unbounded＋Dela Gothic One、`--font-editorial` = Instrument Serif＋しっぽり明朝）は UI に入れない。
 - 文言は任天堂のゲームのように、だれにでもわかってやさしく。短く言い切る（「保存」「つぎへ」）。むずかしい言葉・カタカナの専門語を使わない。ボタンは結果を言う（「OK」ではなく「削除」）。エラーは「何が起きたか＋どうすればよいか＋入力は残っているか」。取り消せる操作は確認せず、トーストで「元に戻す」を出す。
 - アイコンは Lucide、線 1.5px、`currentColor`。アイコンだけのボタンには aria-label。
 

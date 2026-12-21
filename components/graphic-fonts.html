@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><title>SPICA graphic fonts</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&family=Unbounded:wght@400;800&family=Dela+Gothic+One&family=Silkscreen&family=DotGothic16&family=Mochiy+Pop+One&family=Rampart+One&family=Instrument+Serif:ital@0;1&family=Shippori+Mincho:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&family=Unbounded:wght@400;800&family=Dela+Gothic+One&family=Instrument+Serif:ital@0;1&family=Shippori+Mincho:wght@500;800&display=swap">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/components.css">
 <style>
 body{margin:0}.page{padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1200px}
@@ -8,10 +8,10 @@ body{margin:0}.page{padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:
 .m{font:500 12px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin:0;opacity:.8}
 .sans{background:var(--bg-200);box-shadow:var(--shadow-1)}
 .street{background:var(--spark-yellow);color:var(--on-spark-yellow)}
-.street .t{font-family:var(--font-street);font-weight:800;font-size:56px;line-height:1;transform:rotate(-4deg);margin:0}
-.street .s{display:inline-block;background:#0a0a0b;color:var(--spark-yellow);font-family:var(--font-street);font-size:22px;padding:4px 12px;transform:rotate(3deg);margin:0;align-self:flex-start}
+.street .t{font-family:var(--font-display);font-weight:800;font-size:56px;line-height:1;transform:rotate(-4deg);margin:0}
+.street .s{display:inline-block;background:#0a0a0b;color:var(--spark-yellow);font-family:var(--font-display);font-size:22px;padding:4px 12px;transform:rotate(3deg);margin:0;align-self:flex-start}
 .pixel{background:#0a0a0b;color:var(--spark-lime)}
-.pixel .t{font-family:var(--font-pixel);font-size:48px;line-height:1.1;margin:0}
+.pixel .t{font-family:var(--font-display);font-weight:800;font-size:48px;line-height:1.15;margin:0;letter-spacing:.02em}
 .pop{background:var(--spark-pink);color:var(--on-spark-pink)}
 .pop .t{font-family:var(--font-pop);font-size:40px;line-height:1.3;margin:0}
 .outline{background:var(--spark-cyan);color:#fff}
@@ -26,10 +26,8 @@ body{margin:0}.page{padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:
 </style></head>
 <body class="sp-root"><main class="page">
 <div class="tile sans"><p class="m">sans — LINE Seed JP · UI</p><p class="text-display" style="margin:0">未来を、身近に。</p><p class="text-body-sm" style="margin:0;color:var(--fg-muted)">Playfully Precise. 本文も見出しもこの 1 書体で。</p></div>
-<div class="tile street"><p class="m">street — Unbounded + Dela Gothic One</p><p class="t">SPEED STAR</p><p class="s">速さは、自由だ。</p></div>
-<div class="tile pixel"><p class="m">pixel — Silkscreen + DotGothic16</p><p class="t">LV.03 UP!<br><span style="font-size:32px">レベルがあがった</span></p></div>
-<div class="tile pop"><p class="m">pop — Mochiy Pop One</p><p class="t">きょうも、つくろう！<br>Let's make it.</p></div>
-<div class="tile outline"><p class="m">outline — Rampart One</p><p class="t">スピカ参上</p></div>
+<div class="tile street"><p class="m">display × Street — Unbounded + Dela Gothic One</p><p class="t">SPEED STAR</p><p class="s">速さは、自由だ。</p></div>
+<div class="tile pixel"><p class="m">display × Game — Unbounded + Dela Gothic One</p><p class="t">LV.03 UP!<br><span style="font-size:32px">レベルがあがった</span></p></div>
 <div class="tile ascii"><p class="m">ascii — M PLUS 1 Code</p><pre>┌────────────────────────────┐
 │ <b>$</b> npm i @spst-tm/spica     │
 │ ✓ 星をひとつ、インストール │

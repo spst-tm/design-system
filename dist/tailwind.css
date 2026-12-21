@@ -64,10 +64,7 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --font-sans: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Hiragino Sans", sans-serif;
   --font-mono: "Geist Mono", "M PLUS 1 Code", ui-monospace, "SF Mono", monospace;
-  --font-street: Unbounded, "Dela Gothic One", "LINE Seed JP", sans-serif;
-  --font-pixel: Silkscreen, DotGothic16, "Geist Mono", monospace;
-  --font-pop: "Mochiy Pop One", "LINE Seed JP", sans-serif;
-  --font-outline: "Rampart One", "LINE Seed JP", sans-serif;
+  --font-display: Unbounded, "Dela Gothic One", "LINE Seed JP", sans-serif;
   --font-editorial: "Instrument Serif", "Shippori Mincho", serif;
   --text-display: 56px;
   --text-display--line-height: 64px;

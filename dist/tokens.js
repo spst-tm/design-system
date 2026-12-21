@@ -256,10 +256,7 @@ export const tokens = {
   "fontFamily": {
     "sans": "\"LINE Seed JP\", \"LINE Seed Sans\", system-ui, -apple-system, \"Hiragino Sans\", sans-serif",
     "mono": "\"Geist Mono\", \"M PLUS 1 Code\", ui-monospace, \"SF Mono\", monospace",
-    "street": "Unbounded, \"Dela Gothic One\", \"LINE Seed JP\", sans-serif",
-    "pixel": "Silkscreen, DotGothic16, \"Geist Mono\", monospace",
-    "pop": "\"Mochiy Pop One\", \"LINE Seed JP\", sans-serif",
-    "outline": "\"Rampart One\", \"LINE Seed JP\", sans-serif",
+    "display": "Unbounded, \"Dela Gothic One\", \"LINE Seed JP\", sans-serif",
     "editorial": "\"Instrument Serif\", \"Shippori Mincho\", serif"
   },
   "typography": {
