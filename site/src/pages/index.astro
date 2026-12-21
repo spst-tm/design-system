@@ -82,26 +82,30 @@ const ascii = String.raw`   .        *       .
                         <div class="tile-phone__actions"><span /><span /><span /></div>
                       </div>
                     </div>
+                    {photos[0] && <div class="tile tile--photo"><img src={photos[0]} alt="" /></div>}
                     <div class="tile tile--type"><span class="tile-type__aa">Aa</span><span class="tile-type__ja">あ</span><span class="tile-type__name">Gen Interface JP · 400 / 700 / 800</span></div>
                     <div class="tile tile--sparks">{sparks.map((s: string) => <span style={`background:var(--spark-${s})`} />)}</div>
                     <div class="tile tile--ascii"><pre>{ascii}</pre></div>
+                    {photos[2] && <div class="tile tile--photo"><img src={photos[2]} alt="" /></div>}
                     <div class="tile tile--aurora"><span class="tile-aurora__en"><i>Make the future</i><br />feel close.</span></div>
+                    {photos[4] && <div class="tile tile--photo"><img src={photos[4]} alt="" /></div>}
                     <div class="tile tile--sticker"><Star fill="currentColor" /></div>
-                    {photos.filter((_, i) => i % 2 === 0).map((src) => <div class="tile tile--photo"><img src={src} alt="" loading="lazy" /></div>)}
                   </>
                 ) : (
                   <>
                     <div class="tile tile--game"><span class="tile-game__burst" /><span class="tile-game__bubble">LEVEL UP!</span><span class="tile-game__hp"><i /></span></div>
+                    {photos[1] && <div class="tile tile--photo"><img src={photos[1]} alt="" /></div>}
                     <div class="tile tile--ui">
                       <div class="tile-ui__row"><span class="sp-button sp-button--sm">保存</span><span class="sp-button sp-button--sm sp-button--secondary">キャンセル</span></div>
                       <div class="tile-ui__row"><span class="sp-tag sp-tag--pink">ストリート</span><span class="sp-tag sp-tag--cyan">ASCII</span></div>
                       <div class="tile-ui__toast"><Icon name="check" size={16} />保存しました<span>元に戻す</span></div>
                     </div>
                     <div class="tile tile--count"><span class="tile-count__n">58<small>/58</small></span><span class="tile-count__l">contrast ok</span></div>
+                    {photos[3] && <div class="tile tile--photo"><img src={photos[3]} alt="" /></div>}
                     <div class="tile tile--prompt"><span class="tile-prompt__bar">ログイン画面を SPICA で<span class="tile-prompt__go">↑</span></span></div>
                     <div class="tile tile--ramp">{Array.from({ length: 12 }, (_, i) => <span style={`background:var(--spica-${i + 1})`} />)}</div>
+                    {photos[5] && <div class="tile tile--photo"><img src={photos[5]} alt="" /></div>}
                     <div class="tile tile--thumb"><span class="tile-thumb__no">note #12</span><span class="tile-thumb__t">デザインシステムを<br />AI と育てる</span></div>
-                    {photos.filter((_, i) => i % 2 === 1).map((src) => <div class="tile tile--photo"><img src={src} alt="" loading="lazy" /></div>)}
                     <div class="tile tile--icons">{(['search', 'sparkles', 'layers', 'grid', 'palette', 'phone', 'bot', 'book', 'sun'] as const).map((n) => <Icon name={n} size={22} />)}</div>
                   </>
                 )}

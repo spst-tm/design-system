@@ -27,7 +27,7 @@ spst（Speedstar）のデザインシステム。アプリ・Web サービス・
 
 - `site/` に Astro で作っています。中身は `docs/`・`tokens/tokens.json`・`components/docs/` から自動で作るので、サイト側で文章を書き直しません。
 - AI 向けに `/llms.txt`・`/llms-full.txt`・`/tokens.json` を出しています。
-- 写真は `site/public/photos/` に jpg / png / webp を置くと、トップのコラージュと写真の帯に名前順で入ります（自分で撮ったもの・権利のあるものだけ）。
+- 写真は `site/public/photos/` に jpg / png / webp を置くと、トップのコラージュと写真の帯に名前順で入ります（自分で撮ったもの・権利のあるものだけ）。いまは Unsplash の写真（Unsplash License）を入れていて、出典は `site/public/photos/CREDITS.txt`。
 - 手元で見る：`npm run build && npm run site:dev`
 
 ## ドキュメント
