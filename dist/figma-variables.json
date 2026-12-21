@@ -2,6 +2,285 @@
   "generatedFrom": "tokens/tokens.json",
   "collections": [
     {
+      "name": "Palette",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": [
+        {
+          "name": "gray-1",
+          "type": "COLOR",
+          "description": "グレー 1：アプリの地。",
+          "values": {
+            "Light": "#ffffff",
+            "Dark": "#0a0a0b"
+          }
+        },
+        {
+          "name": "gray-2",
+          "type": "COLOR",
+          "description": "グレー 2：サブの地。",
+          "values": {
+            "Light": "#fafafa",
+            "Dark": "#111113"
+          }
+        },
+        {
+          "name": "gray-3",
+          "type": "COLOR",
+          "description": "グレー 3：部品の地。",
+          "values": {
+            "Light": "#f4f4f5",
+            "Dark": "#18181b"
+          }
+        },
+        {
+          "name": "gray-4",
+          "type": "COLOR",
+          "description": "グレー 4：部品の地（ホバー）・ヘアライン。",
+          "values": {
+            "Light": "#e9e9eb",
+            "Dark": "#1f1f23"
+          }
+        },
+        {
+          "name": "gray-5",
+          "type": "COLOR",
+          "description": "グレー 5：部品の地（押下）。",
+          "values": {
+            "Light": "#dedee1",
+            "Dark": "#232327"
+          }
+        },
+        {
+          "name": "gray-6",
+          "type": "COLOR",
+          "description": "グレー 6：区切り線。",
+          "values": {
+            "Light": "#d4d4d8",
+            "Dark": "#2a2a2f"
+          }
+        },
+        {
+          "name": "gray-7",
+          "type": "COLOR",
+          "description": "グレー 7：強めの区切り線。",
+          "values": {
+            "Light": "#b4b4bb",
+            "Dark": "#3a3a40"
+          }
+        },
+        {
+          "name": "gray-8",
+          "type": "COLOR",
+          "description": "グレー 8：操作要素の枠線。",
+          "values": {
+            "Light": "#8f8f96",
+            "Dark": "#6b6b73"
+          }
+        },
+        {
+          "name": "gray-9",
+          "type": "COLOR",
+          "description": "グレー 9：無効なアイコン。",
+          "values": {
+            "Light": "#75757d",
+            "Dark": "#7a7a82"
+          }
+        },
+        {
+          "name": "gray-10",
+          "type": "COLOR",
+          "description": "グレー 10：プレースホルダー。",
+          "values": {
+            "Light": "#6b6b73",
+            "Dark": "#8a8a92"
+          }
+        },
+        {
+          "name": "gray-11",
+          "type": "COLOR",
+          "description": "グレー 11：補足テキスト。",
+          "values": {
+            "Light": "#62626a",
+            "Dark": "#a0a0a8"
+          }
+        },
+        {
+          "name": "gray-12",
+          "type": "COLOR",
+          "description": "グレー 12：本文。",
+          "values": {
+            "Light": "#0a0a0b",
+            "Dark": "#ededee"
+          }
+        },
+        {
+          "name": "spica-1",
+          "type": "COLOR",
+          "description": "スピカブルー 1：淡い地。",
+          "values": {
+            "Light": "#f7f9ff",
+            "Dark": "#0b0f1c"
+          }
+        },
+        {
+          "name": "spica-2",
+          "type": "COLOR",
+          "description": "スピカブルー 2：淡い地。",
+          "values": {
+            "Light": "#eef3ff",
+            "Dark": "#101a33"
+          }
+        },
+        {
+          "name": "spica-3",
+          "type": "COLOR",
+          "description": "スピカブルー 3：淡い地。",
+          "values": {
+            "Light": "#e1eaff",
+            "Dark": "#132247"
+          }
+        },
+        {
+          "name": "spica-4",
+          "type": "COLOR",
+          "description": "スピカブルー 4：枠線・中間。",
+          "values": {
+            "Light": "#cfdcff",
+            "Dark": "#172b5c"
+          }
+        },
+        {
+          "name": "spica-5",
+          "type": "COLOR",
+          "description": "スピカブルー 5：枠線・中間。",
+          "values": {
+            "Light": "#b8cbff",
+            "Dark": "#1c3572"
+          }
+        },
+        {
+          "name": "spica-6",
+          "type": "COLOR",
+          "description": "スピカブルー 6：枠線・中間。",
+          "values": {
+            "Light": "#9bb5ff",
+            "Dark": "#22418a"
+          }
+        },
+        {
+          "name": "spica-7",
+          "type": "COLOR",
+          "description": "スピカブルー 7：枠線・中間。",
+          "values": {
+            "Light": "#759aff",
+            "Dark": "#2b52ab"
+          }
+        },
+        {
+          "name": "spica-8",
+          "type": "COLOR",
+          "description": "スピカブルー 8：枠線・中間。",
+          "values": {
+            "Light": "#4c7bff",
+            "Dark": "#3a67d6"
+          }
+        },
+        {
+          "name": "spica-9",
+          "type": "COLOR",
+          "description": "スピカブルー 9：主役の青。ブランドの基準色。",
+          "values": {
+            "Light": "#1f5cff",
+            "Dark": "#6f9bff"
+          }
+        },
+        {
+          "name": "spica-10",
+          "type": "COLOR",
+          "description": "スピカブルー 10：強調・文字。",
+          "values": {
+            "Light": "#1a4fd9",
+            "Dark": "#8fb1ff"
+          }
+        },
+        {
+          "name": "spica-11",
+          "type": "COLOR",
+          "description": "スピカブルー 11：強調・文字。",
+          "values": {
+            "Light": "#1745c0",
+            "Dark": "#a9c3ff"
+          }
+        },
+        {
+          "name": "spica-12",
+          "type": "COLOR",
+          "description": "スピカブルー 12：強調・文字。",
+          "values": {
+            "Light": "#0c2468",
+            "Dark": "#dfe8ff"
+          }
+        },
+        {
+          "name": "red-3",
+          "type": "COLOR",
+          "description": "赤の淡い地。",
+          "values": {
+            "Light": "#fdf0ee",
+            "Dark": "#2a1210"
+          }
+        },
+        {
+          "name": "red-9",
+          "type": "COLOR",
+          "description": "赤の基準色（文字・面の両方に使える濃さ）。",
+          "values": {
+            "Light": "#c42b1c",
+            "Dark": "#ff7a6e"
+          }
+        },
+        {
+          "name": "green-3",
+          "type": "COLOR",
+          "description": "緑の淡い地。",
+          "values": {
+            "Light": "#ecf7f1",
+            "Dark": "#0f2219"
+          }
+        },
+        {
+          "name": "green-9",
+          "type": "COLOR",
+          "description": "緑の基準色。",
+          "values": {
+            "Light": "#16794a",
+            "Dark": "#4cc38a"
+          }
+        },
+        {
+          "name": "amber-3",
+          "type": "COLOR",
+          "description": "琥珀の淡い地。",
+          "values": {
+            "Light": "#fdf5e6",
+            "Dark": "#261c09"
+          }
+        },
+        {
+          "name": "amber-9",
+          "type": "COLOR",
+          "description": "琥珀の基準色。",
+          "values": {
+            "Light": "#9a5b00",
+            "Dark": "#f0b54a"
+          }
+        }
+      ]
+    },
+    {
       "name": "Color",
       "modes": [
         "Light",
@@ -11,28 +290,40 @@
         {
           "name": "bg-100",
           "type": "COLOR",
-          "description": "ページの地。Vercel のように白／漆黒をベースに、色は意味があるときだけ載せる。",
+          "description": "ページの地。白／漆黒。色は意味があるときだけ載せる（Be Precise）。",
           "values": {
-            "Light": "#ffffff",
-            "Dark": "#0a0a0b"
+            "Light": {
+              "alias": "gray-1"
+            },
+            "Dark": {
+              "alias": "gray-1"
+            }
           }
         },
         {
           "name": "bg-200",
           "type": "COLOR",
-          "description": "セクションの切り替え・サイドバーなど、地をわずかに分けたい面。",
+          "description": "サイドバー・セクションの切り替えなど、地をわずかに分けたい面。",
           "values": {
-            "Light": "#fafafa",
-            "Dark": "#111113"
+            "Light": {
+              "alias": "gray-2"
+            },
+            "Dark": {
+              "alias": "gray-2"
+            }
           }
         },
         {
           "name": "surface",
           "type": "COLOR",
-          "description": "カード・モーダル・入力欄など持ち上がった面。ライトでは影とリングで、ダークでは明度で浮かせる。",
+          "description": "カード・モーダル・入力欄など持ち上がった面。ライトは影とリングで、ダークは明度で浮かせる。",
           "values": {
-            "Light": "#ffffff",
-            "Dark": "#18181b"
+            "Light": {
+              "alias": "gray-1"
+            },
+            "Dark": {
+              "alias": "gray-3"
+            }
           }
         },
         {
@@ -40,8 +331,12 @@
           "type": "COLOR",
           "description": "ニュートラルなボタン・タグの地、行のホバー。",
           "values": {
-            "Light": "#f4f4f5",
-            "Dark": "#1f1f23"
+            "Light": {
+              "alias": "gray-3"
+            },
+            "Dark": {
+              "alias": "gray-4"
+            }
           }
         },
         {
@@ -49,8 +344,12 @@
           "type": "COLOR",
           "description": "押下中・選択中のニュートラルな地。",
           "values": {
-            "Light": "#e9e9eb",
-            "Dark": "#2a2a2f"
+            "Light": {
+              "alias": "gray-4"
+            },
+            "Dark": {
+              "alias": "gray-6"
+            }
           }
         },
         {
@@ -58,44 +357,64 @@
           "type": "COLOR",
           "description": "本文・見出し。どの面の上でも 14:1 以上。",
           "values": {
-            "Light": "#0a0a0b",
-            "Dark": "#ededee"
+            "Light": {
+              "alias": "gray-12"
+            },
+            "Dark": {
+              "alias": "gray-12"
+            }
           }
         },
         {
           "name": "fg-muted",
           "type": "COLOR",
-          "description": "補足テキスト・ラベル・プレースホルダー（4.5:1 以上）。",
+          "description": "補足テキスト・ラベル・プレースホルダー（4.5:1 以上。薄すぎて読めない灰色は作らない＝Design for Everyone）。",
           "values": {
-            "Light": "#62626a",
-            "Dark": "#a0a0a8"
+            "Light": {
+              "alias": "gray-11"
+            },
+            "Dark": {
+              "alias": "gray-11"
+            }
           }
         },
         {
           "name": "line",
           "type": "COLOR",
-          "description": "カードの枠・区切り線などの装飾的なヘアライン。情報を担わせない。",
+          "description": "装飾的なヘアライン。情報を担わせない。",
           "values": {
-            "Light": "#e9e9eb",
-            "Dark": "#232327"
+            "Light": {
+              "alias": "gray-4"
+            },
+            "Dark": {
+              "alias": "gray-5"
+            }
           }
         },
         {
           "name": "line-strong",
           "type": "COLOR",
-          "description": "入力欄・チェックボックスなど操作できる要素の枠線（3:1 以上）。",
+          "description": "入力欄・チェックボックスなど操作できる要素の枠線（3:1 以上＝押せることが見える）。",
           "values": {
-            "Light": "#8f8f96",
-            "Dark": "#6b6b73"
+            "Light": {
+              "alias": "gray-8"
+            },
+            "Dark": {
+              "alias": "gray-8"
+            }
           }
         },
         {
           "name": "primary",
           "type": "COLOR",
-          "description": "シグナルブルー。主アクション・リンク・選択状態。1 画面の主役は 1 つ。",
+          "description": "スピカブルー。主アクション・リンク・選択状態。1 画面の主役は 1 つ。",
           "values": {
-            "Light": "#1f5cff",
-            "Dark": "#6f9bff"
+            "Light": {
+              "alias": "spica-9"
+            },
+            "Dark": {
+              "alias": "spica-9"
+            }
           }
         },
         {
@@ -103,8 +422,12 @@
           "type": "COLOR",
           "description": "primary のホバー・押下。",
           "values": {
-            "Light": "#1a4fd9",
-            "Dark": "#8fb1ff"
+            "Light": {
+              "alias": "spica-10"
+            },
+            "Dark": {
+              "alias": "spica-10"
+            }
           }
         },
         {
@@ -112,8 +435,12 @@
           "type": "COLOR",
           "description": "primary を地にしたときの文字・アイコン。",
           "values": {
-            "Light": "#ffffff",
-            "Dark": "#0a0a0b"
+            "Light": {
+              "alias": "gray-1"
+            },
+            "Dark": {
+              "alias": "gray-1"
+            }
           }
         },
         {
@@ -121,8 +448,12 @@
           "type": "COLOR",
           "description": "選択行・情報バナーなど primary の淡い地。上には fg を載せる。",
           "values": {
-            "Light": "#eef3ff",
-            "Dark": "#101a33"
+            "Light": {
+              "alias": "spica-2"
+            },
+            "Dark": {
+              "alias": "spica-2"
+            }
           }
         },
         {
@@ -130,8 +461,12 @@
           "type": "COLOR",
           "description": "反転面。モノクロの強いボタン、ツールチップ、トースト。",
           "values": {
-            "Light": "#0a0a0b",
-            "Dark": "#ededee"
+            "Light": {
+              "alias": "gray-12"
+            },
+            "Dark": {
+              "alias": "gray-12"
+            }
           }
         },
         {
@@ -139,17 +474,38 @@
           "type": "COLOR",
           "description": "inverse の上の文字・アイコン。",
           "values": {
-            "Light": "#ffffff",
-            "Dark": "#0a0a0b"
+            "Light": {
+              "alias": "gray-1"
+            },
+            "Dark": {
+              "alias": "gray-1"
+            }
           }
         },
         {
           "name": "danger",
           "type": "COLOR",
-          "description": "エラー・削除などの破壊的操作。色だけで伝えず文言かアイコンを添える。",
+          "description": "エラー・削除などの破壊的操作。色だけで伝えず、文言かアイコンを必ず添える。",
           "values": {
-            "Light": "#c42b1c",
-            "Dark": "#ff7a6e"
+            "Light": {
+              "alias": "red-9"
+            },
+            "Dark": {
+              "alias": "red-9"
+            }
+          }
+        },
+        {
+          "name": "on-danger",
+          "type": "COLOR",
+          "description": "danger を地にしたときの文字。",
+          "values": {
+            "Light": {
+              "alias": "gray-1"
+            },
+            "Dark": {
+              "alias": "gray-1"
+            }
           }
         },
         {
@@ -157,17 +513,25 @@
           "type": "COLOR",
           "description": "エラーバナー・入力エラーの淡い地。",
           "values": {
-            "Light": "#fdf0ee",
-            "Dark": "#2a1210"
+            "Light": {
+              "alias": "red-3"
+            },
+            "Dark": {
+              "alias": "red-3"
+            }
           }
         },
         {
           "name": "success",
           "type": "COLOR",
-          "description": "完了・保存済みなど成功状態。",
+          "description": "完了・保存済み。達成の瞬間の色。",
           "values": {
-            "Light": "#16794a",
-            "Dark": "#4cc38a"
+            "Light": {
+              "alias": "green-9"
+            },
+            "Dark": {
+              "alias": "green-9"
+            }
           }
         },
         {
@@ -175,8 +539,12 @@
           "type": "COLOR",
           "description": "成功バナーの淡い地。",
           "values": {
-            "Light": "#ecf7f1",
-            "Dark": "#0f2219"
+            "Light": {
+              "alias": "green-3"
+            },
+            "Dark": {
+              "alias": "green-3"
+            }
           }
         },
         {
@@ -184,8 +552,12 @@
           "type": "COLOR",
           "description": "注意。取り消せるが確認が要る状態。",
           "values": {
-            "Light": "#9a5b00",
-            "Dark": "#f0b54a"
+            "Light": {
+              "alias": "amber-9"
+            },
+            "Dark": {
+              "alias": "amber-9"
+            }
           }
         },
         {
@@ -193,8 +565,12 @@
           "type": "COLOR",
           "description": "注意バナーの淡い地。",
           "values": {
-            "Light": "#fdf5e6",
-            "Dark": "#261c09"
+            "Light": {
+              "alias": "amber-3"
+            },
+            "Dark": {
+              "alias": "amber-3"
+            }
           }
         },
         {
@@ -211,27 +587,36 @@
           }
         },
         {
-          "name": "ai-1",
+          "name": "scrim",
           "type": "COLOR",
-          "description": "AI グラデーションの始点（青）。AI が生成・提案した要素にだけ使う。",
+          "description": "モーダル・シートの背後を覆う幕。",
+          "values": {
+            "Light": "rgba(10,10,11,0.40)",
+            "Dark": "rgba(0,0,0,0.60)"
+          }
+        },
+        {
+          "name": "glow-1",
+          "type": "COLOR",
+          "description": "Spica Glow の始点（青）。真珠星の青白い光。AI と「達成の瞬間」にだけ使う。",
           "values": {
             "Light": "#3d6bff",
             "Dark": "#5c86ff"
           }
         },
         {
-          "name": "ai-2",
+          "name": "glow-2",
           "type": "COLOR",
-          "description": "AI グラデーションの中間（シアン）。",
+          "description": "Spica Glow の中間（シアン）。",
           "values": {
             "Light": "#12a8d8",
             "Dark": "#3cc4ee"
           }
         },
         {
-          "name": "ai-3",
+          "name": "glow-3",
           "type": "COLOR",
-          "description": "AI グラデーションの終点（ミント）。紫に寄せず、自分らしい AI 表現にする。",
+          "description": "Spica Glow の終点（ミント）。紫に寄せず、SPICA らしい光にする。",
           "values": {
             "Light": "#2fc48a",
             "Dark": "#4fd9a0"
@@ -242,87 +627,116 @@
     {
       "name": "Dimension",
       "modes": [
-        "Default"
+        "Default",
+        "Compact"
       ],
       "variables": [
         {
-          "name": "spacing/space-1",
+          "name": "space/space-1",
           "type": "FLOAT",
           "description": "アイコンとラベルの間。",
           "values": {
-            "Default": 4
+            "Default": 4,
+            "Compact": 4
           }
         },
         {
-          "name": "spacing/space-2",
+          "name": "space/space-2",
           "type": "FLOAT",
-          "description": "関連の強い要素同士、ボタン内の上下。",
+          "description": "関連の強い要素同士。",
           "values": {
-            "Default": 8
+            "Default": 8,
+            "Compact": 8
           }
         },
         {
-          "name": "spacing/space-3",
+          "name": "space/space-3",
           "type": "FLOAT",
           "description": "フォーム要素の内側、リスト行の上下。",
           "values": {
-            "Default": 12
+            "Default": 12,
+            "Compact": 12
           }
         },
         {
-          "name": "spacing/space-4",
+          "name": "space/space-4",
           "type": "FLOAT",
           "description": "カードの内側・要素間の基本単位。",
           "values": {
-            "Default": 16
+            "Default": 16,
+            "Compact": 16
           }
         },
         {
-          "name": "spacing/space-5",
+          "name": "space/space-5",
           "type": "FLOAT",
           "description": "カード内のブロック間。",
           "values": {
-            "Default": 20
+            "Default": 20,
+            "Compact": 20
           }
         },
         {
-          "name": "spacing/space-6",
+          "name": "space/space-6",
           "type": "FLOAT",
           "description": "セクション内のブロック間。",
           "values": {
-            "Default": 24
+            "Default": 24,
+            "Compact": 24
           }
         },
         {
-          "name": "spacing/space-8",
+          "name": "space/space-8",
           "type": "FLOAT",
           "description": "セクション同士の間。",
           "values": {
-            "Default": 32
+            "Default": 32,
+            "Compact": 32
           }
         },
         {
-          "name": "spacing/space-12",
+          "name": "space/space-12",
           "type": "FLOAT",
           "description": "ページ上下の余白。",
           "values": {
-            "Default": 48
+            "Default": 48,
+            "Compact": 48
           }
         },
         {
-          "name": "spacing/space-16",
+          "name": "space/space-16",
           "type": "FLOAT",
-          "description": "LP のセクション間。",
+          "description": "LP・スライドのセクション間。",
           "values": {
-            "Default": 64
+            "Default": 64,
+            "Compact": 64
+          }
+        },
+        {
+          "name": "space/space-24",
+          "type": "FLOAT",
+          "description": "グラフィックの外周余白（1920 幅）。",
+          "values": {
+            "Default": 96,
+            "Compact": 96
+          }
+        },
+        {
+          "name": "radius/radius-xs",
+          "type": "FLOAT",
+          "description": "チェックボックス・タグの中の小片。",
+          "values": {
+            "Default": 4,
+            "Compact": 4
           }
         },
         {
           "name": "radius/radius-sm",
           "type": "FLOAT",
-          "description": "タグ・チェックボックス・小さなボタン。",
+          "description": "タグ・小さなボタン。",
           "values": {
-            "Default": 6
+            "Default": 6,
+            "Compact": 6
           }
         },
         {
@@ -330,7 +744,8 @@
           "type": "FLOAT",
           "description": "ボタン・入力欄。既定値。",
           "values": {
-            "Default": 10
+            "Default": 10,
+            "Compact": 10
           }
         },
         {
@@ -338,7 +753,8 @@
           "type": "FLOAT",
           "description": "カード・ポップオーバー。",
           "values": {
-            "Default": 14
+            "Default": 14,
+            "Compact": 14
           }
         },
         {
@@ -346,7 +762,8 @@
           "type": "FLOAT",
           "description": "モーダル・シート・大きなパネル。",
           "values": {
-            "Default": 20
+            "Default": 20,
+            "Compact": 20
           }
         },
         {
@@ -354,7 +771,71 @@
           "type": "FLOAT",
           "description": "アバター・ピル型のバッジ・AI 入力欄。",
           "values": {
-            "Default": 9999
+            "Default": 9999,
+            "Compact": 9999
+          }
+        },
+        {
+          "name": "control/control-sm",
+          "type": "FLOAT",
+          "description": "小さなボタン・タグ入力。",
+          "values": {
+            "Default": 32,
+            "Compact": 28
+          }
+        },
+        {
+          "name": "control/control-md",
+          "type": "FLOAT",
+          "description": "ボタン・入力欄の既定の高さ。",
+          "values": {
+            "Default": 40,
+            "Compact": 32
+          }
+        },
+        {
+          "name": "control/control-lg",
+          "type": "FLOAT",
+          "description": "主要 CTA・モバイルの主ボタン。",
+          "values": {
+            "Default": 48,
+            "Compact": 40
+          }
+        },
+        {
+          "name": "target/target-min",
+          "type": "FLOAT",
+          "description": "押せる範囲の最小値。見た目が小さくても当たり判定はここまで広げる。",
+          "values": {
+            "Default": 44,
+            "Compact": 32
+          }
+        },
+        {
+          "name": "icon/icon-sm",
+          "type": "FLOAT",
+          "description": "ボタン・入力欄の中のアイコン。",
+          "values": {
+            "Default": 16,
+            "Compact": 16
+          }
+        },
+        {
+          "name": "icon/icon-md",
+          "type": "FLOAT",
+          "description": "リスト・ナビのアイコン。",
+          "values": {
+            "Default": 20,
+            "Compact": 20
+          }
+        },
+        {
+          "name": "icon/icon-lg",
+          "type": "FLOAT",
+          "description": "単独のアイコン・空状態。",
+          "values": {
+            "Default": 24,
+            "Compact": 24
           }
         }
       ]
@@ -367,7 +848,8 @@
       "fontSize": "56px",
       "lineHeight": "64px",
       "fontWeight": 600,
-      "letterSpacing": "-0.03em"
+      "letterSpacing": "-0.03em",
+      "fontFeatureSettings": "\"palt\""
     },
     {
       "name": "headline",
@@ -375,7 +857,8 @@
       "fontSize": "36px",
       "lineHeight": "44px",
       "fontWeight": 600,
-      "letterSpacing": "-0.02em"
+      "letterSpacing": "-0.02em",
+      "fontFeatureSettings": "\"palt\""
     },
     {
       "name": "title",
@@ -383,14 +866,16 @@
       "fontSize": "24px",
       "lineHeight": "32px",
       "fontWeight": 600,
-      "letterSpacing": "-0.01em"
+      "letterSpacing": "-0.01em",
+      "fontFeatureSettings": "\"palt\""
     },
     {
       "name": "heading",
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "18px",
       "lineHeight": "28px",
-      "fontWeight": 600
+      "fontWeight": 600,
+      "fontFeatureSettings": "\"palt\""
     },
     {
       "name": "body",
@@ -403,7 +888,7 @@
       "name": "body-sm",
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "14px",
-      "lineHeight": "22px",
+      "lineHeight": "24px",
       "fontWeight": 400
     },
     {
@@ -417,7 +902,7 @@
       "name": "caption",
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "12px",
-      "lineHeight": "18px",
+      "lineHeight": "20px",
       "fontWeight": 400
     },
     {
@@ -426,6 +911,15 @@
       "fontSize": "13px",
       "lineHeight": "20px",
       "fontWeight": 400
+    },
+    {
+      "name": "meta",
+      "fontFamily": "\"Geist Mono\", ui-monospace, monospace",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 500,
+      "letterSpacing": "0.08em",
+      "textTransform": "uppercase"
     }
   ],
   "effectStyles": [
@@ -448,6 +942,20 @@
       "values": {
         "light": "0 0 0 1px rgba(10,10,11,0.06), 0 16px 40px rgba(10,10,11,0.16)",
         "dark": "0 0 0 1px rgba(255,255,255,0.08), 0 16px 40px rgba(0,0,0,0.6)"
+      }
+    },
+    {
+      "name": "bevel",
+      "values": {
+        "light": "inset 0 1px 0 rgba(255,255,255,0.20), inset 0 -1px 0 rgba(0,0,0,0.20), 0 1px 2px rgba(10,10,11,0.16)",
+        "dark": "inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.5)"
+      }
+    },
+    {
+      "name": "bevel-pressed",
+      "values": {
+        "light": "inset 0 1px 2px rgba(0,0,0,0.25)",
+        "dark": "inset 0 1px 2px rgba(0,0,0,0.45)"
       }
     }
   ]

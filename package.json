@@ -1,7 +1,7 @@
 {
-  "name": "@spst-tm/design-system",
-  "version": "0.1.0",
-  "description": "自分のアプリ・サービス共通のデザインシステム（Sumi）",
+  "name": "@spst-tm/spica",
+  "version": "0.3.0",
+  "description": "SPICA — Playfully Precise. spst（Speedstar）のデザインシステム",
   "type": "module",
   "license": "UNLICENSED",
   "private": true,
@@ -13,7 +13,7 @@
     "./components.css": "./dist/components.css",
     "./figma-variables.json": "./dist/figma-variables.json"
   },
-  "files": ["dist", "tokens", "components"],
+  "files": ["dist", "tokens", "components", "docs"],
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs && node scripts/check-contrast.mjs"

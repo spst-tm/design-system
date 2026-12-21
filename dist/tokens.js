@@ -1,5 +1,6 @@
-/* Generated from tokens/tokens.json by scripts/build.mjs. Do not edit. */
+/* SPICA — generated from tokens/tokens.json by scripts/build.mjs. Do not edit. */
 export const tokens = {
+  "name": "SPICA",
   "themes": [
     "light",
     "dark"
@@ -22,15 +23,17 @@ export const tokens = {
       "inverse": "#0a0a0b",
       "on-inverse": "#ffffff",
       "danger": "#c42b1c",
+      "on-danger": "#ffffff",
       "danger-wash": "#fdf0ee",
       "success": "#16794a",
       "success-wash": "#ecf7f1",
       "warning": "#9a5b00",
       "warning-wash": "#fdf5e6",
       "focus": "#1f5cff",
-      "ai-1": "#3d6bff",
-      "ai-2": "#12a8d8",
-      "ai-3": "#2fc48a"
+      "scrim": "rgba(10,10,11,0.40)",
+      "glow-1": "#3d6bff",
+      "glow-2": "#12a8d8",
+      "glow-3": "#2fc48a"
     },
     "dark": {
       "bg-100": "#0a0a0b",
@@ -49,27 +52,99 @@ export const tokens = {
       "inverse": "#ededee",
       "on-inverse": "#0a0a0b",
       "danger": "#ff7a6e",
+      "on-danger": "#0a0a0b",
       "danger-wash": "#2a1210",
       "success": "#4cc38a",
       "success-wash": "#0f2219",
       "warning": "#f0b54a",
       "warning-wash": "#261c09",
       "focus": "#6f9bff",
-      "ai-1": "#5c86ff",
-      "ai-2": "#3cc4ee",
-      "ai-3": "#4fd9a0"
+      "scrim": "rgba(0,0,0,0.60)",
+      "glow-1": "#5c86ff",
+      "glow-2": "#3cc4ee",
+      "glow-3": "#4fd9a0"
+    }
+  },
+  "palette": {
+    "light": {
+      "gray-1": "#ffffff",
+      "gray-2": "#fafafa",
+      "gray-3": "#f4f4f5",
+      "gray-4": "#e9e9eb",
+      "gray-5": "#dedee1",
+      "gray-6": "#d4d4d8",
+      "gray-7": "#b4b4bb",
+      "gray-8": "#8f8f96",
+      "gray-9": "#75757d",
+      "gray-10": "#6b6b73",
+      "gray-11": "#62626a",
+      "gray-12": "#0a0a0b",
+      "spica-1": "#f7f9ff",
+      "spica-2": "#eef3ff",
+      "spica-3": "#e1eaff",
+      "spica-4": "#cfdcff",
+      "spica-5": "#b8cbff",
+      "spica-6": "#9bb5ff",
+      "spica-7": "#759aff",
+      "spica-8": "#4c7bff",
+      "spica-9": "#1f5cff",
+      "spica-10": "#1a4fd9",
+      "spica-11": "#1745c0",
+      "spica-12": "#0c2468",
+      "red-3": "#fdf0ee",
+      "red-9": "#c42b1c",
+      "green-3": "#ecf7f1",
+      "green-9": "#16794a",
+      "amber-3": "#fdf5e6",
+      "amber-9": "#9a5b00"
+    },
+    "dark": {
+      "gray-1": "#0a0a0b",
+      "gray-2": "#111113",
+      "gray-3": "#18181b",
+      "gray-4": "#1f1f23",
+      "gray-5": "#232327",
+      "gray-6": "#2a2a2f",
+      "gray-7": "#3a3a40",
+      "gray-8": "#6b6b73",
+      "gray-9": "#7a7a82",
+      "gray-10": "#8a8a92",
+      "gray-11": "#a0a0a8",
+      "gray-12": "#ededee",
+      "spica-1": "#0b0f1c",
+      "spica-2": "#101a33",
+      "spica-3": "#132247",
+      "spica-4": "#172b5c",
+      "spica-5": "#1c3572",
+      "spica-6": "#22418a",
+      "spica-7": "#2b52ab",
+      "spica-8": "#3a67d6",
+      "spica-9": "#6f9bff",
+      "spica-10": "#8fb1ff",
+      "spica-11": "#a9c3ff",
+      "spica-12": "#dfe8ff",
+      "red-3": "#2a1210",
+      "red-9": "#ff7a6e",
+      "green-3": "#0f2219",
+      "green-9": "#4cc38a",
+      "amber-3": "#261c09",
+      "amber-9": "#f0b54a"
     }
   },
   "shadow": {
     "light": {
       "shadow-1": "0 0 0 1px rgba(10,10,11,0.06), 0 1px 2px rgba(10,10,11,0.06)",
       "shadow-2": "0 0 0 1px rgba(10,10,11,0.06), 0 4px 12px rgba(10,10,11,0.08)",
-      "shadow-3": "0 0 0 1px rgba(10,10,11,0.06), 0 16px 40px rgba(10,10,11,0.16)"
+      "shadow-3": "0 0 0 1px rgba(10,10,11,0.06), 0 16px 40px rgba(10,10,11,0.16)",
+      "bevel": "inset 0 1px 0 rgba(255,255,255,0.20), inset 0 -1px 0 rgba(0,0,0,0.20), 0 1px 2px rgba(10,10,11,0.16)",
+      "bevel-pressed": "inset 0 1px 2px rgba(0,0,0,0.25)"
     },
     "dark": {
       "shadow-1": "0 0 0 1px rgba(255,255,255,0.08), 0 1px 2px rgba(0,0,0,0.5)",
       "shadow-2": "0 0 0 1px rgba(255,255,255,0.08), 0 4px 12px rgba(0,0,0,0.5)",
-      "shadow-3": "0 0 0 1px rgba(255,255,255,0.08), 0 16px 40px rgba(0,0,0,0.6)"
+      "shadow-3": "0 0 0 1px rgba(255,255,255,0.08), 0 16px 40px rgba(0,0,0,0.6)",
+      "bevel": "inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.5)",
+      "bevel-pressed": "inset 0 1px 2px rgba(0,0,0,0.45)"
     }
   },
   "spacing": {
@@ -81,14 +156,58 @@ export const tokens = {
     "space-6": "24px",
     "space-8": "32px",
     "space-12": "48px",
-    "space-16": "64px"
+    "space-16": "64px",
+    "space-24": "96px"
   },
   "radius": {
+    "radius-xs": "4px",
     "radius-sm": "6px",
     "radius-md": "10px",
     "radius-lg": "14px",
     "radius-xl": "20px",
     "radius-full": "9999px"
+  },
+  "size": {
+    "control-sm": {
+      "default": "32px",
+      "compact": "28px"
+    },
+    "control-md": {
+      "default": "40px",
+      "compact": "32px"
+    },
+    "control-lg": {
+      "default": "48px",
+      "compact": "40px"
+    },
+    "target-min": {
+      "default": "44px",
+      "compact": "32px"
+    },
+    "icon-sm": "16px",
+    "icon-md": "20px",
+    "icon-lg": "24px"
+  },
+  "motion": {
+    "duration-instant": "80ms",
+    "duration-fast": "120ms",
+    "duration-base": "200ms",
+    "duration-slow": "320ms",
+    "duration-slower": "480ms",
+    "ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
+    "ease-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "ease-exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "ease-spring": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+  },
+  "z": {
+    "z-base": "0",
+    "z-raised": "10",
+    "z-sticky": "100",
+    "z-dropdown": "200",
+    "z-overlay": "300",
+    "z-modal": "400",
+    "z-toast": "500",
+    "z-tooltip": "600"
   },
   "fontFamily": {
     "sans": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
@@ -100,27 +219,31 @@ export const tokens = {
       "fontSize": "56px",
       "lineHeight": "64px",
       "fontWeight": 600,
-      "letterSpacing": "-0.03em"
+      "letterSpacing": "-0.03em",
+      "fontFeatureSettings": "\"palt\""
     },
     "headline": {
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "36px",
       "lineHeight": "44px",
       "fontWeight": 600,
-      "letterSpacing": "-0.02em"
+      "letterSpacing": "-0.02em",
+      "fontFeatureSettings": "\"palt\""
     },
     "title": {
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "24px",
       "lineHeight": "32px",
       "fontWeight": 600,
-      "letterSpacing": "-0.01em"
+      "letterSpacing": "-0.01em",
+      "fontFeatureSettings": "\"palt\""
     },
     "heading": {
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "18px",
       "lineHeight": "28px",
-      "fontWeight": 600
+      "fontWeight": 600,
+      "fontFeatureSettings": "\"palt\""
     },
     "body": {
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
@@ -131,7 +254,7 @@ export const tokens = {
     "body-sm": {
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "14px",
-      "lineHeight": "22px",
+      "lineHeight": "24px",
       "fontWeight": 400
     },
     "label": {
@@ -143,7 +266,7 @@ export const tokens = {
     "caption": {
       "fontFamily": "Geist, \"Noto Sans JP\", system-ui, sans-serif",
       "fontSize": "12px",
-      "lineHeight": "18px",
+      "lineHeight": "20px",
       "fontWeight": 400
     },
     "code": {
@@ -151,11 +274,19 @@ export const tokens = {
       "fontSize": "13px",
       "lineHeight": "20px",
       "fontWeight": 400
+    },
+    "meta": {
+      "fontFamily": "\"Geist Mono\", ui-monospace, monospace",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 500,
+      "letterSpacing": "0.08em",
+      "textTransform": "uppercase"
     }
   }
 };
 
-/** CSS 変数参照を返す: cssVar('brand') -> 'var(--brand)' */
+/** CSS 変数参照を返す: cssVar('primary') -> 'var(--primary)' */
 export const cssVar = (name) => `var(--${name})`;
 
 export default tokens;

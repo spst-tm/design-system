@@ -1,240 +1,364 @@
 /*
- * Sumi components — フレームワークに依存しない CSS コンポーネント。
- * tokens.css を先に読み込むこと。クラス名は .sm- で始まる。
+ * SPICA components — Playfully Precise.
+ * フレームワークに依存しない CSS コンポーネント。tokens.css を先に読み込むこと。
+ * クラス名は .sp- で始まる。寸法・時間・色はすべてトークン経由で、直書きの値は持たない
+ * （例外は 1px のヘアラインと、形を作るための小さな幾何の値だけ）。
  */
 
 /* ---------- Base ---------- */
-.sm-root,
-.sm-root *,
-.sm-root *::before,
-.sm-root *::after { box-sizing: border-box; }
+.sp-root,
+.sp-root *,
+.sp-root *::before,
+.sp-root *::after { box-sizing: border-box; }
 
-.sm-root {
+.sp-root {
   background: var(--bg-100);
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  text-autospace: normal;          /* 和欧間のアキはブラウザに任せ、手でスペースを打たない */
+  line-break: strict;              /* 行頭禁則を厳しく */
+  text-wrap: pretty;
 }
+.sp-root :is(h1, h2, h3, h4) { text-wrap: balance; }
 
-.sm-focusable:focus-visible,
-.sm-button:focus-visible,
-.sm-input:focus-visible,
-.sm-checkbox input:focus-visible + .sm-checkbox__box,
-.sm-switch input:focus-visible + .sm-switch__track,
-.sm-tab:focus-visible {
+/* 数字は桁を揃える（表・金額・時間） */
+.sp-num { font-variant-numeric: tabular-nums; }
+
+/* 共通のフォーカス。マウスでは出さず、キーボードでは必ず出す */
+.sp-focusable:focus-visible,
+.sp-button:focus-visible,
+.sp-tab:focus-visible,
+.sp-toast__action:focus-visible,
+.sp-check input:focus-visible + .sp-check__box,
+.sp-switch input:focus-visible + .sp-switch__track {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 /* ---------- Button ---------- */
-.sm-button {
+.sp-button {
   --_bg: var(--primary);
   --_bg-hover: var(--primary-hover);
   --_fg: var(--on-primary);
-  --_ring: transparent;
+  --_shadow: var(--bevel);
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: 40px;
+  height: var(--control-md);
   padding: 0 var(--space-4);
   border: 0;
   border-radius: var(--radius-md);
   background: var(--_bg);
   color: var(--_fg);
-  box-shadow: inset 0 0 0 1px var(--_ring);
+  box-shadow: var(--_shadow);
   font: 500 14px/20px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-instant) var(--ease-standard),
+    transform var(--duration-instant) var(--ease-standard);
 }
-.sm-button:hover { background: var(--_bg-hover); }
-.sm-button:active { transform: translateY(1px); }
-.sm-button:disabled,
-.sm-button[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
-.sm-button:disabled:hover { background: var(--_bg); }
+/* 見た目より小さくても、当たり判定は target-min まで広げる */
+.sp-button::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, var(--target-min));
+  height: max(100%, var(--target-min));
+  transform: translate(-50%, -50%);
+}
+.sp-button:hover { background: var(--_bg-hover); }
+.sp-button:active { transform: translateY(1px); box-shadow: var(--bevel-pressed); }
+.sp-button:disabled,
+.sp-button[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+.sp-button:disabled:hover { background: var(--_bg); }
 
-.sm-button--secondary { --_bg: var(--surface); --_bg-hover: var(--fill-subtle); --_fg: var(--fg); --_ring: var(--line-strong); }
-.sm-button--inverse   { --_bg: var(--inverse); --_bg-hover: var(--inverse); --_fg: var(--on-inverse); }
-.sm-button--inverse:hover { opacity: 0.88; }
-.sm-button--ghost     { --_bg: transparent; --_bg-hover: var(--fill-subtle); --_fg: var(--fg); }
-.sm-button--danger    { --_bg: var(--danger); --_bg-hover: var(--danger); --_fg: var(--on-primary); }
-.sm-button--danger:hover { opacity: 0.9; }
+.sp-button--secondary { --_bg: var(--surface); --_bg-hover: var(--fill-subtle); --_fg: var(--fg); --_shadow: inset 0 0 0 1px var(--line-strong), 0 1px 2px rgba(10, 10, 11, 0.06); }
+.sp-button--secondary:active { box-shadow: inset 0 0 0 1px var(--line-strong), var(--bevel-pressed); }
+.sp-button--inverse   { --_bg: var(--inverse); --_bg-hover: var(--inverse); --_fg: var(--on-inverse); }
+.sp-button--inverse:hover { opacity: 0.88; }
+.sp-button--ghost     { --_bg: transparent; --_bg-hover: var(--fill-subtle); --_fg: var(--fg); --_shadow: none; }
+.sp-button--ghost:active { background: var(--fill-strong); box-shadow: none; }
+.sp-button--danger    { --_bg: var(--danger); --_bg-hover: var(--danger); --_fg: var(--on-danger); }
+.sp-button--danger:hover { opacity: 0.9; }
 
-.sm-button--sm { height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: 13px; }
-.sm-button--lg { height: 48px; padding: 0 var(--space-6); font-size: 16px; }
-.sm-button--icon { width: 40px; padding: 0; }
-.sm-button svg { width: 16px; height: 16px; flex: none; }
+.sp-button--sm { height: var(--control-sm); padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: 13px; }
+.sp-button--lg { height: var(--control-lg); padding: 0 var(--space-6); font-size: 16px; }
+.sp-button--icon { width: var(--control-md); padding: 0; }
+.sp-button svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+
+/* 処理中: 幅を変えずに文字を隠し、スピナーを出す。二重送信を防ぐ */
+.sp-button[aria-busy="true"] { color: transparent; pointer-events: none; }
+.sp-button[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  width: var(--icon-sm); height: var(--icon-sm);
+  border: 2px solid var(--_fg);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: sp-spin 720ms linear infinite;
+}
+@keyframes sp-spin { to { transform: rotate(1turn); } }
 
 /* ---------- Field / Input ---------- */
-.sm-field { display: grid; gap: var(--space-2); }
-.sm-field__label { font: 500 14px/20px var(--font-sans); color: var(--fg); }
-.sm-field__help { font: 400 12px/18px var(--font-sans); color: var(--fg-muted); }
-.sm-field__error { font: 400 12px/18px var(--font-sans); color: var(--danger); }
+.sp-field { display: grid; gap: var(--space-2); }
+.sp-field__label { font: 500 14px/20px var(--font-sans); color: var(--fg); }
+.sp-field__optional { margin-left: var(--space-1); color: var(--fg-muted); font-weight: 400; }
+.sp-field__help { font: 400 12px/20px var(--font-sans); color: var(--fg-muted); }
+.sp-field__error {
+  display: flex; gap: var(--space-1); align-items: flex-start;
+  font: 400 12px/20px var(--font-sans); color: var(--danger);
+}
+.sp-field__error svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; margin-top: 2px; }
 
-.sm-input {
+.sp-input {
   width: 100%;
-  height: 40px;
+  height: var(--control-md);
   padding: 0 var(--space-3);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--fg);
   font: 400 14px/20px var(--font-sans);
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
-.sm-input::placeholder { color: var(--fg-muted); }
-.sm-input:hover { border-color: var(--fg-muted); }
-.sm-input:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-wash); }
-.sm-input[aria-invalid="true"] { border-color: var(--danger); }
-.sm-input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px var(--danger-wash); }
-.sm-input:disabled { background: var(--fill-subtle); color: var(--fg-muted); cursor: not-allowed; }
-textarea.sm-input { height: auto; min-height: 96px; padding: var(--space-3); line-height: 22px; resize: vertical; }
+.sp-input::placeholder { color: var(--fg-muted); }
+.sp-input:hover { border-color: var(--fg-muted); }
+.sp-input:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-wash); }
+.sp-input[aria-invalid="true"] { border-color: var(--danger); }
+.sp-input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px var(--danger-wash); }
+.sp-input:disabled { background: var(--fill-subtle); color: var(--fg-muted); cursor: not-allowed; }
+textarea.sp-input { height: auto; min-height: 96px; padding: var(--space-3); line-height: 24px; resize: vertical; }
 
 /* ---------- Checkbox ---------- */
-.sm-checkbox { display: inline-flex; align-items: center; gap: var(--space-2); font: 400 14px/20px var(--font-sans); cursor: pointer; }
-.sm-checkbox input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.sm-checkbox__box {
+.sp-check {
+  position: relative;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--target-min);
+  font: 400 14px/20px var(--font-sans);
+  cursor: pointer;
+}
+.sp-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sp-check__box {
   display: grid; place-items: center;
   width: 18px; height: 18px; flex: none;
   border: 1px solid var(--line-strong);
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   background: var(--surface);
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
 }
-.sm-checkbox__box::after {
+.sp-check__box::after {
   content: ""; width: 10px; height: 6px; margin-top: -2px;
   border-left: 2px solid var(--on-primary); border-bottom: 2px solid var(--on-primary);
   transform: rotate(-45deg) scale(0);
-  transition: transform 120ms ease;
+  transition: transform var(--duration-base) var(--ease-spring);   /* チェックが入る瞬間だけ少し弾む */
 }
-.sm-checkbox input:checked + .sm-checkbox__box { background: var(--primary); border-color: var(--primary); }
-.sm-checkbox input:checked + .sm-checkbox__box::after { transform: rotate(-45deg) scale(1); }
+.sp-check input:checked + .sp-check__box { background: var(--primary); border-color: var(--primary); }
+.sp-check input:checked + .sp-check__box::after { transform: rotate(-45deg) scale(1); }
 
 /* ---------- Switch ---------- */
-.sm-switch { display: inline-flex; align-items: center; gap: var(--space-2); font: 400 14px/20px var(--font-sans); cursor: pointer; }
-.sm-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.sm-switch__track {
+.sp-switch {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--target-min);
+  font: 400 14px/20px var(--font-sans);
+  cursor: pointer;
+}
+.sp-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sp-switch__track {
   position: relative; width: 36px; height: 20px; flex: none;
   border-radius: var(--radius-full);
   background: var(--line-strong);
-  transition: background-color 150ms ease;
+  transition: background-color var(--duration-base) var(--ease-standard);
 }
-.sm-switch__track::after {
+.sp-switch__track::after {
   content: ""; position: absolute; top: 2px; left: 2px;
   width: 16px; height: 16px; border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(10, 10, 11, 0.2);
-  transition: transform 150ms ease;
+  box-shadow: 0 1px 2px rgba(10, 10, 11, 0.24);
+  transition: transform var(--duration-base) var(--ease-spring), width var(--duration-instant) var(--ease-standard);
 }
-.sm-switch input:checked + .sm-switch__track { background: var(--primary); }
-.sm-switch input:checked + .sm-switch__track::after { transform: translateX(16px); }
+.sp-switch:active .sp-switch__track::after { width: 20px; }   /* 押している間つまみが伸びる＝掴んだ手応え */
+.sp-switch input:checked + .sp-switch__track { background: var(--primary); }
+.sp-switch input:checked + .sp-switch__track::after { transform: translateX(16px); }
+.sp-switch:active input:checked + .sp-switch__track::after { transform: translateX(12px); }
 
 /* ---------- Card ---------- */
-.sm-card {
+.sp-card {
+  --_pad: var(--space-5);
   display: grid; gap: var(--space-3);
-  padding: var(--space-5);
+  padding: var(--_pad);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-1);
 }
-.sm-card--flat { box-shadow: none; border: 1px solid var(--line); }
-.sm-card--interactive { cursor: pointer; transition: box-shadow 150ms ease, transform 150ms ease; }
-.sm-card--interactive:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
-.sm-card__title { margin: 0; font: 600 18px/28px var(--font-sans); }
-.sm-card__body { margin: 0; font: 400 14px/22px var(--font-sans); color: var(--fg-muted); }
+/* 入れ子の角丸: 内側 = 外側 − 余白（最小 radius-xs） */
+.sp-card > .sp-card__media { border-radius: max(var(--radius-xs), calc(var(--radius-lg) - var(--_pad))); overflow: hidden; }
+.sp-card--flat { box-shadow: none; border: 1px solid var(--line); }
+.sp-card--interactive {
+  cursor: pointer;
+  transition: box-shadow var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
+}
+.sp-card--interactive:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.sp-card--interactive:active { transform: translateY(0); box-shadow: var(--shadow-1); }
+.sp-card__meta { margin: 0; font: 500 12px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
+.sp-card__title { margin: 0; font: 600 18px/28px var(--font-sans); font-feature-settings: "palt"; }
+.sp-card__body { margin: 0; font: 400 14px/24px var(--font-sans); color: var(--fg-muted); }
 
 /* ---------- Badge ---------- */
-.sm-badge {
+.sp-badge {
   --_bg: var(--fill-subtle); --_fg: var(--fg);
   display: inline-flex; align-items: center; gap: var(--space-1);
   height: 22px; padding: 0 var(--space-2);
   border-radius: var(--radius-full);
   background: var(--_bg); color: var(--_fg);
-  font: 500 12px/18px var(--font-sans);
+  font: 500 12px/20px var(--font-sans);
   white-space: nowrap;
 }
-.sm-badge--primary { --_bg: var(--primary-wash); --_fg: var(--primary); }
-.sm-badge--success { --_bg: var(--success-wash); --_fg: var(--success); }
-.sm-badge--warning { --_bg: var(--warning-wash); --_fg: var(--warning); }
-.sm-badge--danger  { --_bg: var(--danger-wash);  --_fg: var(--danger); }
-.sm-badge--ai {
+.sp-badge--primary { --_bg: var(--primary-wash); --_fg: var(--primary); }
+.sp-badge--success { --_bg: var(--success-wash); --_fg: var(--success); }
+.sp-badge--warning { --_bg: var(--warning-wash); --_fg: var(--warning); }
+.sp-badge--danger  { --_bg: var(--danger-wash);  --_fg: var(--danger); }
+.sp-badge--glow {
   --_fg: var(--fg);
   border: 1px solid transparent;
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--gradient-ai) border-box;
+    var(--gradient-glow) border-box;
 }
 
 /* ---------- Alert ---------- */
-.sm-alert {
+.sp-alert {
   --_bg: var(--primary-wash); --_accent: var(--primary);
-  display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3);
+  display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-1) var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--_bg); color: var(--fg);
-  font: 400 14px/22px var(--font-sans);
+  font: 400 14px/24px var(--font-sans);
 }
-.sm-alert__icon { grid-row: span 2; width: 18px; height: 18px; margin-top: 2px; color: var(--_accent); }
-.sm-alert__title { margin: 0; font-weight: 600; }
-.sm-alert__body { margin: 0; color: var(--fg); }
-.sm-alert--success { --_bg: var(--success-wash); --_accent: var(--success); }
-.sm-alert--warning { --_bg: var(--warning-wash); --_accent: var(--warning); }
-.sm-alert--danger  { --_bg: var(--danger-wash);  --_accent: var(--danger); }
+.sp-alert__icon { grid-row: span 2; width: var(--icon-sm); height: var(--icon-sm); margin-top: 4px; color: var(--_accent); }
+.sp-alert__title { margin: 0; font-weight: 600; }
+.sp-alert__body { margin: 0; grid-column: 2; color: var(--fg); }
+.sp-alert__action { grid-row: 1 / span 2; grid-column: 3; align-self: center; }
+.sp-alert--success { --_bg: var(--success-wash); --_accent: var(--success); }
+.sp-alert--warning { --_bg: var(--warning-wash); --_accent: var(--warning); }
+.sp-alert--danger  { --_bg: var(--danger-wash);  --_accent: var(--danger); }
 
 /* ---------- Tabs ---------- */
-.sm-tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--line); }
-.sm-tab {
+.sp-tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--line); }
+.sp-tab {
   position: relative;
+  min-height: var(--target-min);
   padding: var(--space-2) var(--space-3) var(--space-3);
   border: 0; background: none;
   color: var(--fg-muted);
   font: 500 14px/20px var(--font-sans);
   cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
-.sm-tab:hover { color: var(--fg); }
-.sm-tab[aria-selected="true"] { color: var(--fg); }
-.sm-tab[aria-selected="true"]::after {
+.sp-tab:hover { color: var(--fg); }
+.sp-tab[aria-selected="true"] { color: var(--fg); }
+.sp-tab::after {
   content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: -1px;
   height: 2px; border-radius: 2px; background: var(--fg);
+  transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-enter);
+}
+.sp-tab[aria-selected="true"]::after { transform: scaleX(1); }
+
+/* ---------- Toast（取り消せる通知） ---------- */
+.sp-toast {
+  display: flex; align-items: center; gap: var(--space-3);
+  min-height: var(--control-lg);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--inverse); color: var(--on-inverse);
+  box-shadow: var(--shadow-3);
+  font: 400 14px/20px var(--font-sans);
+  animation: sp-toast-in var(--duration-slow) var(--ease-enter);
+}
+.sp-toast__icon { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
+.sp-toast__message { flex: 1; }
+.sp-toast__action {
+  height: var(--control-sm); padding: 0 var(--space-3);
+  border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: inherit;
+  font: 600 13px/20px var(--font-sans);
+  text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sp-toast__action:hover { background: rgba(127, 127, 127, 0.2); }
+@keyframes sp-toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+
+/* ---------- Kbd ---------- */
+.sp-kbd {
+  display: inline-grid; place-items: center;
+  min-width: 20px; height: 20px; padding: 0 var(--space-1);
+  border-radius: var(--radius-xs);
+  background: var(--surface); color: var(--fg-muted);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 -1px 0 var(--line);
+  font: 500 11px/1 var(--font-mono);
 }
 
-/* ---------- AI prompt ---------- */
-.sm-ai-prompt {
+/* ---------- Glow prompt（AI 入力） ---------- */
+.sp-glow-prompt {
   display: flex; align-items: center; gap: var(--space-2);
   padding: 6px 6px 6px var(--space-5);
   border: 1.5px solid transparent;
   border-radius: var(--radius-full);
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--gradient-ai) border-box;
+    var(--gradient-glow) border-box;
   box-shadow: var(--shadow-2);
+  transition: box-shadow var(--duration-base) var(--ease-standard);
 }
-.sm-ai-prompt__input {
+.sp-glow-prompt__input {
   flex: 1; min-width: 0;
   border: 0; outline: none; background: none;
   color: var(--fg);
   font: 400 15px/24px var(--font-sans);
 }
-.sm-ai-prompt__input::placeholder { color: var(--fg-muted); }
-.sm-ai-prompt__send {
+.sp-glow-prompt__input::placeholder { color: var(--fg-muted); }
+.sp-glow-prompt__send {
   display: grid; place-items: center;
   width: 36px; height: 36px; flex: none;
   border: 0; border-radius: 50%;
   background: var(--inverse); color: var(--on-inverse);
   cursor: pointer;
+  transition: transform var(--duration-base) var(--ease-spring);
 }
-.sm-ai-prompt__send svg { width: 16px; height: 16px; }
-.sm-ai-prompt:focus-within { box-shadow: var(--shadow-2), 0 0 0 4px var(--primary-wash); }
+.sp-glow-prompt__send:hover { transform: scale(1.06); }
+.sp-glow-prompt__send:active { transform: scale(0.94); }
+.sp-glow-prompt__send svg { width: var(--icon-sm); height: var(--icon-sm); }
+.sp-glow-prompt:focus-within { box-shadow: var(--shadow-2), 0 0 0 4px var(--primary-wash); }
 
-/* ---------- Motion ---------- */
+/* ---------- Spark（達成の瞬間の小さな演出） ---------- */
+/* 完了したアイコンなどに .sp-spark を一度だけ付ける。1 画面で 1 回まで */
+.sp-spark { animation: sp-spark var(--duration-slower) var(--ease-spring); }
+@keyframes sp-spark {
+  0%   { transform: scale(0.6); opacity: 0; }
+  60%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Motion を減らす設定 ---------- */
+/* 時間はトークン側で 1ms になる。ここでは位置の移動を止め、状態の変化だけを残す */
 @media (prefers-reduced-motion: reduce) {
-  .sm-button, .sm-input, .sm-checkbox__box, .sm-checkbox__box::after,
-  .sm-switch__track, .sm-switch__track::after, .sm-card--interactive {
-    transition: none;
-  }
-  .sm-card--interactive:hover, .sm-button:active { transform: none; }
+  .sp-button:active,
+  .sp-card--interactive:hover,
+  .sp-glow-prompt__send:hover,
+  .sp-glow-prompt__send:active { transform: none; }
+  .sp-toast, .sp-spark { animation: none; }
+  .sp-button[aria-busy="true"]::after { animation-duration: 1.6s; }
 }

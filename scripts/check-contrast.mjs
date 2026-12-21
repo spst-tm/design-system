@@ -15,6 +15,8 @@ const PAIRS = [
   ['primary', 'surface', 4.5, 'リンク（カード上）'],
   ['on-primary', 'primary', 4.5, '主ボタンの文字'],
   ['on-primary', 'primary-hover', 4.5, '主ボタンの文字（ホバー）'],
+  ['on-danger', 'danger', 4.5, '削除ボタンの文字'],
+  ['fg-muted', 'fill-strong', 4.5, '補足テキスト（選択中の地）'],
   ['fg', 'primary-wash', 4.5, '情報バナーの文字'],
   ['primary', 'primary-wash', 4.5, '情報バナーのリンク'],
   ['on-inverse', 'inverse', 4.5, '反転ボタン・トースト'],

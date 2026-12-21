@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sumi components</title>
+  <title>SPICA components</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Noto+Sans+JP:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="../dist/tokens.css">
   <link rel="stylesheet" href="../dist/components.css">
   <style>
@@ -15,107 +15,128 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
     section { display: grid; gap: var(--space-4); }
     h2 { margin: 0; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+    .top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); }
+    .muted { color: var(--fg-muted); margin: 0; }
   </style>
 </head>
-<body class="sm-root">
+<body class="sp-root">
   <main class="page">
     <header class="top">
       <div>
-        <h1 class="text-headline" style="margin:0">Sumi components</h1>
-        <p class="text-body-sm" style="margin:0;color:var(--fg-muted)">トークンだけで組んだ、フレームワークに依存しない CSS コンポーネント。</p>
+        <p class="text-meta muted">SPICA / Components</p>
+        <h1 class="text-headline" style="margin:0">Playfully Precise.</h1>
+        <p class="text-body-sm muted">トークンだけで組んだ、フレームワークに依存しない CSS コンポーネント。</p>
       </div>
-      <button class="sm-button sm-button--secondary" id="theme" type="button">テーマ切替</button>
+      <div class="row">
+        <button class="sp-button sp-button--ghost sp-button--sm" id="density" type="button">密度：標準</button>
+        <button class="sp-button sp-button--secondary" id="theme" type="button">テーマ切替 <kbd class="sp-kbd">T</kbd></button>
+      </div>
     </header>
 
     <section>
-      <h2 class="text-title">Button</h2>
+      <p class="text-meta muted">01 — Button</p>
       <div class="row">
-        <button class="sm-button" type="button">保存する</button>
-        <button class="sm-button sm-button--secondary" type="button">キャンセル</button>
-        <button class="sm-button sm-button--inverse" type="button">デプロイ</button>
-        <button class="sm-button sm-button--ghost" type="button">詳細</button>
-        <button class="sm-button sm-button--danger" type="button">削除する</button>
-        <button class="sm-button" type="button" disabled>送信中</button>
+        <button class="sp-button" type="button">保存</button>
+        <button class="sp-button sp-button--secondary" type="button">キャンセル</button>
+        <button class="sp-button sp-button--inverse" type="button">公開する</button>
+        <button class="sp-button sp-button--ghost" type="button">詳細</button>
+        <button class="sp-button sp-button--danger" type="button">削除</button>
+        <button class="sp-button" type="button" aria-busy="true">保存</button>
+        <button class="sp-button" type="button" disabled>保存</button>
       </div>
       <div class="row">
-        <button class="sm-button sm-button--sm" type="button">小</button>
-        <button class="sm-button" type="button">中</button>
-        <button class="sm-button sm-button--lg" type="button">大きいボタン</button>
+        <button class="sp-button sp-button--sm" type="button">小</button>
+        <button class="sp-button" type="button">中</button>
+        <button class="sp-button sp-button--lg" type="button">はじめる</button>
       </div>
     </section>
 
     <section>
-      <h2 class="text-title">Field</h2>
+      <p class="text-meta muted">02 — Field</p>
       <div class="grid">
-        <label class="sm-field">
-          <span class="sm-field__label">プロジェクト名</span>
-          <input class="sm-input" placeholder="例：my-app">
-          <span class="sm-field__help">半角英数字とハイフンが使えます。</span>
+        <label class="sp-field">
+          <span class="sp-field__label">プロジェクト名</span>
+          <input class="sp-input" placeholder="例：my-app">
+          <span class="sp-field__help">半角英数字とハイフンが使えます。あとから変えられます。</span>
         </label>
-        <label class="sm-field">
-          <span class="sm-field__label">メールアドレス</span>
-          <input class="sm-input" value="atsu@" aria-invalid="true">
-          <span class="sm-field__error">メールアドレスの形式が正しくありません。</span>
+        <label class="sp-field">
+          <span class="sp-field__label">メールアドレス</span>
+          <input class="sp-input" value="atsu@" aria-invalid="true" aria-describedby="email-error">
+          <span class="sp-field__error" id="email-error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>@ のあとにドメインを入れてください（例：name@example.com）</span>
         </label>
       </div>
       <div class="row">
-        <label class="sm-checkbox"><input type="checkbox" checked><span class="sm-checkbox__box"></span>利用規約に同意する</label>
-        <label class="sm-switch"><input type="checkbox" checked><span class="sm-switch__track"></span>通知を受け取る</label>
+        <label class="sp-check"><input type="checkbox" checked><span class="sp-check__box"></span>利用規約に同意する</label>
+        <label class="sp-switch"><input type="checkbox" checked><span class="sp-switch__track"></span>通知を受け取る</label>
       </div>
     </section>
 
     <section>
-      <h2 class="text-title">Card / Badge</h2>
+      <p class="text-meta muted">03 — Card / Badge</p>
       <div class="grid">
-        <article class="sm-card">
-          <div class="row"><span class="sm-badge sm-badge--success">稼働中</span><span class="sm-badge">v0.2</span></div>
-          <h3 class="sm-card__title">design-system</h3>
-          <p class="sm-card__body">自分のアプリ共通のトークンとコンポーネント。</p>
+        <article class="sp-card">
+          <p class="sp-card__meta">No.01 · Tokens</p>
+          <h3 class="sp-card__title">spica</h3>
+          <p class="sp-card__body">spst のアプリとグラフィックに共通の土台。</p>
+          <div class="row"><span class="sp-badge sp-badge--success">稼働中</span><span class="sp-badge sp-num">v0.3.0</span></div>
         </article>
-        <article class="sm-card sm-card--interactive">
-          <div class="row"><span class="sm-badge sm-badge--ai">AI が作成</span></div>
-          <h3 class="sm-card__title">今週のまとめ</h3>
-          <p class="sm-card__body">更新 12 件、うち 3 件はレビュー待ちです。</p>
+        <article class="sp-card sp-card--interactive">
+          <p class="sp-card__meta">Weekly</p>
+          <h3 class="sp-card__title">今週のまとめ</h3>
+          <p class="sp-card__body">更新 <span class="sp-num">12</span> 件、うち <span class="sp-num">3</span> 件はレビュー待ちです。</p>
+          <div class="row"><span class="sp-badge sp-badge--glow">AI が作成</span></div>
         </article>
-        <article class="sm-card sm-card--flat">
-          <div class="row"><span class="sm-badge sm-badge--warning">要確認</span><span class="sm-badge sm-badge--danger">失敗</span><span class="sm-badge sm-badge--primary">新機能</span></div>
-          <h3 class="sm-card__title">フラットなカード</h3>
-          <p class="sm-card__body">影を使わず line だけで区切る版。</p>
+        <article class="sp-card sp-card--flat">
+          <p class="sp-card__meta">Status</p>
+          <h3 class="sp-card__title">フラットなカード</h3>
+          <p class="sp-card__body">影を使わず line だけで区切る版。</p>
+          <div class="row"><span class="sp-badge sp-badge--warning">要確認</span><span class="sp-badge sp-badge--danger">失敗</span><span class="sp-badge sp-badge--primary">新機能</span></div>
         </article>
       </div>
     </section>
 
     <section>
-      <h2 class="text-title">Alert</h2>
-      <div class="sm-alert"><svg class="sm-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p class="sm-alert__title">新しいバージョンがあります</p><p class="sm-alert__body">再読み込みすると最新の状態になります。</p></div>
-      <div class="sm-alert sm-alert--danger"><svg class="sm-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg><p class="sm-alert__title">保存できませんでした</p><p class="sm-alert__body">通信を確認して、もう一度お試しください。</p></div>
+      <p class="text-meta muted">04 — Alert / Toast</p>
+      <div class="sp-alert"><svg class="sp-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><p class="sp-alert__title">新しいバージョンがあります</p><p class="sp-alert__body">編集中の内容は残したまま更新できます。</p><button class="sp-button sp-button--secondary sp-button--sm sp-alert__action" type="button">更新</button></div>
+      <div class="sp-alert sp-alert--danger"><svg class="sp-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><p class="sp-alert__title">保存できませんでした</p><p class="sp-alert__body">通信が切れたようです。内容はこの端末に残っているので、つながったら再送できます。</p><button class="sp-button sp-button--secondary sp-button--sm sp-alert__action" type="button">再送</button></div>
+      <div class="row"><div class="sp-toast" role="status"><svg class="sp-toast__icon sp-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sp-toast__message">3 件をアーカイブしました</span><button class="sp-toast__action" type="button">元に戻す</button></div></div>
     </section>
 
     <section>
-      <h2 class="text-title">Tabs</h2>
-      <div class="sm-tabs" role="tablist">
-        <button class="sm-tab" role="tab" aria-selected="true">概要</button>
-        <button class="sm-tab" role="tab" aria-selected="false">アクティビティ</button>
-        <button class="sm-tab" role="tab" aria-selected="false">設定</button>
+      <p class="text-meta muted">05 — Tabs</p>
+      <div class="sp-tabs" role="tablist">
+        <button class="sp-tab" role="tab" aria-selected="true">概要</button>
+        <button class="sp-tab" role="tab" aria-selected="false">アクティビティ</button>
+        <button class="sp-tab" role="tab" aria-selected="false">設定</button>
       </div>
     </section>
 
     <section>
-      <h2 class="text-title">AI prompt</h2>
-      <form class="sm-ai-prompt" onsubmit="return false">
-        <input class="sm-ai-prompt__input" placeholder="何を作りますか？" aria-label="AI への指示">
-        <button class="sm-ai-prompt__send" type="submit" aria-label="送信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      <p class="text-meta muted">06 — Glow prompt</p>
+      <form class="sp-glow-prompt" id="prompt">
+        <input class="sp-glow-prompt__input" placeholder="何をつくりますか？" aria-label="AI への指示">
+        <button class="sp-glow-prompt__send" type="submit" aria-label="送信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
       </form>
     </section>
   </main>
   <script>
-    const btn = document.getElementById('theme');
-    btn.addEventListener('click', () => {
-      const html = document.documentElement;
+    const html = document.documentElement;
+    const toggleTheme = () => {
       const dark = html.dataset.theme === 'dark' || (!html.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
       html.dataset.theme = dark ? 'light' : 'dark';
+    };
+    document.getElementById('theme').addEventListener('click', toggleTheme);
+    document.addEventListener('keydown', (e) => { if (e.key === 't' && !e.target.closest('input, textarea')) toggleTheme(); });
+    const density = document.getElementById('density');
+    density.addEventListener('click', () => {
+      const compact = html.dataset.density === 'compact';
+      if (compact) delete html.dataset.density; else html.dataset.density = 'compact';
+      density.textContent = compact ? '密度：標準' : '密度：詰める';
     });
+    document.querySelectorAll('[role=tab]').forEach((tab) => tab.addEventListener('click', () => {
+      tab.parentElement.querySelectorAll('[role=tab]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    }));
+    document.getElementById('prompt').addEventListener('submit', (e) => e.preventDefault());
   </script>
 </body>
 </html>
