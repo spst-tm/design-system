@@ -19,17 +19,21 @@ Claude Code などで spst のアプリ・サイト・グラフィックを作�
 - 動きは `--duration-*` と `--ease-*`。`--ease-spring` は完了・達成の瞬間だけ。`prefers-reduced-motion` を尊重する。
 - Spica Glow（`--gradient-glow`）は UI では AI 関連と達成の瞬間だけ。表現色（`--spark-*`）とほかのグラデーションはグラフィック・イラスト・タグの色分けだけで、UI の状態には使わない。
 - テーマ：iOS アプリ・Web アプリはダーク専用（`<html data-theme="dark">`、iOS は `.preferredColorScheme(.dark)`）。Web サイトとグラフィックはライト基調。
-- 書体は LINE Seed JP（400 / 700 / 800 のみ）と Geist Mono。500 と 600 は使わない。グラフィック用の書体（`--font-display` = Unbounded＋Dela Gothic One、`--font-editorial` = Instrument Serif＋しっぽり明朝）は UI に入れない。
+- 書体は Gen Interface JP（400 / 700 / 800 のみ）と Geist Mono。大きな見出し（display・headline）だけ Gen Interface JP Display（`--font-heading`）。500 と 600 は使わない。グラフィック用の書体（`--font-display` = Unbounded＋Dela Gothic One、`--font-editorial` = Instrument Serif＋しっぽり明朝）は UI に入れない。
 - 文言はよくできたゲームのように、だれにでもわかってやさしく。短く言い切る（「保存」「つぎへ」）。むずかしい言葉・カタカナの専門語を使わない。ボタンは結果を言う（「OK」ではなく「削除」）。エラーは「何が起きたか＋どうすればよいか＋入力は残っているか」。取り消せる操作は確認せず、トーストで「元に戻す」を出す。
 - アイコンは Lucide、線 1.5px、`currentColor`。アイコンだけのボタンには aria-label。
 
 ### 実装の選び方
 - Web：React（Next.js）＋ Tailwind CSS v4 なら `@import "tailwindcss"; @import "@spst-tm/spica/tokens.css"; @import "@spst-tm/spica/tailwind.css";` で `bg-primary` `text-fg-muted` `rounded-md` `shadow-e1` `text-title` などが使える。素の HTML なら下の読み込み。
-- iOS（SwiftUI）：`dist/ios/SpicaTokens.swift` をプロジェクトに入れ、`Spica.Colors.primary` `Spica.Space.s4` `Spica.Typography.title` を使う。LINE Seed JP の TTF とライセンス文（OFL）を同梱する。
+- iOS（SwiftUI）：`dist/ios/SpicaTokens.swift` をプロジェクトに入れ、`Spica.Colors.primary` `Spica.Space.s4` `Spica.Typography.title` を使う。Gen Interface JP の TTF（GitHub のリリース）とライセンス文（OFL）を同梱する。
 
 ### 読み込み
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/display-800.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap">
 <link rel="stylesheet" href="node_modules/@spst-tm/spica/dist/tokens.css">
 <link rel="stylesheet" href="node_modules/@spst-tm/spica/dist/components.css">
 <body class="sp-root">

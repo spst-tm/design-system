@@ -258,9 +258,10 @@
   --z-tooltip: 600;
   --glass-blur: blur(20px) saturate(1.6);
   --glass-blur-strong: blur(32px) saturate(1.8);
-  --font-sans: "LINE Seed JP", "LINE Seed Sans", system-ui, -apple-system, "Hiragino Sans", sans-serif;
+  --font-sans: "Gen Interface JP", system-ui, -apple-system, "Hiragino Sans", sans-serif;
+  --font-heading: "Gen Interface JP Display", "Gen Interface JP", system-ui, -apple-system, "Hiragino Sans", sans-serif;
   --font-mono: "Geist Mono", "M PLUS 1 Code", ui-monospace, "SF Mono", monospace;
-  --font-display: Unbounded, "Dela Gothic One", "LINE Seed JP", sans-serif;
+  --font-display: Unbounded, "Dela Gothic One", "Gen Interface JP Display", sans-serif;
   --font-editorial: "Instrument Serif", "Shippori Mincho", serif;
 }
 
@@ -312,7 +313,7 @@
 }
 
 .text-display {
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: 56px;
   line-height: 64px;
   font-weight: 800;
@@ -321,7 +322,7 @@
 }
 
 .text-headline {
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: 36px;
   line-height: 44px;
   font-weight: 800;

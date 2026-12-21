@@ -27,6 +27,7 @@ spst（Speedstar）のデザインシステム。アプリ・Web サービス・
 
 - `site/` に Astro で作っています。中身は `docs/`・`tokens/tokens.json`・`components/docs/` から自動で作るので、サイト側で文章を書き直しません。
 - AI 向けに `/llms.txt`・`/llms-full.txt`・`/tokens.json` を出しています。
+- 写真は `site/public/photos/` に jpg / png / webp を置くと、トップのコラージュと写真の帯に名前順で入ります（自分で撮ったもの・権利のあるものだけ）。いまは Unsplash の写真（Unsplash License）を入れていて、出典は `site/public/photos/CREDITS.txt`。
 - 手元で見る：`npm run build && npm run site:dev`
 
 ## ドキュメント
@@ -55,7 +56,7 @@ spst（Speedstar）のデザインシステム。アプリ・Web サービス・
 | --- | --- |
 | palette | クールグレー・spica 各 12 段、red・green・amber の 3 と 9（ライト／ダーク） |
 | color | 意味トークン 24 個（パレットへの参照）と Spica Glow 3 色 |
-| type | LINE Seed JP + Geist Mono、10 スタイル（16 → 24 → 36 → 56）。グラフィック用に英和の書体 2 組（display・editorial） |
+| type | Gen Interface JP（見出しは Display）+ Geist Mono、10 スタイル（16 → 24 → 36 → 56）。グラフィック用に英和の書体 2 組（display・editorial） |
 | expressive | パキッとした表現色 9 色（文字色つき） |
 | gradient | glow・aurora・sunset・pop |
 | spacing | 4px 格子 10 段 |
@@ -81,7 +82,11 @@ npm i github:spst-tm/design-system
 ```
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/display-800.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap">
 <link rel="stylesheet" href="node_modules/@spst-tm/spica/dist/tokens.css">
 <link rel="stylesheet" href="node_modules/@spst-tm/spica/dist/components.css">
 

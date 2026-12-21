@@ -11,7 +11,11 @@ npm i github:spst-tm/design-system
 ## Web（HTML / CSS）
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/display-800.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=M+PLUS+1+Code:wght@400;700&display=swap">
 <link rel="stylesheet" href="node_modules/@spst-tm/spica/dist/tokens.css">
 <link rel="stylesheet" href="node_modules/@spst-tm/spica/dist/components.css">
 
@@ -41,7 +45,7 @@ npm i github:spst-tm/design-system
 ## iOS（SwiftUI）
 
 1. `dist/ios/SpicaTokens.swift` をプロジェクトに入れます。
-2. LINE Seed JP の TTF と、そのライセンス文（SIL OFL 1.1）を同梱します。
+2. Gen Interface JP と Gen Interface JP Display の TTF（[GitHub のリリース](https://github.com/yamatoiizuka/gen-interface-jp)）と、そのライセンス文（SIL OFL 1.1）を同梱します。
 3. アプリは `.preferredColorScheme(.dark)` で固定します。
 
 ```swift

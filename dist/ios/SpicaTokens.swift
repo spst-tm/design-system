@@ -132,13 +132,13 @@ enum Spica {
       static let springDamping: Double = 0.62
   }
   enum Typography {
-    static let display = Font.custom("LINE Seed JP", size: 56).weight(.heavy)
-    static let headline = Font.custom("LINE Seed JP", size: 36).weight(.heavy)
-    static let title = Font.custom("LINE Seed JP", size: 24).weight(.bold)
-    static let heading = Font.custom("LINE Seed JP", size: 18).weight(.bold)
-    static let body = Font.custom("LINE Seed JP", size: 16).weight(.regular)
-    static let bodySm = Font.custom("LINE Seed JP", size: 14).weight(.regular)
-    static let label = Font.custom("LINE Seed JP", size: 14).weight(.bold)
-    static let caption = Font.custom("LINE Seed JP", size: 12).weight(.regular)
+    static let display = Font.custom("Gen Interface JP Display", size: 56).weight(.heavy)
+    static let headline = Font.custom("Gen Interface JP Display", size: 36).weight(.heavy)
+    static let title = Font.custom("Gen Interface JP", size: 24).weight(.bold)
+    static let heading = Font.custom("Gen Interface JP", size: 18).weight(.bold)
+    static let body = Font.custom("Gen Interface JP", size: 16).weight(.regular)
+    static let bodySm = Font.custom("Gen Interface JP", size: 14).weight(.regular)
+    static let label = Font.custom("Gen Interface JP", size: 14).weight(.bold)
+    static let caption = Font.custom("Gen Interface JP", size: 12).weight(.regular)
   }
 }
